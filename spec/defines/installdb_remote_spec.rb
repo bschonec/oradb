@@ -37,6 +37,11 @@ describe 'oradb::installdb', type: :define do
     let(:facts) { default_facts }
     let(:title) { '12.1.0.1_Linux-x86-64' }
 
+    context 'with default parameters' do
+
+      it { is_expected.to compile }
+
+    end
     context 'with no oradb_inst_loc_data fact' do
       describe 'oradb utils structure' do
         it do
