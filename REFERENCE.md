@@ -1809,7 +1809,7 @@ The following parameters are available in the `oradb::installdb` defined type:
 
 ##### <a name="-oradb--installdb--version"></a>`version`
 
-Data type: `Enum['11.2.0.1','11.2.0.3','11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1', '18.0.0.0', '19.0.0.0']`
+Data type: `Optional[Enum['11.2.0.1','11.2.0.3','11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1', '18.0.0.0', '19.0.0.0']]`
 
 Oracle installation version
 
@@ -1817,7 +1817,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installdb--file"></a>`file`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 filename of the installation software
 
@@ -1825,7 +1825,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installdb--oracle_base"></a>`oracle_base`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 full path to the Oracle Base directory
 
@@ -1833,7 +1833,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installdb--oracle_home"></a>`oracle_home`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 full path to the Oracle Home directory inside Oracle Base
 
