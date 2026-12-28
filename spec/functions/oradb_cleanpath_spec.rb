@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require 'spec_helper'
-require 'puppetlabs_spec_helper/puppetlabs_spec/puppet_internals'
+####  require 'puppetlabs_spec_helper/puppetlabs_spec/puppet_internals'
 
 describe 'oradb::cleanpath', type: :puppet_function do
   context 'with valid parameters' do

@@ -41,22 +41,22 @@
 # @param temp_tablespace shared temp tablespace used by the rcu schemas
 #
 define oradb::rcu (
-  String $rcu_file                                            = undef,
+  Optional[String] $rcu_file                                            = undef,
   Enum['soasuite', 'webcenter', 'oam', 'oim', 'all'] $product = 'soasuite',
   String $version                                             = '11.1.1.7',
   Optional[String] $oracle_home                               = undef,
-  String $user                                                = lookup('oradb::user'),
-  String $group                                               = lookup('oradb::group'),
-  String $download_dir                                        = lookup('oradb::download_dir'),
+  String $user                                                = lookup('oradb::user'), # lint:ignore:lookup_in_parameter
+  String $group                                               = lookup('oradb::group'), # lint:ignore:lookup_in_parameter
+  String $download_dir                                        = lookup('oradb::download_dir'), # lint:ignore:lookup_in_parameter
   Enum['delete', 'create'] $action                            = 'create',
-  String $db_server                                           = undef,
-  String $db_service                                          = undef,
+  Optional[String] $db_server                                           = undef,
+  Optional[String] $db_service                                          = undef,
   String $sys_user                                            = 'sys',
-  String $sys_password                                        = undef,
-  String $schema_prefix                                       = undef,
-  String $repos_password                                      = undef,
+  Optional[String] $sys_password                                        = undef,
+  Optional[String] $schema_prefix                                       = undef,
+  Optional[String] $repos_password                                      = undef,
   Optional[String] $temp_tablespace                           = undef,
-  String $puppet_download_mnt_point                           = lookup('oradb::module_mountpoint'),
+  String $puppet_download_mnt_point                           = lookup('oradb::module_mountpoint'), # lint:ignore:lookup_in_parameter
   Boolean $remote_file                                        = true,
   Boolean $log_output                                         = false,
 ) {

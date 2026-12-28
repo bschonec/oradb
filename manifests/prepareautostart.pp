@@ -15,9 +15,9 @@
 # @param service_name
 #
 class oradb::prepareautostart (
-  String $oracle_home  = undef,
-  String $user         = lookup('oradb::user'),
-  String $service_name = lookup('oradb::host::service_name'),
+  Optional[String] $oracle_home  = undef,
+  String $user         = lookup('oradb::user'), # lint:ignore:lookup_in_parameter
+  String $service_name = lookup('oradb::host::service_name'), # lint:ignore:lookup_in_parameter
 ) {
   $exec_path      = lookup('oradb::exec_path')
   $dbora_location = lookup('oradb::dbora_dir')

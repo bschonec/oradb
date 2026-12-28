@@ -37,9 +37,9 @@
 # @param order Override the ordering of a single entry.
 #
 define oradb::tnsnames (
-  String $oracle_home                          = undef,
-  String $user                                 = lookup('oradb::user'),
-  String $group                                = lookup('oradb::group'),
+  Optional[String] $oracle_home                          = undef,
+  String $user                                 = lookup('oradb::user'), # lint:ignore:lookup_in_parameter
+  String $group                                = lookup('oradb::group'), # lint:ignore:lookup_in_parameter
   Hash   $server                               = { myserver => { host => undef, port => '1521', protocol => 'TCP' } },
   String $loadbalance                          = 'ON',
   String $failover                             = 'ON',

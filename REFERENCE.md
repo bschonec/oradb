@@ -80,7 +80,7 @@ The following parameters are available in the `oradb::prepareautostart` class:
 
 ##### <a name="-oradb--prepareautostart--oracle_home"></a>`oracle_home`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 
 
@@ -2111,7 +2111,7 @@ Default value: `'12.1.0.5'`
 
 ##### <a name="-oradb--installem--file"></a>`file`
 
-Data type: `String`
+Data type: `Optional[Strin]`
 
 filename of the installation software
 
@@ -2119,7 +2119,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installem--oracle_base_dir"></a>`oracle_base_dir`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 full path to the Oracle Base directory
 
@@ -2127,7 +2127,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installem--oracle_home_dir"></a>`oracle_home_dir`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 full path to the Oracle Home directory inside Oracle Base
 
@@ -2223,7 +2223,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installem--database_hostname"></a>`database_hostname`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 
 
@@ -2239,7 +2239,7 @@ Default value: `1521`
 
 ##### <a name="-oradb--installem--database_service_sid_name"></a>`database_service_sid_name`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 
 
@@ -2247,7 +2247,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installem--database_sys_password"></a>`database_sys_password`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 
 
@@ -2255,7 +2255,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installem--sysman_password"></a>`sysman_password`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 
 
@@ -2471,7 +2471,7 @@ Default value: `'12.1.0.5'`
 
 ##### <a name="-oradb--installem_agent--install_type"></a>`install_type`
 
-Data type: `Enum['agentPull', 'agentDeploy']`
+Data type: `Optional[Enum['agentPull', 'agentDeploy']]`
 
 
 
@@ -2479,7 +2479,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installem_agent--oracle_base_dir"></a>`oracle_base_dir`
 
-Data type: `Stdlib::Absolutepath`
+Data type: `Optional[Stdlib::Absolutepath]`
 
 full path to the Oracle Base directory
 
@@ -2487,7 +2487,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installem_agent--agent_base_dir"></a>`agent_base_dir`
 
-Data type: `Stdlib::Absolutepath`
+Data type: `Optional[Stdlib::Absolutepath]`
 
 full path to the Oracle Agent Home directory inside Oracle Base
 
@@ -2551,7 +2551,7 @@ Default value: `'Linux x86-64'`
 
 ##### <a name="-oradb--installem_agent--source"></a>`source`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 url or local install file
 
@@ -2559,7 +2559,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installem_agent--agent_instance_home_dir"></a>`agent_instance_home_dir`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 oracle em agent home
 
@@ -2567,7 +2567,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installem_agent--agent_registration_password"></a>`agent_registration_password`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 em registration password
 
@@ -2599,7 +2599,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installem_agent--oms_host"></a>`oms_host`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 oms host
 
@@ -2607,7 +2607,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installem_agent--oms_port"></a>`oms_port`
 
-Data type: `Integer`
+Data type: `Optional[Integer]`
 
 oms port number
 
@@ -2615,7 +2615,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installem_agent--em_upload_port"></a>`em_upload_port`
 
-Data type: `Integer`
+Data type: `Optional[Integer]`
 
 em upload port
 
@@ -2680,7 +2680,7 @@ The following parameters are available in the `oradb::listener` defined type:
 
 ##### <a name="-oradb--listener--oracle_base"></a>`oracle_base`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 full path to the Oracle Base directory
 
@@ -2688,7 +2688,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--listener--oracle_home"></a>`oracle_home`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 full path to the Oracle Home directory inside Oracle Base
 
@@ -2769,7 +2769,7 @@ Default value: `lookup('oradb::version')`
 
 ##### <a name="-oradb--net--oracle_home"></a>`oracle_home`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 full path to the Oracle Home directory inside Oracle Base
 
@@ -2854,7 +2854,7 @@ The following parameters are available in the `oradb::opatch` defined type:
 
 ##### <a name="-oradb--opatch--oracle_product_home"></a>`oracle_product_home`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 full path to the Oracle Home directory
 
@@ -2910,7 +2910,7 @@ Default value: `'present'`
 
 ##### <a name="-oradb--opatch--patch_id"></a>`patch_id`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 the opatch id
 
@@ -2918,7 +2918,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--opatch--patch_file"></a>`patch_file`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 the opatch patch file
 
@@ -3014,7 +3014,7 @@ The following parameters are available in the `oradb::opatchupgrade` defined typ
 
 ##### <a name="-oradb--opatchupgrade--oracle_home"></a>`oracle_home`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 full path to the Oracle Home directory
 
@@ -3054,7 +3054,7 @@ Default value: `lookup('oradb::module_mountpoint')`
 
 ##### <a name="-oradb--opatchupgrade--patch_file"></a>`patch_file`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 the opatch upgrade patch file
 
@@ -3078,7 +3078,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--opatchupgrade--opversion"></a>`opversion`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 opatch version of current patch
 
@@ -3154,7 +3154,7 @@ Default value: `'11.1.1.7'`
 
 ##### <a name="-oradb--rcu--rcu_file"></a>`rcu_file`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 filename of the installation software
 
@@ -3234,7 +3234,7 @@ Default value: `'create'`
 
 ##### <a name="-oradb--rcu--db_server"></a>`db_server`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 the database server
 
@@ -3242,7 +3242,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--rcu--db_service"></a>`db_service`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 the database service name
 
@@ -3258,7 +3258,7 @@ Default value: `'sys'`
 
 ##### <a name="-oradb--rcu--sys_password"></a>`sys_password`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 the sys username password
 
@@ -3266,7 +3266,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--rcu--schema_prefix"></a>`schema_prefix`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 prefix of the rcu schemas
 
@@ -3274,7 +3274,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--rcu--repos_password"></a>`repos_password`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 the rcu schemas password
 
@@ -3338,7 +3338,7 @@ The following parameters are available in the `oradb::tnsnames` defined type:
 
 ##### <a name="-oradb--tnsnames--oracle_home"></a>`oracle_home`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 full path to the Oracle Home directory
 
@@ -3466,7 +3466,7 @@ The following parameters are available in the `oradb::utils::dborainst` defined 
 
 ##### <a name="-oradb--utils--dborainst--ora_inventory_dir"></a>`ora_inventory_dir`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 full path to the ora inventory directory
 

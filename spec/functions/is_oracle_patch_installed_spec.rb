@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require 'spec_helper'
-require 'puppetlabs_spec_helper/puppetlabs_spec/puppet_internals'
+#### require 'puppetlabs_spec_helper/puppetlabs_spec/puppet_internals'
 
 describe 'oradb::is_oracle_patch_installed', type: :puppet_function do
   context 'when opatch_patches fact available' do

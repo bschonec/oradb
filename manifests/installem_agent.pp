@@ -70,27 +70,27 @@
 #
 define oradb::installem_agent (
   Enum['12.1.0.3', '12.1.0.4', '12.1.0.5', '13.2.0.0', '13.3.0.0', '13.4.0.0'] $version  = '12.1.0.5',
-  Enum['agentPull', 'agentDeploy'] $install_type     = undef,
+  Optional[Enum['agentPull', 'agentDeploy']] $install_type     = undef,
   String $install_version                            = '12.1.0.5.0',
   String $install_platform                           = 'Linux x86-64',
-  String $source                                     = undef, # 'https://<OMS_HOST>:<OMS_PORT>/em/install/getAgentImage'|'/tmp/12.1.0.4.0_AgentCore_226_Linux_x64.zip'
+  Optional[String] $source                           = undef, # 'https://<OMS_HOST>:<OMS_PORT>/em/install/getAgentImage'|'/tmp/12.1.0.4.0_AgentCore_226_Linux_x64.zip'
   Optional[Stdlib::Absolutepath] $ora_inventory_dir  = undef,
-  Stdlib::Absolutepath $oracle_base_dir              = undef,
-  Stdlib::Absolutepath $agent_base_dir               = undef,
-  String $agent_instance_home_dir                    = undef,
-  String $agent_registration_password                = undef,
+  Optional[Stdlib::Absolutepath] $oracle_base_dir              = undef,
+  Optional[Stdlib::Absolutepath] $agent_base_dir               = undef,
+  Optional[String] $agent_instance_home_dir                    = undef,
+  Optional[String] $agent_registration_password                = undef,
   Integer $agent_port                                = 1830,
   String $sysman_user                                = 'sysman',
   Optional[String] $sysman_password                  = undef,
-  String $oms_host                                   = undef, # 'emapp.example.com'
-  Integer $oms_port                                  = undef, # 7802
-  Integer $em_upload_port                            = undef, # 14511
-  String $user                                       = lookup('oradb::user'),
-  String $group                                      = lookup('oradb::group_install'),
-  String $download_dir                               = lookup('oradb::download_dir'),
+  Optional[String] $oms_host                                   = undef, # 'emapp.example.com'
+  Optional[Integer] $oms_port                                  = undef, # 7802
+  Optional[Integer] $em_upload_port                            = undef, # 14511
+  String $user                                       = lookup('oradb::user'), # lint:ignore:lookup_in_parameter
+  String $group                                      = lookup('oradb::group_install'), # lint:ignore:lookup_in_parameter
+  String $download_dir                               = lookup('oradb::download_dir'), # lint:ignore:lookup_in_parameter
   Boolean $log_output                                = false,
   Boolean $ignore_sys_prerequisite                   = false,
-  String $oracle_hostname                            = lookup('oradb::oracle_hostname', { default_value => $facts['networking']['fqdn'] }),
+  String $oracle_hostname                            = lookup('oradb::oracle_hostname', { default_value => $facts['networking']['fqdn'] }), # lint:ignore:lookup_in_parameter
   Boolean $manage_curl                               = true,
 ) {
   # check if the oracle software already exists
@@ -155,7 +155,7 @@ define oradb::installem_agent (
         }
       }
 
-      exec { "agentPull ${title}":
+      exec { "agentPull ${title}": # lint:ignore:exec_idempotency
         command   => "curl ${source} --insecure -o ${download_dir}/AgentPull.sh",
         timeout   => 0,
         logoutput => $log_output,
@@ -166,7 +166,7 @@ define oradb::installem_agent (
         Db_directory_structure["oracle em agent structure ${version}"],],
       }
 
-      exec { "chmod ${title}":
+      exec { "chmod ${title}": # lint:ignore:exec_idempotency
         command   => "chmod +x ${download_dir}/AgentPull.sh",
         timeout   => 0,
         logoutput => $log_output,
@@ -194,7 +194,7 @@ define oradb::installem_agent (
 
       $command = "${download_dir}/AgentPull.sh ${param_ignore_prereq} LOGIN_USER=${sysman_user} LOGIN_PASSWORD=${sysman_password} PLATFORM=\"${install_platform}\" VERSION=${install_version} AGENT_BASE_DIR=${agent_base_dir} AGENT_REGISTRATION_PASSWORD=${agent_registration_password} ORACLE_HOSTNAME=${oracle_hostname} RSPFILE_LOC=${download_dir}/em_agent.properties"
 
-      exec { "agentPull execute ${title}":
+      exec { "agentPull execute ${title}": # lint:ignore:exec_idempotency
         command   => $command,
         timeout   => 0,
         logoutput => $log_output,
@@ -214,7 +214,7 @@ define oradb::installem_agent (
         $after_command = "${agent_base_dir}/core/${install_version}/root.sh"
       }
 
-      exec { "run em agent root.sh script ${title}":
+      exec { "run em agent root.sh script ${title}": # lint:ignore:exec_idempotency
         command   => $after_command,
         user      => 'root',
         group     => 'root',
@@ -230,7 +230,7 @@ define oradb::installem_agent (
         }
       }
 
-      exec { "extract ${source} ${title}":
+      exec { "extract ${source} ${title}": # lint:ignore:exec_idempotency
         command   => "unzip -o ${source} -d ${download_dir}/em_agent_${version}",
         timeout   => 0,
         logoutput => false,
@@ -247,7 +247,7 @@ define oradb::installem_agent (
         $command = "${download_dir}/em_agent_${version}/agentDeploy.sh ${param_ignore_prereq} AGENT_BASE_DIR=${agent_base_dir} AGENT_INSTANCE_HOME=${agent_instance_home_dir} AGENT_REGISTRATION_PASSWORD=${agent_registration_password} OMS_HOST=${oms_host} AGENT_PORT=${agent_port} EM_UPLOAD_PORT=${em_upload_port} ORACLE_HOSTNAME=${oracle_hostname}"
       }
 
-      exec { "agentDeploy execute ${title}":
+      exec { "agentDeploy execute ${title}": # lint:ignore:exec_idempotency
         command   => $command,
         timeout   => 0,
         logoutput => $log_output,
@@ -265,7 +265,7 @@ define oradb::installem_agent (
         $after_command = "${agent_base_dir}/core/${install_version}/root.sh"
       }
 
-      exec { "run em agent root.sh script ${title}":
+      exec { "run em agent root.sh script ${title}": # lint:ignore:exec_idempotency
         command   => $after_command,
         user      => 'root',
         group     => 'root',

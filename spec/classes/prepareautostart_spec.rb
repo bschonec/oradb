@@ -42,7 +42,7 @@ describe 'oradb::prepareautostart', type: :class do
     it do
       is_expected.to contain_file('/etc/oracle').
         with(
-          'ensure' => 'present',
+          'ensure' => 'file',
           'mode' => '0755',
           'owner' => 'root'
         )
@@ -51,7 +51,7 @@ describe 'oradb::prepareautostart', type: :class do
     it do
       is_expected.to contain_file('/tmp/oradb_smf.xml').
         with(
-          'ensure' => 'present',
+          'ensure' => 'file',
           'mode' => '0755',
           'owner' => 'root',
           'content' => %r{/etc/oracle}
@@ -80,7 +80,7 @@ describe 'oradb::prepareautostart', type: :class do
       is_expected.to contain_file('/etc/init.d/oracle').
         with(
           'content' => %r{LOCK_FILE=/var/lock/subsys/oracle},
-          'ensure'  => 'present',
+          'ensure'  => 'file',
           'mode'    => '0755',
           'owner'   => 'root'
         )

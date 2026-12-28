@@ -68,26 +68,27 @@
 #
 define oradb::installem (
   Enum['12.1.0.4', '12.1.0.5', '13.2.0.0'] $version = '12.1.0.5',
-  String $file                                      = undef,
+  Optional[Strin] $file                                      = undef,
   Optional[Stdlib::Absolutepath] $ora_inventory_dir = undef,
-  String $oracle_base_dir                           = undef,
-  String $oracle_home_dir                           = undef,
+  Optional[String] $oracle_base_dir                           = undef,
+  Optional[String] $oracle_home_dir                           = undef,
   Optional[String] $agent_base_dir                  = undef,
   Optional[String] $software_library_dir            = undef,
   String $weblogic_user                             = 'weblogic',
   Optional[String] $weblogic_password               = undef,
-  String $database_hostname                         = undef,
+  Optional[String] $database_hostname                         = undef,
   Integer $database_listener_port                   = 1521,
-  String $database_service_sid_name                 = undef,
-  String $database_sys_password                     = undef,
-  String $sysman_password                           = undef,
+  Optional[String] $database_service_sid_name                 = undef,
+  Optional[String] $database_sys_password                     = undef,
+  Optional[String] $sysman_password                           = undef,
   Optional[String] $agent_registration_password     = undef,
   Enum['SMALL', 'MEDIUM', 'LARGE'] $deployment_size = 'SMALL',
-  String $user                                      = lookup('oradb::user'),
-  String $group                                     = lookup('oradb::group_install'),
-  String $download_dir                              = lookup('oradb::download_dir'),
+  String $user                                      = lookup('oradb::user'), # lint:ignore:lookup_in_parameter
+  # lint:ignore:lookup_in_parameter
+  String $group                                     = lookup('oradb::group_install'), # lint:ignore:lookup_in_parameter
+  String $download_dir                              = lookup('oradb::download_dir'), # lint:ignore:lookup_in_parameter
   Boolean $zip_extract                              = true,
-  String $puppet_download_mnt_point                 = lookup('oradb::module_mountpoint'),
+  String $puppet_download_mnt_point                 = lookup('oradb::module_mountpoint'), # lint:ignore:lookup_in_parameter
   Boolean $remote_file                              = true,
   Boolean $log_output                               = false,
   Integer $admin_server_https_port                  = 7101,
@@ -101,7 +102,7 @@ define oradb::installem (
   Integer $bi_publisher_https_port                  = 9801,
   Integer $nodemanager_https_port                   = 7401,
   Integer $agent_port                               = 3872,
-  String $temp_dir                                  = lookup('oradb::tmp_dir'),# /tmp temporary directory for files extractions
+  String $temp_dir                                  = lookup('oradb::tmp_dir'), # lint:ignore:lookup_in_parameter
 ) {
   $supported_db_kernels = join( lookup('oradb::kernels'), '|')
   if ( $facts['kernel'] in $supported_db_kernels == false) {
@@ -243,7 +244,7 @@ define oradb::installem (
       # In $download_dir, will Puppet extract the ZIP files or is this a pre-extracted directory structure.
 
       if ( $version in ['12.1.0.4', '12.1.0.5']) {
-        exec { "extract ${download_dir}/${file1}":
+        exec { "extract ${download_dir}/${file1}": # lint:ignore:exec_idempotency
           command   => "unzip -o ${source}/${file1} -d ${download_dir}/${file}",
           timeout   => 0,
           logoutput => false,
@@ -253,7 +254,7 @@ define oradb::installem (
           require   => Db_directory_structure["oracle em structure ${version}"],
           before    => Exec["install oracle em ${title}"],
         }
-        exec { "extract ${download_dir}/${file2}":
+        exec { "extract ${download_dir}/${file2}": # lint:ignore:exec_idempotency
           command   => "unzip -o ${source}/${file2} -d ${download_dir}/${file}",
           timeout   => 0,
           logoutput => false,
@@ -263,7 +264,7 @@ define oradb::installem (
           require   => Exec["extract ${download_dir}/${file1}"],
           before    => Exec["install oracle em ${title}"],
         }
-        exec { "extract ${download_dir}/${file3}":
+        exec { "extract ${download_dir}/${file3}": # lint:ignore:exec_idempotency
           command   => "unzip -o ${source}/${file3} -d ${download_dir}/${file}",
           timeout   => 0,
           logoutput => false,
@@ -338,7 +339,7 @@ define oradb::installem (
       $command = "/bin/su - ${user} -c 'unset DISPLAY;${source}/${file1} -J-Djava.io.tmpdir=${temp_dir} -silent -waitforcompletion -ignoreSysPrereqs -ignorePrereq -responseFile ${download_dir}/em_install_${version}.rsp'"
     }
 
-    exec { "install oracle em ${title}":
+    exec { "install oracle em ${title}": # lint:ignore:exec_idempotency
       command   => $command,
       creates   => $oracle_home_dir,
       timeout   => 0,
@@ -352,7 +353,7 @@ define oradb::installem (
     }
 
     if ( $version in ['12.1.0.4', '12.1.0.5']) {
-      exec { "run root.sh script ${title}":
+      exec { "run root.sh script ${title}": # lint:ignore:exec_idempotency
         command   => "${oracle_home_dir}/oms/allroot.sh",
         user      => 'root',
         group     => 'root',
@@ -376,7 +377,7 @@ define oradb::installem (
     # cleanup
     if ( $zip_extract ) {
       if ( $version in ['12.1.0.4', '12.1.0.5']) {
-        exec { "remove oracle em extract folder ${title}":
+        exec { "remove oracle em extract folder ${title}": # lint:ignore:exec_idempotency
           command => "rm -rf ${download_dir}/${file}",
           user    => 'root',
           group   => 'root',
@@ -386,21 +387,21 @@ define oradb::installem (
       }
 
       if ( $remote_file == true ) {
-        exec { "remove oracle em file1 ${file1} ${title}":
+        exec { "remove oracle em file1 ${file1} ${title}": # lint:ignore:exec_idempotency
           command => "rm -rf ${download_dir}/${file1}",
           user    => 'root',
           group   => 'root',
           path    => $exec_path,
           require => Exec["install oracle em ${title}"],
         }
-        exec { "remove oracle em file2 ${file2} ${title}":
+        exec { "remove oracle em file2 ${file2} ${title}": # lint:ignore:exec_idempotency
           command => "rm -rf ${download_dir}/${file2}",
           user    => 'root',
           group   => 'root',
           path    => $exec_path,
           require => Exec["install oracle em ${title}"],
         }
-        exec { "remove oracle em file3 ${file3} ${title}":
+        exec { "remove oracle em file3 ${file3} ${title}": # lint:ignore:exec_idempotency
           command => "rm -rf ${download_dir}/${file3}",
           user    => 'root',
           group   => 'root',
@@ -408,28 +409,28 @@ define oradb::installem (
           require => Exec["install oracle em ${title}"],
         }
         if ( $total_files == 7 ) {
-          exec { "remove oracle em file4 ${file4} ${title}":
+          exec { "remove oracle em file4 ${file4} ${title}": # lint:ignore:exec_idempotency
             command => "rm -rf ${download_dir}/${file4}",
             user    => 'root',
             group   => 'root',
             path    => $exec_path,
             require => Exec["install oracle em ${title}"],
           }
-          exec { "remove oracle em file5 ${file5} ${title}":
+          exec { "remove oracle em file5 ${file5} ${title}": # lint:ignore:exec_idempotency
             command => "rm -rf ${download_dir}/${file5}",
             user    => 'root',
             group   => 'root',
             path    => $exec_path,
             require => Exec["install oracle em ${title}"],
           }
-          exec { "remove oracle em file6 ${file6} ${title}":
+          exec { "remove oracle em file6 ${file6} ${title}": # lint:ignore:exec_idempotency
             command => "rm -rf ${download_dir}/${file6}",
             user    => 'root',
             group   => 'root',
             path    => $exec_path,
             require => Exec["install oracle em ${title}"],
           }
-          exec { "remove oracle em file7 ${file7} ${title}":
+          exec { "remove oracle em file7 ${file7} ${title}": # lint:ignore:exec_idempotency
             command => "rm -rf ${download_dir}/${file7}",
             user    => 'root',
             group   => 'root',

@@ -35,20 +35,20 @@
 #
 define oradb::opatch (
   Enum['present', 'absent'] $ensure     = 'present',
-  String $oracle_product_home           = undef,
-  String $patch_id                      = undef,
-  String $patch_file                    = undef,
+  Optional[String] $oracle_product_home           = undef,
+  Optional[String] $patch_id                      = undef,
+  Optional[String] $patch_file                    = undef,
   Boolean $clusterware                  = false, # opatch auto or opatch apply
   Boolean $use_opatchauto_utility       = false,
   Optional[String] $bundle_sub_patch_id = undef,
   Optional[String] $bundle_sub_folder   = undef,
-  String $user                          = lookup('oradb::user'),
-  String $group                         = lookup('oradb::group'),
-  String $download_dir                  = lookup('oradb::download_dir'),
+  String $user                          = lookup('oradb::user'), # lint:ignore:lookup_in_parameter
+  String $group                         = lookup('oradb::group'), # lint:ignore:lookup_in_parameter
+  String $download_dir                  = lookup('oradb::download_dir'), # lint:ignore:lookup_in_parameter
   Boolean $ocmrf                        = false,
-  String $puppet_download_mnt_point     = lookup('oradb::module_mountpoint'),
-  Boolean $remote_file                  = true,
-  String $ora_inst_path                 = lookup('oradb::orainst_dir'),
+  String $puppet_download_mnt_point     = lookup('oradb::module_mountpoint'), # lint:ignore:lookup_in_parameter
+  Boolean $remote_file                  = true, # lint:ignore:lookup_in_parameter
+  String $ora_inst_path                 = lookup('oradb::orainst_dir'), # lint:ignore:lookup_in_parameter
 ) {
   $exec_path     = lookup('oradb::exec_path')
 

@@ -4,28 +4,38 @@ require 'spec_helper'
 
 describe 'oradb::installdb', type: :define do
   describe 'CentOS remote' do
-    default_params = {
-      version: '12.1.0.1',
-      file: 'linuxamd64_12c_database',
-      database_type: 'SE',
-      oracle_base: '/u01/app/oracle',
-      oracle_home: '/u01/app/oracle/product/12.1/db',
-      ora_inventory_dir: '/u01/app',
-      user: 'oracle',
-      group: 'dba',
-      group_install: 'oinstall',
-      group_oper: 'oper',
-      remote_file: true,
-      zip_extract: true,
-      download_dir: '/install',
-      puppet_download_mnt_point: '/software'
-    }
+    let(:default_params) do
+      {
+        version: '12.1.0.1',
+        file: 'linuxamd64_12c_database',
+        database_type: 'SE',
+        oracle_base: '/u01/app/oracle',
+        oracle_home: '/u01/app/oracle/product/12.1/db',
+        ora_inventory_dir: '/u01/app',
+        user: 'oracle',
+        group: 'dba',
+        group_install: 'oinstall',
+        group_oper: 'oper',
+        remote_file: true,
+        zip_extract: true,
+        download_dir: '/install',
+        puppet_download_mnt_point: '/software',
+      }
+    end
+
+    let(:default_facts) do
+      {
+        os: {
+          name: 'CentOS',
+          family: 'RedHat',
+        },
+        kernel: 'Linux',
+      }
+    end
+
     let(:params) { default_params }
     let(:facts) { default_facts }
     let(:title) { '12.1.0.1_Linux-x86-64' }
-
-    default_facts = { os: { name: 'CentOS', family: 'RedHat' },
-                      kernel: 'Linux' }
 
     context 'with no oradb_inst_loc_data fact' do
       describe 'oradb utils structure' do
@@ -52,16 +62,22 @@ describe 'oradb::installdb', type: :define do
     end
 
     context 'with oradb_inst_loc_data=/u01/app/oraInventory' do
-      facts = default_facts.merge({ oradb_inst_loc_data: '/u01/app/oraInventory' })
-      let(:facts) { facts }
+      let(:facts) do
+        default_facts.merge(
+          oradb_inst_loc_data: '/u01/app/oraInventory'
+        )
+      end
 
       it { is_expected.to contain_db_directory_structure('oracle structure 12.1.0.1_12.1.0.1_Linux-x86-64').with_ora_inventory_dir('/u01/app/oraInventory') }
       it { is_expected.to contain_oradb__utils__dborainst('database orainst 12.1.0.1_12.1.0.1_Linux-x86-64').with_ora_inventory_dir('/u01/app/oraInventory') }
     end
 
     context 'with ora_inventory_dir parameter provided' do
-      params = default_params.merge({ ora_inventory_dir: '/ora/inventory/dir' })
-      let(:params) { params }
+      let(:params) do
+        default_params.merge(
+          ora_inventory_dir: '/ora/inventory/dir'
+        )
+      end
 
       context 'and no oradb_inst_loc_data fact' do
         it { is_expected.to contain_db_directory_structure('oracle structure 12.1.0.1_12.1.0.1_Linux-x86-64').with_ora_inventory_dir('/ora/inventory/dir/oraInventory') }
@@ -70,8 +86,11 @@ describe 'oradb::installdb', type: :define do
 
       context 'and oradb_inst_loc_data fact' do
         # Even with the fact present, the provided ora_inventory_dir is used instead
-        facts = default_facts.merge({ oradb_inst_loc_data: '/u01/app/oraInventory' })
-        let(:facts) { facts }
+        let(:facts) do
+          default_facts.merge(
+            oradb_inst_loc_data: '/u01/app/oraInventory'
+          )
+        end
 
         it { is_expected.to contain_db_directory_structure('oracle structure 12.1.0.1_12.1.0.1_Linux-x86-64').with_ora_inventory_dir('/ora/inventory/dir/oraInventory') }
         it { is_expected.to contain_oradb__utils__dborainst('database orainst 12.1.0.1_12.1.0.1_Linux-x86-64').with_ora_inventory_dir('/ora/inventory/dir/oraInventory') }
@@ -79,8 +98,11 @@ describe 'oradb::installdb', type: :define do
     end
 
     context 'with invalid ora_inventory_dir parameter' do
-      params = default_params.merge({ ora_inventory_dir: 'not_an_absolute_path' })
-      let(:params) { params }
+      let(:params) do
+        default_params.merge(
+          ora_inventory_dir: 'not_an_absolute_path'
+        )
+      end
 
       it 'raises an error' do
         expect { expect(subject).to contain_db_directory_structure('oracle structure 12.1.0.1_12.1.0.1_Linux-x86-64') }.to raise_error Puppet::PreformattedError,
@@ -89,8 +111,11 @@ describe 'oradb::installdb', type: :define do
     end
 
     context 'with oracle base = /oracle' do
-      params = default_params.merge({ oracle_base: '/oracle' })
-      let(:params) { params }
+      let(:params) do
+        default_params.merge(
+          oracle_base: '/oracle'
+        )
+      end
 
       it { is_expected.to contain_db_directory_structure('oracle structure 12.1.0.1_12.1.0.1_Linux-x86-64').with_ora_inventory_dir('/u01/app/oraInventory') }
     end
@@ -192,8 +217,10 @@ describe 'oradb::installdb', type: :define do
     end
     let(:title) { '11.2.0.4_Linux-x86-64' }
     let(:facts) do
-      { os: { name: 'CentOS', family: 'RedHat' },
-        kernel: 'Linux' }
+      {
+        os: { name: 'CentOS', family: 'RedHat' },
+        kernel: 'Linux',
+      }
     end
 
     describe 'oradb utils structure' do
@@ -299,8 +326,10 @@ describe 'oradb::installdb', type: :define do
     end
     let(:title) { '11.2.0.3_Linux-x86-64' }
     let(:facts) do
-      { os: { name: 'OracleLinux', family: 'RedHat' },
-        kernel: 'Linux' }
+      {
+        os: { name: 'OracleLinux', family: 'RedHat' },
+        kernel: 'Linux',
+      }
     end
 
     describe 'oradb utils structure' do

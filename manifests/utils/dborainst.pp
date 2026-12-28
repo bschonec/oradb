@@ -13,7 +13,7 @@
 # @param os_group groupb
 #
 define oradb::utils::dborainst (
-  String $ora_inventory_dir = undef,
+  Optional[String] $ora_inventory_dir = undef,
   String $os_group          = lookup('oradb::group'),
 ) {
   $ora_inst_path = lookup('oradb::orainst_dir')
