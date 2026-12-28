@@ -40,8 +40,8 @@
 ### Functions
 
 * [`oradb::cleanpath`](#oradb--cleanpath): clean and return the path
-* [`oradb::is_oracle_patch_installed`](#oradb--is_oracle_patch_installed): check is Oracle patch is already installed
-* [`oradb::opatch_version`](#oradb--opatch_version): determine the opatch version of an oracle home
+* [`oradb::is_oracle_patch_installed`](#oradb--is_oracle_patch_installed): Checks whether an Oracle patch is already installed.
+* [`oradb::opatch_version`](#oradb--opatch_version): Determines the OPatch version of an Oracle home.
 * [`oradb::oracle_exists`](#oradb--oracle_exists): Check if the oracle software already exists on the vm
 
 ## Classes
@@ -3874,51 +3874,51 @@ some directory
 
 Type: Ruby 4.x API
 
-check is Oracle patch is already installed
+Checks whether an Oracle patch is already installed.
 
 #### Examples
 
-##### is_oracle_patch_installed
+##### 
 
 ```puppet
-oradb::is_oracle_patch_installed('/opt/oracle/db/','1111') => true
+oradb::is_oracle_patch_installed('/opt/oracle/db/', '1111') => true
 ```
 
 #### `oradb::is_oracle_patch_installed(String $oracle_home_path, String $patch_id)`
 
-check is Oracle patch is already installed
+Checks whether an Oracle patch is already installed.
 
-Returns: `Boolean` Return if it is found or not
+Returns: `Boolean` Whether the patch is installed.
 
 ##### Examples
 
-###### is_oracle_patch_installed
+###### 
 
 ```puppet
-oradb::is_oracle_patch_installed('/opt/oracle/db/','1111') => true
+oradb::is_oracle_patch_installed('/opt/oracle/db/', '1111') => true
 ```
 
 ##### `oracle_home_path`
 
 Data type: `String`
 
-full path to the oracle home directory
+Full path to the Oracle home directory.
 
 ##### `patch_id`
 
 Data type: `String`
 
-the patch id number
+Oracle patch ID number.
 
 ### <a name="oradb--opatch_version"></a>`oradb::opatch_version`
 
 Type: Ruby 4.x API
 
-determine the opatch version of an oracle home
+Determines the OPatch version of an Oracle home.
 
 #### Examples
 
-##### Finding an Oracle product
+##### 
 
 ```puppet
 oradb::opatch_version('/opt/oracle/db') => '11.1'
@@ -3926,13 +3926,13 @@ oradb::opatch_version('/opt/oracle/db') => '11.1'
 
 #### `oradb::opatch_version(String $oracle_home_path)`
 
-determine the opatch version of an oracle home
+Determines the OPatch version of an Oracle home.
 
-Returns: `String` Return opatch version
+Returns: `String` OPatch version or NotFound.
 
 ##### Examples
 
-###### Finding an Oracle product
+###### 
 
 ```puppet
 oradb::opatch_version('/opt/oracle/db') => '11.1'
@@ -3942,7 +3942,7 @@ oradb::opatch_version('/opt/oracle/db') => '11.1'
 
 Data type: `String`
 
-the full path to the oracle home directory
+Full path to the Oracle home directory.
 
 ### <a name="oradb--oracle_exists"></a>`oradb::oracle_exists`
 
