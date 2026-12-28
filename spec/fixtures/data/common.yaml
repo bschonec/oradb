@@ -1,0 +1,8 @@
+---
+oradb::user: oracle
+oradb::group: dba
+oradb::database_name: orcl
+oradb::host::service_name: ORCL
+oradb::exec_path: /usr/bin
+oradb::oratab: /etc/oratab
+oradb::dbora_dir: /etc/sysconfig

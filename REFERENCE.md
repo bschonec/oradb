@@ -817,11 +817,9 @@ Default value: `lookup('oradb::version')`
 
 ##### <a name="-oradb--database_pluggable--oracle_home_dir"></a>`oracle_home_dir`
 
-Data type: `Optional[String]`
+Data type: `Stdlib::Absolutepath`
 
 full path to the Oracle Home directory inside Oracle Base
-
-Default value: `undef`
 
 ##### <a name="-oradb--database_pluggable--user"></a>`user`
 
@@ -829,7 +827,7 @@ Data type: `String`
 
 operating system user
 
-Default value: `lookup('oradb::user')`
+Default value: `'oracle'`
 
 ##### <a name="-oradb--database_pluggable--group"></a>`group`
 
@@ -837,7 +835,7 @@ Data type: `String`
 
 the operating group name for using the oracle software
 
-Default value: `lookup('oradb::group')`
+Default value: `'dba'`
 
 ##### <a name="-oradb--database_pluggable--log_output"></a>`log_output`
 
@@ -857,19 +855,19 @@ Default value: `'present'`
 
 ##### <a name="-oradb--database_pluggable--source_db"></a>`source_db`
 
-Data type: `Optional[String]`
+Data type: `String`
 
 the source container database
 
-Default value: `undef`
+Default value: `'orcl'`
 
 ##### <a name="-oradb--database_pluggable--pdb_name"></a>`pdb_name`
 
-Data type: `Optional[String]`
+Data type: `String`
 
 the pluggable DB name
 
-Default value: `undef`
+Default value: `'pdb1'`
 
 ##### <a name="-oradb--database_pluggable--pdb_datafile_destination"></a>`pdb_datafile_destination`
 

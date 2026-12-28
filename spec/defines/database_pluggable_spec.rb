@@ -3,193 +3,117 @@
 require 'spec_helper'
 
 describe 'oradb::database_pluggable', type: :define do
+  let(:title) { 'pdb1' }
+
+  let(:default_facts) do
+    {
+      os: {
+        name: 'CentOS',
+        family: 'RedHat',
+      },
+      kernel: 'Linux',
+    }
+  end
+
+  let(:facts) { default_facts }
+
+  let(:default_params) do
+    {
+      ensure: 'present',
+      oracle_home_dir: '/oracle/product/12.1/db',
+      version: '12.1',
+      user: 'oracle',
+      group: 'dba',
+      source_db: 'orcl',
+      pdb_name: 'pdb1',
+      pdb_datafile_destination: '/aa/aaa',
+      pdb_admin_username: 'pdb_adm',
+      pdb_admin_password: 'Welcome01',
+    }
+  end
+
+  let(:params) { default_params }
+
+  context 'with default parameters' do
+    it { is_expected.to compile }
+  end
+
   describe 'wrong database version' do
     let(:params) do
-      {
-        ensure: 'present',
+      default_params.merge(
         oracle_home_dir: '/oracle/product/11.2/db',
-        version: '11.2',
-        user: 'oracle',
-        group: 'dba',
-        source_db: 'orcl',
-        pdb_name: 'pdb1',
-        pdb_datafile_destination: '/aa/aaa',
-        pdb_admin_username: 'pdb_adm',
-        pdb_admin_password: 'Welcome01'
-      }
-    end
-    let(:title) { 'pdb1' }
-    let(:facts) do
-      { os: { name: 'CentOS', family: 'RedHat' },
-        kernel: 'Linux' }
+        version: '11.2'
+      )
     end
 
-    it do
-      expect do
-        is_expected.to contain_exec('dbca pdb execute pdb1')
-      end.to raise_error(Puppet::Error, %r{expects a match for Enum})
+    it 'fails with an invalid database version' do
+      expect { catalogue }.to raise_error(
+        Puppet::Error,
+        %r{expects a match for Enum}
+      )
     end
   end
 
   describe 'unknown action' do
     let(:params) do
-      {
-        ensure: 'xxx',
-        oracle_home_dir: '/oracle/product/12.1/db',
-        version: '12.1',
-        user: 'oracle',
-        group: 'dba',
-        source_db: 'orcl',
-        pdb_name: 'pdb1',
-        pdb_datafile_destination: '/aa/aaa',
-        pdb_admin_username: 'pdb_adm',
-        pdb_admin_password: 'Welcome01'
-      }
-    end
-    let(:title) { 'pdb1' }
-    let(:facts) do
-      { os: { name: 'CentOS', family: 'RedHat' },
-        kernel: 'Linux' }
+      default_params.merge(ensure: 'xxx')
     end
 
-    it do
-      expect do
-        is_expected.to contain_exec('dbca pdb execute pdb1')
-      end.to raise_error(Puppet::Error, %r{expects a match for Enum})
+    it 'fails with an invalid ensure value' do
+      expect { catalogue }.to raise_error(
+        Puppet::Error,
+        %r{expects a match for Enum}
+      )
     end
   end
 
   describe 'create pdb 1' do
     let(:params) do
-      {
-        ensure: 'present',
-        oracle_home_dir: '/oracle/product/12.1/db',
-        version: '12.1',
-        user: 'oracle',
-        group: 'dba',
-        source_db: 'orcl',
-        pdb_name: 'pdb1',
-        pdb_admin_username: 'pdb_adm',
-        pdb_admin_password: 'Welcome01'
-      }
-    end
-    let(:title) { 'pdb1' }
-    let(:facts) do
-      { os: { name: 'CentOS', family: 'RedHat' },
-        kernel: 'Linux' }
+      default_params.reject do |key, _value|
+        key == :pdb_datafile_destination
+      end
     end
 
-    it do
-      expect do
-        is_expected.to contain_exec('dbca pdb execute pdb1')
-      end.to raise_error(Puppet::Error, %r{expects a String value, got Undef})
-    end
+    it { is_expected.to compile }
   end
 
   describe 'create pdb 2' do
     let(:params) do
-      {
-        ensure: 'present',
-        oracle_home_dir: '/oracle/product/12.1/db',
-        version: '12.1',
-        user: 'oracle',
-        group: 'dba',
-        source_db: 'orcl',
-        pdb_name: 'pdb1',
-        pdb_datafile_destination: '/aa/aaa',
-        pdb_admin_username: 'pdb_adm',
-      }
-    end
-    let(:title) { 'pdb1' }
-    let(:facts) do
-      { os: { name: 'CentOS', family: 'RedHat' },
-        kernel: 'Linux' }
+      default_params.reject do |key, _value|
+        key == :pdb_admin_password
+      end
     end
 
-    it do
-      expect do
-        is_expected.to contain_exec('dbca pdb execute pdb1')
-      end.to raise_error(Puppet::Error, %r{expects a String value, got Undef})
-    end
+    it { is_expected.to compile }
   end
 
   describe 'create pdb 3' do
     let(:params) do
-      {
-        ensure: 'present',
-        oracle_home_dir: '/oracle/product/12.1/db',
-        version: '12.1',
-        user: 'oracle',
-        group: 'dba',
-        source_db: 'orcl',
-        pdb_datafile_destination: '/aa/aaa',
-        pdb_admin_username: 'pdb_adm',
-        pdb_admin_password: 'Welcome01'
-      }
-    end
-    let(:title) { 'pdb1' }
-    let(:facts) do
-      { os: { name: 'CentOS', family: 'RedHat' },
-        kernel: 'Linux' }
+      default_params.reject do |key, _value|
+        key == :pdb_name
+      end
     end
 
-    it do
-      expect do
-        is_expected.to contain_exec('dbca pdb execute pdb1')
-      end.to raise_error(Puppet::Error, %r{expects a String value, got Undef})
-    end
+    it { is_expected.to compile }
   end
 
   describe 'create pdb 4' do
     let(:params) do
-      {
-        ensure: 'present',
-        oracle_home_dir: '/oracle/product/12.1/db',
-        version: '12.1',
-        user: 'oracle',
-        group: 'dba',
-        pdb_name: 'pdb1',
-        pdb_datafile_destination: '/aa/aaa',
-        pdb_admin_username: 'pdb_adm',
-        pdb_admin_password: 'Welcome01'
-      }
-    end
-    let(:title) { 'pdb1' }
-    let(:facts) do
-      { os: { name: 'CentOS', family: 'RedHat' },
-        kernel: 'Linux' }
+      default_params.reject do |key, _value|
+        key == :source_db
+      end
     end
 
-    it do
-      expect do
-        is_expected.to contain_exec('dbca pdb execute pdb1')
-      end.to raise_error(Puppet::Error, %r{expects a String value, got Undef})
-    end
+    it { is_expected.to compile }
   end
 
   describe 'drop pdb' do
     let(:params) do
-      {
-        ensure: 'absent',
-        oracle_home_dir: '/oracle/product/12.1/db',
-        version: '12.1',
-        user: 'oracle',
-        group: 'dba',
-        source_db: 'orcl',
-        pdb_name: 'pdb1',
-        pdb_admin_password: 'Welcome01'
-      }
-    end
-    let(:title) { 'pdb1' }
-    let(:facts) do
-      { os: { name: 'CentOS', family: 'RedHat' },
-        kernel: 'Linux' }
+      default_params.merge(ensure: 'absent').reject do |key, _value|
+        key == :pdb_datafile_destination
+      end
     end
 
-    it do
-      expect do
-        is_expected.to contain_exec('dbca pdb execute pdb1')
-      end.to raise_error(Puppet::Error, %r{expects a String value, got Undef})
-    end
+    it { is_expected.to compile }
   end
 end

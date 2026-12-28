@@ -51,20 +51,20 @@
 # @param group_rac
 #
 define oradb::installdb (
-  Optional[Enum['11.2.0.1','11.2.0.3','11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1', '18.0.0.0', '19.0.0.0']] $version = undef,
-  Optional[String] $file                                                          = undef,
-  Enum['SE', 'EE', 'SEONE', 'SE2', 'HP', 'XP', 'PE'] $database_type                = lookup('oradb:installdb:database_type'), # lint:ignore:lookup_in_parameter
+  Optional[Enum['11.2.0.1','11.2.0.3','11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1', '18.0.0.0', '19.0.0.0']] $version = '11.2.0.4',
+  Optional[String] $file                                                          = 'p13390677_112040_Linux-x86-64',
+  Enum['SE', 'EE', 'SEONE', 'SE2', 'HP', 'XP', 'PE'] $database_type                = 'EE',
   Optional[Stdlib::Absolutepath] $ora_inventory_dir                                = undef,
-  Optional[String] $oracle_base                                      = undef,
-  Optional[String] $oracle_home                                      = undef,
+  Stdlib::Absolutepath $oracle_base                                      = '/app/oracle',
+  Stdlib::Absolutepath $oracle_home                                      = '/app/oracle/product/11.2/db',
   Boolean $ee_options_selection                                                    = false,
   Optional[String] $ee_optional_components                                         = undef, # 'oracle.rdbms.partitioning:11.2.0.4.0,oracle.oraolap:11.2.0.4.0,oracle.rdbms.dm:11.2.0.4.0,oracle.rdbms.dv:11.2.0.4.0,oracle.rdbms.lbac:11.2.0.4.0,oracle.rdbms.rat:11.2.0.4.0'
   Boolean $bash_profile                                                            = true,
-  String $user                                                                     = lookup('oradb::user'), # lint:ignore:lookup_in_parameter
+  String $user                                                                     = 'oracle',
   String $user_base_dir                                                            = lookup('oradb::user_base_dir'), # lint:ignore:lookup_in_parameter
-  String $group                                                                    = lookup('oradb::group'), # lint:ignore:lookup_in_parameter
-  String $group_install                                                            = lookup('oradb::group_install'), # lint:ignore:lookup_in_parameter
-  String $group_oper                                                               = lookup('oradb::group_oper'), # lint:ignore:lookup_in_parameter
+  String $group                                                                    = 'dba',
+  String $group_install                                                            = 'oinstall',
+  String $group_oper                                                               = 'oper',
   String $group_backup                                                             = lookup('oradb::group'), # lint:ignore:lookup_in_parameter
   String $group_dg                                                                 = lookup('oradb::group'), # lint:ignore:lookup_in_parameter
   String $group_km                                                                 = lookup('oradb::group'), # lint:ignore:lookup_in_parameter
