@@ -14,7 +14,7 @@
 #
 define oradb::utils::dborainst (
   Optional[String] $ora_inventory_dir = undef,
-  String $os_group          = lookup('oradb::group'), # lint:ignore:exec_idempotency
+  String $os_group          = lookup('oradb::group'), # lint:ignore:lookup_in_parameter
 ) {
   $ora_inst_path = lookup('oradb::orainst_dir')
   if ( $facts['kernel'] == 'SunOS') {
