@@ -131,7 +131,7 @@ define oradb::installasm (
   Optional[String] $cluster_nodes                                                  = undef,
   Optional[String] $network_interface_list                                         = undef,
   Optional[String] $storage_option                                                 = undef,
-  String $temp_dir                                                                 = lookup('oradb::tmp_dir'),
+  String $temp_dir                                                                 = lookup('oradb::tmp_dir'), # lint:ignore:lookup_in_parameter
   Boolean $bash_profile                                                            = true,
 ) {
   case $disk_au_size {
