@@ -55,8 +55,8 @@
 define oradb::client (
   Optional[Enum['11.2.0.1','11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1','18.0.0.0','19.0.0.0']] $version = undef,
   Optional[String] $file                                                          = undef,
-  Optional[Stdlib::Absolutepath] $oracle_base                                     = undef,
-  Optional[Stdlib::Absolutepath] $oracle_home                                     = undef,
+  Stdlib::Absolutepath $oracle_base                                     = $oradb::oracle_base,
+  Stdlib::Absolutepath $oracle_home                                     = $oradb::oracle_home,
   Optional[Stdlib::Absolutepath] $ora_inventory_dir                     = undef,
   Integer $db_port                                                      = lookup('oradb::listener_port'), # lint:ignore:lookup_in_parameter
   String $user                                                          = lookup('oradb::user'), # lint:ignore:lookup_in_parameter

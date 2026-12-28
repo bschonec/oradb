@@ -51,12 +51,12 @@
 # @param group_rac
 #
 define oradb::installdb (
-  Optional[Enum['11.2.0.1','11.2.0.3','11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1', '18.0.0.0', '19.0.0.0']] $version = '11.2.0.4',
+  $version = $oradb::version,
   Optional[String] $file                                                          = 'p13390677_112040_Linux-x86-64',
-  Enum['SE', 'EE', 'SEONE', 'SE2', 'HP', 'XP', 'PE'] $database_type                = 'EE',
+  $database_type                = $oradb::database_type,
   Optional[Stdlib::Absolutepath] $ora_inventory_dir                                = undef,
-  Stdlib::Absolutepath $oracle_base                                      = '/app/oracle',
-  Stdlib::Absolutepath $oracle_home                                      = '/app/oracle/product/11.2/db',
+  Stdlib::Absolutepath $oracle_base                                      = $oradb::oracle_base,
+  Stdlib::Absolutepath $oracle_home                                      = $oradb::oracle_home,
   Boolean $ee_options_selection                                                    = false,
   Optional[String] $ee_optional_components                                         = undef, # 'oracle.rdbms.partitioning:11.2.0.4.0,oracle.oraolap:11.2.0.4.0,oracle.rdbms.dm:11.2.0.4.0,oracle.rdbms.dv:11.2.0.4.0,oracle.rdbms.lbac:11.2.0.4.0,oracle.rdbms.rat:11.2.0.4.0'
   Boolean $bash_profile                                                            = true,

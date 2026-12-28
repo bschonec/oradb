@@ -109,7 +109,7 @@ oradb::net_versions:
 - '19.3'
 oradb::tmp_dir: "/tmp"
 oradb::user: oracle
-oradb::version: '12.1'
+oradb::version: '12.1.0.1'
 
 # check on all supported database versions
 oradb::versions:

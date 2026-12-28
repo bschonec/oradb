@@ -6,7 +6,7 @@
 
 ### Classes
 
-* [`oradb`](#oradb): oradb  oradb init class
+* [`oradb`](#oradb)
 * [`oradb::prepareautostart`](#oradb--prepareautostart): prepareautostart  prepare autostart of the nodemanager for linux or solaris
 
 ### Defined types
@@ -48,9 +48,30 @@
 
 ### <a name="oradb"></a>`oradb`
 
-oradb
+The oradb class.
 
-oradb init class
+#### Parameters
+
+The following parameters are available in the `oradb` class:
+
+* [`oracle_base`](#-oradb--oracle_base)
+* [`oracle_home`](#-oradb--oracle_home)
+
+##### <a name="-oradb--oracle_base"></a>`oracle_base`
+
+Data type: `Stdlib::Absolutepath`
+
+
+
+Default value: `'/app/oracle'`
+
+##### <a name="-oradb--oracle_home"></a>`oracle_home`
+
+Data type: `Stdlib::Absolutepath`
+
+
+
+Default value: `'/app/oracle/product/11.2/db'`
 
 ### <a name="oradb--prepareautostart"></a>`oradb::prepareautostart`
 
@@ -248,19 +269,19 @@ Default value: `undef`
 
 ##### <a name="-oradb--client--oracle_base"></a>`oracle_base`
 
-Data type: `Optional[Stdlib::Absolutepath]`
+Data type: `Stdlib::Absolutepath`
 
 full path to the Oracle Base directory
 
-Default value: `undef`
+Default value: `$oradb::oracle_base`
 
 ##### <a name="-oradb--client--oracle_home"></a>`oracle_home`
 
-Data type: `Optional[Stdlib::Absolutepath]`
+Data type: `Stdlib::Absolutepath`
 
 full path to the Oracle Home directory inside Oracle Base
 
-Default value: `undef`
+Default value: `$oradb::oracle_home`
 
 ##### <a name="-oradb--client--ora_inventory_dir"></a>`ora_inventory_dir`
 
@@ -1790,7 +1811,7 @@ Data type: `Optional[Enum['11.2.0.1','11.2.0.3','11.2.0.4','12.1.0.1','12.1.0.2'
 
 Oracle installation version
 
-Default value: `undef`
+Default value: `'11.2.0.4'`
 
 ##### <a name="-oradb--installdb--file"></a>`file`
 
@@ -1798,23 +1819,23 @@ Data type: `Optional[String]`
 
 filename of the installation software
 
-Default value: `undef`
+Default value: `'p13390677_112040_Linux-x86-64'`
 
 ##### <a name="-oradb--installdb--oracle_base"></a>`oracle_base`
 
-Data type: `Optional[String]`
+Data type: `Stdlib::Absolutepath`
 
 full path to the Oracle Base directory
 
-Default value: `undef`
+Default value: `$oradb::oracle_base`
 
 ##### <a name="-oradb--installdb--oracle_home"></a>`oracle_home`
 
-Data type: `Optional[String]`
+Data type: `Stdlib::Absolutepath`
 
 full path to the Oracle Home directory inside Oracle Base
 
-Default value: `undef`
+Default value: `$oradb::oracle_home`
 
 ##### <a name="-oradb--installdb--ora_inventory_dir"></a>`ora_inventory_dir`
 
@@ -1830,7 +1851,7 @@ Data type: `String`
 
 operating system user
 
-Default value: `lookup('oradb::user')`
+Default value: `'oracle'`
 
 ##### <a name="-oradb--installdb--user_base_dir"></a>`user_base_dir`
 
@@ -1846,7 +1867,7 @@ Data type: `String`
 
 the operating group name for using the oracle software
 
-Default value: `lookup('oradb::group')`
+Default value: `'dba'`
 
 ##### <a name="-oradb--installdb--group_install"></a>`group_install`
 
@@ -1854,7 +1875,7 @@ Data type: `String`
 
 the operating group name for the installed software
 
-Default value: `lookup('oradb::group_install')`
+Default value: `'oinstall'`
 
 ##### <a name="-oradb--installdb--download_dir"></a>`download_dir`
 
@@ -1902,7 +1923,7 @@ Data type: `Enum['SE', 'EE', 'SEONE', 'SE2', 'HP', 'XP', 'PE']`
 
 
 
-Default value: `lookup('oradb:installdb:database_type')`
+Default value: `'EE'`
 
 ##### <a name="-oradb--installdb--ee_options_selection"></a>`ee_options_selection`
 
@@ -1926,7 +1947,7 @@ Data type: `String`
 
 
 
-Default value: `lookup('oradb::group_oper')`
+Default value: `'oper'`
 
 ##### <a name="-oradb--installdb--zip_extract"></a>`zip_extract`
 
