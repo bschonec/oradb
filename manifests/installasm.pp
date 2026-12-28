@@ -78,27 +78,27 @@
 # @param oms_port
 #
 define oradb::installasm (
-  Enum['11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1','18.0.0.0','19.0.0.0'] $version = undef,
-  String $file                                                                     = undef,
+  Optional[Enum['11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1','18.0.0.0','19.0.0.0']] $version = undef,
+  Optional[String] $file                                                          = undef,
   Enum['HA_CONFIG', 'CRS_CONFIG', 'UPGRADE', 'CRS_SWONLY'] $grid_type              = 'HA_CONFIG',
   Boolean $stand_alone                                                             = true, # in case of 'CRS_SWONLY' and used as stand alone or in RAC
   Boolean $config_asm                                                              = true,
   Boolean $install_cvuqdisk                                                        = false,
   String $cvuqdisk_rpmname                                                         = 'cvuqdisk-1.0.10-1.rpm',
-  String $grid_base                                                                = undef,
-  String $grid_home                                                                = undef,
+  Optional[String] $grid_base                                                      = undef,
+  Optional[String] $grid_home                                                      = undef,
   Optional[Stdlib::Absolutepath] $ora_inventory_dir                                = undef,
-  String $user                                                                     = lookup('oradb::grid::user'),
-  String $user_base_dir                                                            = lookup('oradb::user_base_dir'),
-  String $group                                                                    = lookup('oradb::grid::group'),
-  String $group_install                                                            = lookup('oradb::grid::group_install'),
-  String $group_oper                                                               = lookup('oradb::grid::group_oper'),
-  String $group_asm                                                                = lookup('oradb::grid::group_asm'),
-  String $download_dir                                                             = lookup('oradb::download_dir'),
+  Optional[String] $user                                                           = lookup('oradb::grid::user'), # lint:ignore:lookup_in_parameter
+  Optional[String] $user_base_dir                                                  = lookup('oradb::user_base_dir'), # lint:ignore:lookup_in_parameter
+  String $group                                                                    = lookup('oradb::grid::group'), # lint:ignore:lookup_in_parameter
+  String $group_install                                                            = lookup('oradb::grid::group_install'), # lint:ignore:lookup_in_parameter
+  String $group_oper                                                               = lookup('oradb::grid::group_oper'), # lint:ignore:lookup_in_parameter
+  String $group_asm                                                                = lookup('oradb::grid::group_asm'), # lint:ignore:lookup_in_parameter
+  String $download_dir                                                             = lookup('oradb::download_dir'), # lint:ignore:lookup_in_parameter
   Boolean $zip_extract                                                             = true,
-  String $puppet_download_mnt_point                                                = lookup('oradb::module_mountpoint'),
-  String $sys_asm_password                                                         = lookup('oradb::grid::default::password'),
-  String $asm_monitor_password                                                     = lookup('oradb::grid::default::password'),
+  String $puppet_download_mnt_point                                                = lookup('oradb::module_mountpoint'), # lint:ignore:lookup_in_parameter
+  String $sys_asm_password                                                         = lookup('oradb::grid::default::password'), # lint:ignore:lookup_in_parameter
+  String $asm_monitor_password                                                     = lookup('oradb::grid::default::password'), # lint:ignore:lookup_in_parameter
   String $asm_diskgroup                                                            = 'DATA',
   Optional[String] $gimr_diskgroup                                                 = undef,
   Optional[String] $disk_discovery_string                                          = undef,
@@ -296,7 +296,7 @@ define oradb::installasm (
           before    => Exec["install oracle grid ${title}"],
         }
         if ( $total_files > 1 ) {
-          exec { "extract ${download_dir}/${file2}":
+          exec { "extract ${download_dir}/${file2}": # lint:ignore:exec_idempotency
             command   => "unzip -o ${source}/${file2} -d ${download_dir}/${file_without_ext}",
             timeout   => 0,
             logoutput => false,
@@ -383,7 +383,7 @@ define oradb::installasm (
       $command = "/bin/sh -c 'unset DISPLAY;cd ${grid_base};${download_dir}/${file_without_ext}/grid/runInstaller -silent -waitforcompletion -ignoreSysPrereqs -ignorePrereq -responseFile ${download_dir}/grid_install_${version}.rsp'"
     }
 
-    exec { "install oracle grid ${title}":
+    exec { "install oracle grid ${title}": # lint:ignore:exec_idempotency
       command     => $command,
       # creates     => "${grid_home}/bin",
       environment => ["USER=${user}","LOGNAME=${user}"],
@@ -430,7 +430,7 @@ define oradb::installasm (
       }
     }
 
-    exec { "run root.sh grid script ${title}":
+    exec { "run root.sh grid script ${title}": # lint:ignore:exec_idempotency
       timeout   => 0,
       command   => "${grid_home}/root.sh",
       user      => 'root',
@@ -442,7 +442,7 @@ define oradb::installasm (
     }
 
     if ( $version in ['12.2.0.1','18.0.0.0','19.0.0.0'] and $grid_type != 'CRS_SWONLY' and $config_asm == true ) {
-      exec { "configure asm ${title}":
+      exec { "configure asm ${title}": # lint:ignore:exec_idempotency
         timeout   => 0,
         command   => "${grid_home}/gridSetup.sh -executeConfigTools -silent -responseFile ${download_dir}/grid_install_${version}.rsp",
         user      => $user,
@@ -468,7 +468,7 @@ define oradb::installasm (
     # cleanup
     if ( $zip_extract ) {
       if ($version != '12.2.0.1' and $version != '18.0.0.0' and $version != '19.0.0.0') {
-        exec { "remove oracle asm extract folder ${title}":
+        exec { "remove oracle asm extract folder ${title}": # lint:ignore:exec_idempotency
           command => "rm -rf ${download_dir}/${file_without_ext}",
           user    => 'root',
           group   => 'root',
@@ -479,7 +479,7 @@ define oradb::installasm (
 
       if ( $remote_file == true ) {
         if ( $total_files > 1 ) {
-          exec { "remove oracle asm file2 ${file2} ${title}":
+          exec { "remove oracle asm file2 ${file2} ${title}": # lint:ignore:exec_idempotency
             command => "rm -rf ${download_dir}/${file2}",
             user    => 'root',
             group   => 'root',
@@ -488,7 +488,7 @@ define oradb::installasm (
           }
         }
 
-        exec { "remove oracle asm file1 ${file1} ${title}":
+        exec { "remove oracle asm file1 ${file1} ${title}": # lint:ignore:exec_idempotency
           command => "rm -rf ${download_dir}/${file1}",
           user    => 'root',
           group   => 'root',
@@ -500,7 +500,7 @@ define oradb::installasm (
 
     if ( $grid_type == 'CRS_SWONLY' ) {
       if ( $stand_alone == true ) {
-        exec { 'Configuring Grid Infrastructure for a Stand-Alone Server':
+        exec { 'Configuring Grid Infrastructure for a Stand-Alone Server': # lint:ignore:exec_idempotency
           command   => "${grid_home}/perl/bin/perl -I${grid_home}/perl/lib -I${grid_home}/crs/install ${grid_home}/crs/install/roothas.pl",
           user      => 'root',
           group     => 'root',
@@ -522,7 +522,7 @@ define oradb::installasm (
         File[$grid_home],],
       }
 
-      exec { "run configToolAllCommands grid tool ${title}":
+      exec { "run configToolAllCommands grid tool ${title}": # lint:ignore:exec_idempotency
         timeout   => 0, # This can sometimes take a long time
         command   => "${grid_home}/cfgtoollogs/configToolAllCommands RESPONSE_FILE=${download_dir}/cfgrsp.properties",
         user      => $user,

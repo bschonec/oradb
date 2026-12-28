@@ -36,16 +36,16 @@
 #
 define oradb::database_pluggable (
   Enum['present', 'absent'] $ensure             = 'present',
-  Enum['12.1', '12.2', '18.3', '19.3'] $version = lookup('oradb::version'),
-  String $oracle_base                           = undef,
-  String $oracle_home_dir                       = undef,
-  String $user                                  = lookup('oradb::user'),
-  String $group                                 = lookup('oradb::group'),
-  String $source_db                             = undef,
-  String $pdb_name                              = undef,
-  String $pdb_datafile_destination              = undef,
+  Enum['12.1', '12.2', '18.3', '19.3'] $version = lookup('oradb::version'), # lint:ignore:lookup_in_parameter
+  Optional[String] $oracle_base                           = undef,
+  Optional[String] $oracle_home_dir                       = undef,
+  String $user                                  = lookup('oradb::user'), # lint:ignore:lookup_in_parameter
+  String $group                                 = lookup('oradb::group'), # lint:ignore:lookup_in_parameter
+  Optional[String] $source_db                             = undef,
+  Optional[String] $pdb_name                              = undef,
+  Optional[String] $pdb_datafile_destination              = undef,
   String $pdb_admin_username                    = 'pdb_adm',
-  String $pdb_admin_password                    = undef,
+  Optional[String] $pdb_admin_password                    = undef,
   Boolean $create_user_tablespace               = true,
   Boolean $log_output                           = false,
 ) {
@@ -54,7 +54,7 @@ define oradb::database_pluggable (
   if ( $ensure == 'present') {
     $command = "${oracle_home_dir}/bin/dbca -silent -createPluggableDatabase -sourceDB ${source_db} -pdbName ${pdb_name} -createPDBFrom DEFAULT -pdbAdminUserName ${pdb_admin_username} -pdbAdminPassword ${pdb_admin_password} -pdbDatafileDestination ${pdb_datafile_destination} -createUserTableSpace ${create_user_tablespace}"
 
-    exec { "dbca pdb execute ${title}":
+    exec { "dbca pdb execute ${title}": # lint:ignore:exec_idempotency
       command   => $command,
       timeout   => 0,
       path      => $exec_path,
@@ -68,7 +68,7 @@ define oradb::database_pluggable (
   } else {
     $command = "${oracle_home_dir}/bin/dbca -silent -deletePluggableDatabase -sourceDB ${source_db} -pdbName ${pdb_name}"
 
-    exec { "dbca pdb execute ${title}":
+    exec { "dbca pdb execute ${title}": # lint:ignore:exec_idempotency
       command   => $command,
       timeout   => 0,
       path      => $exec_path,

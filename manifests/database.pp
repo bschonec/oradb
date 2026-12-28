@@ -96,41 +96,41 @@
 # @param timeout
 #
 define oradb::database (
-  String $oracle_base                                             = undef,
-  String $oracle_home                                             = undef,
-  Enum['11.2', '12.1', '12.2', '18.3', '19.3'] $version           = lookup('oradb::version'),
-  String $user                                                    = lookup('oradb::user'),
-  String $group                                                   = lookup('oradb::group'),
-  String $download_dir                                            = lookup('oradb::download_dir'),
-  Enum['create','delete'] $action                                 = lookup('oradb::database::action'),
+  Optional[String] $oracle_base                                             = undef,
+  Optional[String] $oracle_home                                             = undef,
+  Enum['11.2', '12.1', '12.2', '18.3', '19.3'] $version           = lookup('oradb::version'), # lint:ignore:lookup_in_parameter
+  String $user                                                    = lookup('oradb::user'), # lint:ignore:lookup_in_parameter
+  String $group                                                   = lookup('oradb::group'), # lint:ignore:lookup_in_parameter
+  String $download_dir                                            = lookup('oradb::download_dir'), # lint:ignore:lookup_in_parameter
+  Enum['create','delete'] $action                                 = lookup('oradb::database::action'), # lint:ignore:lookup_in_parameter
   Optional[String] $template                                      = undef,
   Optional[String] $template_seeded                               = undef,
   Optional[Hash] $template_variables                              = undef, # for dbt template
-  String $db_name                                                 = lookup('oradb::database_name'),
+  String $db_name                                                 = lookup('oradb::database_name'), # lint:ignore:lookup_in_parameter
   Optional[String] $db_domain                                     = undef,
-  Integer $db_port                                                = lookup('oradb::listener_port'),
-  String $sys_password                                            = lookup('oradb::default::password'),
-  String $system_password                                         = lookup('oradb::default::password'),
+  Integer $db_port                                                = lookup('oradb::listener_port'), # lint:ignore:lookup_in_parameter
+  String $sys_password                                            = lookup('oradb::default::password'), # lint:ignore:lookup_in_parameter
+  String $system_password                                         = lookup('oradb::default::password'), # lint:ignore:lookup_in_parameter
   Optional[String] $data_file_destination                         = undef,
   Optional[String] $recovery_area_destination                     = undef,
-  String $character_set                                           = lookup('oradb::database::character_set'),
-  String $nationalcharacter_set                                   = lookup('oradb::database::nationalcharacter_set'),
+  String $character_set                                           = lookup('oradb::database::character_set'), # lint:ignore:lookup_in_parameter
+  String $nationalcharacter_set                                   = lookup('oradb::database::nationalcharacter_set'), # lint:ignore:lookup_in_parameter
   Optional[Hash] $init_params                                     = undef,
-  String $sample_schema                                           = lookup('oradb::database::sample_schema'),
-  Integer $memory_percentage                                      = lookup('oradb::database::memory_percentage'),
-  Integer $memory_total                                           = lookup('oradb::database::memory_total'),
-  Enum['MULTIPURPOSE', 'DATA_WAREHOUSING', 'OLTP'] $database_type = lookup('oradb::database::database_type'),
-  Enum['NONE', 'CENTRAL', 'LOCAL', 'ALL'] $em_configuration       = lookup('oradb::database::em_configuration'),
+  String $sample_schema                                           = lookup('oradb::database::sample_schema'), # lint:ignore:lookup_in_parameter
+  Integer $memory_percentage                                      = lookup('oradb::database::memory_percentage'), # lint:ignore:lookup_in_parameter
+  Integer $memory_total                                           = lookup('oradb::database::memory_total'), # lint:ignore:lookup_in_parameter
+  Enum['MULTIPURPOSE', 'DATA_WAREHOUSING', 'OLTP'] $database_type = lookup('oradb::database::database_type'), # lint:ignore:lookup_in_parameter
+  Enum['NONE', 'CENTRAL', 'LOCAL', 'ALL'] $em_configuration       = lookup('oradb::database::em_configuration'), # lint:ignore:lookup_in_parameter
   Optional[Enum['FS', 'CFS', 'ASM']] $storage_type                = undef,
-  String $asm_snmp_password                                       = lookup('oradb::default::password'),
-  String $db_snmp_password                                        = lookup('oradb::default::password'),
-  String $asm_diskgroup                                           = lookup('oradb::database::asm_diskgroup'),
+  String $asm_snmp_password                                       = lookup('oradb::default::password'), # lint:ignore:lookup_in_parameter
+  String $db_snmp_password                                        = lookup('oradb::default::password'), # lint:ignore:lookup_in_parameter
+  String $asm_diskgroup                                           = lookup('oradb::database::asm_diskgroup'), # lint:ignore:lookup_in_parameter
   Optional[String] $recovery_diskgroup                            = undef,
   Optional[String] $cluster_nodes                                 = undef, # comma separated list with at first the local and at second the remode host e.g. "racnode1,racnode2"
   Boolean $container_database                                     = false, # 12.1 feature for pluggable database
-  String $puppet_download_mnt_point                               = lookup('oradb::module_mountpoint'),
+  String $puppet_download_mnt_point                               = lookup('oradb::module_mountpoint'), # lint:ignore:lookup_in_parameter
   Boolean $automatic_memory_management                            = true, # for 12.2 , choose false when more than 4gb memory
-  Optional[Integer] $timeout                                      = 0,
+  Integer $timeout                                      = 0,
 ) {
   $supported_db_kernels = join( lookup('oradb::kernels'), '|')
   if ( $facts['kernel'] in $supported_db_kernels == false) {

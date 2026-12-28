@@ -24,10 +24,10 @@
 define oradb::dbactions (
   Enum['database', 'grid', 'asm'] $db_type                  = 'database',
   Optional[String] $oracle_home                             = undef,
-  String $user                                              = lookup('oradb::user'),
-  String $group                                             = lookup('oradb::group'),
+  String $user                                              = lookup('oradb::user'), # lint:ignore:lookup_in_parameter
+  String $group                                             = lookup('oradb::group'), # lint:ignore:lookup_in_parameter
   Enum['start', 'stop', 'running', 'abort','mount'] $action = 'start',
-  String $db_name                                           = lookup('oradb::database_name'),
+  String $db_name                                           = lookup('oradb::database_name'), # lint:ignore:lookup_in_parameter
   Enum['srvctl','sqlplus'] $provider                        = 'sqlplus',
 ) {
   if ( $db_type in ['grid','asm'] and $provider != 'srvctl') {

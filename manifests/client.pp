@@ -53,22 +53,22 @@
 # @param install_type
 #
 define oradb::client (
-  Enum['11.2.0.1','11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1','18.0.0.0','19.0.0.0'] $version = undef,
-  String $file                                                          = undef,
-  Stdlib::Absolutepath $oracle_base                                     = undef,
-  Stdlib::Absolutepath $oracle_home                                     = undef,
+  Optional[Enum['11.2.0.1','11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1','18.0.0.0','19.0.0.0']] $version = undef,
+  Optional[String] $file                                                          = undef,
+  Optional[Stdlib::Absolutepath] $oracle_base                                     = undef,
+  Optional[Stdlib::Absolutepath] $oracle_home                                     = undef,
   Optional[Stdlib::Absolutepath] $ora_inventory_dir                     = undef,
-  Integer $db_port                                                      = lookup('oradb::listener_port'),
-  String $user                                                          = lookup('oradb::user'),
-  String $user_base_dir                                                 = lookup('oradb::user_base_dir'),
-  String $group                                                         = lookup('oradb::group'),
-  String $group_install                                                 = lookup('oradb::group_install'),
-  String $download_dir                                                  = lookup('oradb::download_dir'),
+  Integer $db_port                                                      = lookup('oradb::listener_port'), # lint:ignore:lookup_in_parameter
+  String $user                                                          = lookup('oradb::user'), # lint:ignore:lookup_in_parameter
+  String $user_base_dir                                                 = lookup('oradb::user_base_dir'), # lint:ignore:lookup_in_parameter
+  String $group                                                         = lookup('oradb::group'), # lint:ignore:lookup_in_parameter
+  String $group_install                                                 = lookup('oradb::group_install'), # lint:ignore:lookup_in_parameter
+  String $download_dir                                                  = lookup('oradb::download_dir'), # lint:ignore:lookup_in_parameter
   Boolean $bash_profile                                                 = true,
-  String $puppet_download_mnt_point                                     = lookup('oradb::module_mountpoint'),
+  String $puppet_download_mnt_point                                     = lookup('oradb::module_mountpoint'), # lint:ignore:lookup_in_parameter
   Boolean $remote_file                                                  = true,
   Boolean $log_output                                                   = true,
-  String $temp_dir                                                      = lookup('oradb::tmp_dir'),
+  String $temp_dir                                                      = lookup('oradb::tmp_dir'), # lint:ignore:lookup_in_parameter
   Enum['client','client32'] $install_type                               = 'client',
   Boolean $image_install                                                = false,
 ) {
@@ -138,7 +138,7 @@ define oradb::client (
     }
 
     if ( $image_install ) {
-      exec { "extract ${download_dir}/${file}":
+      exec { "extract ${download_dir}/${file}": # lint:ignore:exec_idempotency
         command   => "unzip -o ${source}/${file} -d ${oracle_home}",
         timeout   => 0,
         path      => $exec_path,
@@ -148,7 +148,7 @@ define oradb::client (
         require   => Db_directory_structure["client structure ${title}"],
       }
     } else {
-      exec { "extract ${download_dir}/${file}":
+      exec { "extract ${download_dir}/${file}": # lint:ignore:exec_idempotency
         command   => "unzip -o ${source}/${file} -d ${download_dir}/client_${version}",
         timeout   => 0,
         path      => $exec_path,
@@ -185,7 +185,7 @@ define oradb::client (
       $command = "/bin/sh -c 'unset DISPLAY;${download_dir}/client_${version}/${install_type}/runInstaller -silent -waitforcompletion -ignoreSysPrereqs -ignorePrereq -responseFile ${download_dir}/db_${install_type}_${version}.rsp'"
     }
     # In $download_dir, will Puppet extract the ZIP files or is this a pre-extracted directory structure.
-    exec { "install oracle client ${title}":
+    exec { "install oracle client ${title}": # lint:ignore:exec_idempotency
       command     => $command,
       require     => [Oradb::Utils::Dborainst["oracle orainst ${title}"],
         File["${download_dir}/db_${install_type}_${version}.rsp"],
@@ -200,7 +200,7 @@ define oradb::client (
       environment => "TEMP=${temp_dir}",
     }
 
-    exec { "run root.sh script ${title}":
+    exec { "run root.sh script ${title}": # lint:ignore:exec_idempotency
       command   => "${oracle_home}/root.sh",
       user      => 'root',
       group     => 'root',
@@ -218,7 +218,7 @@ define oradb::client (
       group   => $group,
     }
 
-    exec { "install oracle net ${title}":
+    exec { "install oracle net ${title}": # lint:ignore:exec_idempotency
       command   => "${oracle_home}/bin/netca /silent /responsefile ${download_dir}/netca_${install_type}_${version}.rsp",
       require   => [File["${download_dir}/netca_${install_type}_${version}.rsp"],Exec["run root.sh script ${title}"],],
       creates   => "${oracle_home}/network/admin/sqlnet.ora",
@@ -244,7 +244,7 @@ define oradb::client (
     }
 
     # cleanup
-    exec { "remove oracle client extract folder ${title}":
+    exec { "remove oracle client extract folder ${title}": # lint:ignore:exec_idempotency
       command => "rm -rf ${download_dir}/client_${version}",
       user    => 'root',
       group   => 'root',
@@ -253,7 +253,7 @@ define oradb::client (
     }
 
     if ( $remote_file == true ) {
-      exec { "remove oracle client file ${file} ${title}":
+      exec { "remove oracle client file ${file} ${title}": # lint:ignore:exec_idempotency
         command => "rm -rf ${download_dir}/${file}",
         user    => 'root',
         group   => 'root',

@@ -232,7 +232,7 @@ The following parameters are available in the `oradb::client` defined type:
 
 ##### <a name="-oradb--client--version"></a>`version`
 
-Data type: `Enum['11.2.0.1','11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1','18.0.0.0','19.0.0.0']`
+Data type: `Optional[Enum['11.2.0.1','11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1','18.0.0.0','19.0.0.0']]`
 
 Oracle installation version
 
@@ -240,7 +240,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--client--file"></a>`file`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 filename of the installation software
 
@@ -248,7 +248,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--client--oracle_base"></a>`oracle_base`
 
-Data type: `Stdlib::Absolutepath`
+Data type: `Optional[Stdlib::Absolutepath]`
 
 full path to the Oracle Base directory
 
@@ -256,7 +256,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--client--oracle_home"></a>`oracle_home`
 
-Data type: `Stdlib::Absolutepath`
+Data type: `Optional[Stdlib::Absolutepath]`
 
 full path to the Oracle Home directory inside Oracle Base
 
@@ -483,7 +483,7 @@ The following parameters are available in the `oradb::database` defined type:
 
 ##### <a name="-oradb--database--oracle_base"></a>`oracle_base`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 full path to the Oracle Base directory
 
@@ -491,7 +491,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--database--oracle_home"></a>`oracle_home`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 full path to the Oracle Home directory inside Oracle Base
 
@@ -755,7 +755,7 @@ Default value: `true`
 
 ##### <a name="-oradb--database--timeout"></a>`timeout`
 
-Data type: `Optional[Integer]`
+Data type: `Integer`
 
 
 
@@ -817,7 +817,7 @@ Default value: `lookup('oradb::version')`
 
 ##### <a name="-oradb--database_pluggable--oracle_home_dir"></a>`oracle_home_dir`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 full path to the Oracle Home directory inside Oracle Base
 
@@ -857,7 +857,7 @@ Default value: `'present'`
 
 ##### <a name="-oradb--database_pluggable--source_db"></a>`source_db`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 the source container database
 
@@ -865,7 +865,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--database_pluggable--pdb_name"></a>`pdb_name`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 the pluggable DB name
 
@@ -873,7 +873,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--database_pluggable--pdb_datafile_destination"></a>`pdb_datafile_destination`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 the pluggable DB datafile location
 
@@ -889,7 +889,7 @@ Default value: `'pdb_adm'`
 
 ##### <a name="-oradb--database_pluggable--pdb_admin_password"></a>`pdb_admin_password`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 the pluggable DB admin password
 
@@ -905,7 +905,7 @@ Default value: `true`
 
 ##### <a name="-oradb--database_pluggable--oracle_base"></a>`oracle_base`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 
 
@@ -1066,9 +1066,6 @@ The following parameters are available in the `oradb::goldengate` defined type:
 * [`database_version`](#-oradb--goldengate--database_version)
 * [`oracle_base`](#-oradb--goldengate--oracle_base)
 * [`ora_inventory_dir`](#-oradb--goldengate--ora_inventory_dir)
-* [`database_version`](#-oradb--goldengate--database_version)
-* [`oracle_base`](#-oradb--goldengate--oracle_base)
-* [`ora_inventory_dir`](#-oradb--goldengate--ora_inventory_dir)
 * [`manager_port`](#-oradb--goldengate--manager_port)
 * [`goldengate_home`](#-oradb--goldengate--goldengate_home)
 * [`user`](#-oradb--goldengate--user)
@@ -1088,7 +1085,7 @@ Default value: `'12.2.1'`
 
 ##### <a name="-oradb--goldengate--file"></a>`file`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 goldengate installation file
 
@@ -1134,24 +1131,6 @@ full path to the oracle inventory directory only for 12c
 
 Default value: `undef`
 
-##### <a name="-oradb--goldengate--database_version"></a>`database_version`
-
-for oracle database 11g or 12c only for 12c
-
-Default value: `'ORA11g'`
-
-##### <a name="-oradb--goldengate--oracle_base"></a>`oracle_base`
-
-oracle base directory only for 12c
-
-Default value: `undef`
-
-##### <a name="-oradb--goldengate--ora_inventory_dir"></a>`ora_inventory_dir`
-
-full path to the oracle inventory directory only for 12c
-
-Default value: `undef`
-
 ##### <a name="-oradb--goldengate--manager_port"></a>`manager_port`
 
 Data type: `Optional[Integer]`
@@ -1162,7 +1141,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--goldengate--goldengate_home"></a>`goldengate_home`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 full path to the goldengate home under oracle base
 
@@ -1307,7 +1286,7 @@ The following parameters are available in the `oradb::installasm` defined type:
 
 ##### <a name="-oradb--installasm--version"></a>`version`
 
-Data type: `Enum['11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1','18.0.0.0','19.0.0.0']`
+Data type: `Optional[Enum['11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1','18.0.0.0','19.0.0.0']]`
 
 Oracle installation version
 
@@ -1315,7 +1294,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installasm--file"></a>`file`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 filename of the installation software
 
@@ -1323,7 +1302,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installasm--grid_base"></a>`grid_base`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 full path to the Oracle Grid Base directory
 
@@ -1331,7 +1310,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installasm--grid_home"></a>`grid_home`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 full path to the Oracle Grid Home directory inside Oracle Grid Base
 
@@ -1347,7 +1326,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installasm--user"></a>`user`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 operating system user
 
@@ -1355,7 +1334,7 @@ Default value: `lookup('oradb::grid::user')`
 
 ##### <a name="-oradb--installasm--user_base_dir"></a>`user_base_dir`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 the location of the base user homes
 

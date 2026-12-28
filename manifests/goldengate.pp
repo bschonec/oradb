@@ -54,9 +54,6 @@
 # @param database_version for oracle database 11g or 12c only for 12c
 # @param oracle_base oracle base directory only for 12c
 # @param ora_inventory_dir full path to the oracle inventory directory only for 12c
-# @param database_version for oracle database 11g or 12c only for 12c
-# @param oracle_base oracle base directory only for 12c
-# @param ora_inventory_dir full path to the oracle inventory directory only for 12c
 # @param manager_port manager port number
 # @param goldengate_home full path to the goldengate home under oracle base
 # @param user operating system username
@@ -68,20 +65,20 @@
 #
 define oradb::goldengate (
   String $version                                                = '12.2.1',
-  String $file                                                   = undef,
+  Optional[String] $file                                                   = undef,
   Optional[String] $tar_file                                     = undef,     # only for < 12.1.2
   Enum['Oracle'] $database_type                                  = 'Oracle',  # only for > 12.1.2
   Enum['ORA11g', 'ORA12c', 'ORA18c', 'ORA19c'] $database_version = 'ORA11g',  # only for > 12.1.2
   Optional[String] $database_home                                = undef,     # only for > 12.1.2
   Optional[String] $oracle_base                                  = undef,     # only for > 12.1.2
   Optional[Stdlib::Absolutepath] $ora_inventory_dir              = undef,     # only for > 12.1.2
-  String $goldengate_home                                        = undef,
+  Optional[String] $goldengate_home                                        = undef,
   Optional[Integer] $manager_port                                = undef,
   String $user                                                   = 'ggate',
-  String $group                                                  = lookup('oradb::group'),
-  String $group_install                                          = lookup('oradb::group_install'),
-  String $download_dir                                           = lookup('oradb::download_dir'),
-  String $puppet_download_mnt_point                              = lookup('oradb::module_mountpoint'),
+  String $group                                                  = lookup('oradb::group'), # lint:ignore:lookup_in_parameter
+  String $group_install                                          = lookup('oradb::group_install'), # lint:ignore:lookup_in_parameter
+  String $download_dir                                           = lookup('oradb::download_dir'), # lint:ignore:lookup_in_parameter
+  String $puppet_download_mnt_point                              = lookup('oradb::module_mountpoint'), # lint:ignore:lookup_in_parameter
 ) {
   $exec_path = lookup('oradb::exec_path')
 
@@ -199,7 +196,7 @@ define oradb::goldengate (
       group  => $group,
     }
 
-    exec { "extract gg ${title}":
+    exec { "extract gg ${title}": # lint:ignore:exec_idempotency
       command   => "unzip -o ${download_dir}/${file} -d ${download_dir}",
       require   => File["${download_dir}/${file}"],
       creates   => "${download_dir}/${tar_file}",
@@ -219,7 +216,7 @@ define oradb::goldengate (
       group   => $group,
     }
 
-    exec { "extract tar ${title}":
+    exec { "extract tar ${title}": # lint:ignore:exec_idempotency
       command   => "tar -xf ${download_dir}/${tar_file} -C ${goldengate_home}",
       require   => [File[$goldengate_home],
       Exec["extract gg ${title}"]],
