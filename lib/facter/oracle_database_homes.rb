@@ -34,7 +34,7 @@ def get_ora_inv_path
 end
 
 def get_opatch_version(name)
-  opatchOut = Facter::Util::Resolution.exec(name + '/OPatch/opatch version')
+  opatchOut = Facter::Util::Resolution.execute(name + '/OPatch/opatch version')
 
   if opatchOut.nil?
     opatchver = 'Error;'
@@ -46,7 +46,7 @@ def get_opatch_version(name)
 end
 
 def get_opatch_patches(name)
-  opatch_out = Facter::Util::Resolution.exec(get_su_command + get_database_user + ' -c "' + name + '/OPatch/opatch lspatches"')
+  opatch_out = Facter::Util::Resolution.execute(get_su_command + get_database_user + ' -c "' + name + '/OPatch/opatch lspatches"')
   return nil if opatch_out.nil?
 
   opatch_out.each_line.collect do |line|

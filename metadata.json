@@ -1,12 +1,12 @@
 {
-  "name": "biemond-oradb",
+  "name": "bschonec-oradb",
   "version": "3.0.19",
-  "author": "Edwin Biemond",
+  "author": "Brian Schonecker",
   "summary": "Oracle Database 11.2, 12.1, 12.2 & 18 for Linux & Solaris plus ASM, Client, Enterprise Manager & GoldenGate",
   "license": "Apache-2.0",
-  "source": "https://github.com/biemond/biemond-oradb",
-  "project_page": "https://github.com/biemond/biemond-oradb",
-  "issues_url": "https://github.com/biemond/biemond-oradb/issues",
+  "source": "https://github.com/bschonec/biemond-oradb",
+  "project_page": "https://github.com/bschonec/biemond-oradb",
+  "issues_url": "https://github.com/bschonec/biemond-oradb/issues",
   "dependencies": [
     {
       "name": "puppetlabs/concat",
