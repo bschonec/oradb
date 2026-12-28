@@ -84,7 +84,6 @@ define oradb::installem (
   Optional[String] $agent_registration_password     = undef,
   Enum['SMALL', 'MEDIUM', 'LARGE'] $deployment_size = 'SMALL',
   String $user                                      = lookup('oradb::user'), # lint:ignore:lookup_in_parameter
-  # lint:ignore:lookup_in_parameter
   String $group                                     = lookup('oradb::group_install'), # lint:ignore:lookup_in_parameter
   String $download_dir                              = lookup('oradb::download_dir'), # lint:ignore:lookup_in_parameter
   Boolean $zip_extract                              = true,
