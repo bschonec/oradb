@@ -2627,7 +2627,7 @@ Data type: `String`
 
 the FQDN hostname to install the agent on
 
-Default value: `lookup('oradb::oracle_hostname',{default_value => $facts['networking']['fqdn']})`
+Default value: `lookup('oradb::oracle_hostname', { default_value => $facts['networking']['fqdn'] })`
 
 ##### <a name="-oradb--installem_agent--manage_curl"></a>`manage_curl`
 
@@ -3366,7 +3366,7 @@ Data type: `Hash`
 
 the tnsnames connection details
 
-Default value: `{ myserver => { host => undef, port => '1521', protocol => 'TCP' }}`
+Default value: `{ myserver => { host => undef, port => '1521', protocol => 'TCP' } }`
 
 ##### <a name="-oradb--tnsnames--loadbalance"></a>`loadbalance`
 
