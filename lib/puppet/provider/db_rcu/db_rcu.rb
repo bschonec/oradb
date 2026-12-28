@@ -1,4 +1,5 @@
 Puppet::Type.type(:db_rcu).provide(:db_rcu) do
+  desc "TODO"
   def self.instances
     []
   end

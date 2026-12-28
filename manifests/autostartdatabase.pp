@@ -18,15 +18,30 @@
 # @param service_name
 #
 define oradb::autostartdatabase (
-  String $oracle_home  = undef,
-  String $db_name      = lookup('oradb::database_name'),
-  String $user         = lookup('oradb::user'),
-  String $service_name = lookup('oradb::host::service_name')
+  Optional[String] $oracle_home  = undef,
+  Optional[String] $db_name      = undef,
+  Optional[String] $user         = undef,
+  Optional[String] $service_name = undef,
 ) {
+  $effective_db_name = $db_name ? {
+    undef   => lookup('oradb::database_name', String),
+    default => $db_name,
+  }
+
+  $effective_user = $user ? {
+    undef   => lookup('oradb::user', String),
+    default => $user,
+  }
+
+  $effective_service_name = $service_name ? {
+    undef   => lookup('oradb::host::service_name', String),
+    default => $service_name,
+  }
+
   class { 'oradb::prepareautostart':
     oracle_home  => $oracle_home,
-    user         => $user,
-    service_name => $service_name,
+    user         => $effective_user,
+    service_name => $effective_service_name,
   }
 
   $exec_path      = lookup('oradb::exec_path')
@@ -45,10 +60,10 @@ define oradb::autostartdatabase (
     }
   }
 
-  exec { "set ${service_name} ${db_name}:${oracle_home}":
+  exec { "set ${effective_service_name} ${effective_db_name}:${oracle_home}":
     command   => $sed_command,
-    unless    => "/bin/grep '^${db_name}:${oracle_home}:Y' ${oratab}",
-    require   => File["${dbora_location}/${service_name}"],
+    unless    => "/bin/grep '^${effective_db_name}:${oracle_home}:Y' ${oratab}",
+    require   => File["${dbora_location}/${effective_service_name}"],
     path      => $exec_path,
     logoutput => true,
   }

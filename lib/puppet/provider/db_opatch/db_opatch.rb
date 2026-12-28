@@ -1,4 +1,5 @@
 Puppet::Type.type(:db_opatch).provide(:db_opatch) do
+  desc "TODO"
   def self.instances
     []
   end

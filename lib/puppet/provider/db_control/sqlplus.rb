@@ -1,4 +1,5 @@
 Puppet::Type.type(:db_control).provide(:sqlplus, :parent => :base) do
+  desc "TODO"
 
 #
   # This is bit of a hack. id is always root, but we need to declare a default provider

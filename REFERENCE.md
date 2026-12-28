@@ -135,7 +135,7 @@ The following parameters are available in the `oradb::autostartdatabase` defined
 
 ##### <a name="-oradb--autostartdatabase--oracle_home"></a>`oracle_home`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 
 
@@ -143,27 +143,27 @@ Default value: `undef`
 
 ##### <a name="-oradb--autostartdatabase--db_name"></a>`db_name`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 
 
-Default value: `lookup('oradb::database_name')`
+Default value: `undef`
 
 ##### <a name="-oradb--autostartdatabase--user"></a>`user`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 
 
-Default value: `lookup('oradb::user')`
+Default value: `undef`
 
 ##### <a name="-oradb--autostartdatabase--service_name"></a>`service_name`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 
 
-Default value: `lookup('oradb::host::service_name')`
+Default value: `undef`
 
 ### <a name="oradb--client"></a>`oradb::client`
 

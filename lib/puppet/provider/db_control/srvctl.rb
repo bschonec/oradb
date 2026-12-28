@@ -1,4 +1,5 @@
 Puppet::Type.type(:db_control).provide(:srvctl, :parent => :base) do
+  desc "TODO"
 
 
   def instance_control(action)

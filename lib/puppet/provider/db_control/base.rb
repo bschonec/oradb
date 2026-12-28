@@ -1,4 +1,6 @@
+# TODO
 Puppet::Type.type(:db_control).provide(:base) do
+  desc "TODO"
 
   confine :true => false # This is NEVER a valid provider. It is just used as a base class
 

@@ -1,6 +1,7 @@
 require 'fileutils'
 
 Puppet::Type.type(:db_directory_structure).provide(:db_directory_structure) do
+  desc "TODO"
   def configure
     name            = resource[:name]
     oracle_base     = resource[:oracle_base_dir]
