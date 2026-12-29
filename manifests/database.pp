@@ -96,13 +96,13 @@
 # @param timeout
 #
 define oradb::database (
-  Optional[String] $oracle_base                                             = undef,
-  Optional[String] $oracle_home                                             = undef,
-  Enum['11.2', '12.1', '12.2', '18.3', '19.3'] $version           = lookup('oradb::version'), # lint:ignore:lookup_in_parameter
-  String $user                                                    = lookup('oradb::user'), # lint:ignore:lookup_in_parameter
-  String $group                                                   = lookup('oradb::group'), # lint:ignore:lookup_in_parameter
-  String $download_dir                                            = lookup('oradb::download_dir'), # lint:ignore:lookup_in_parameter
-  Enum['create','delete'] $action                                 = lookup('oradb::database::action'), # lint:ignore:lookup_in_parameter
+  $oracle_base                                             = $oradb::oracle_base,
+  $oracle_home                                             = $oradb::oracle_home,
+  Enum['11.2', '12.1', '12.2', '18.3', '19.3'] $version           = '11.2',
+  String $user                                                    = $oradb::user,
+  String $group                                                   = $oradb::group,
+  String $download_dir                                            = $oradb::download_dir,
+  Enum['create','delete'] $action                                 = 'create',
   Optional[String] $template                                      = undef,
   Optional[String] $template_seeded                               = undef,
   Optional[Hash] $template_variables                              = undef, # for dbt template
@@ -128,7 +128,7 @@ define oradb::database (
   Optional[String] $recovery_diskgroup                            = undef,
   Optional[String] $cluster_nodes                                 = undef, # comma separated list with at first the local and at second the remode host e.g. "racnode1,racnode2"
   Boolean $container_database                                     = false, # 12.1 feature for pluggable database
-  String $puppet_download_mnt_point                               = lookup('oradb::module_mountpoint'), # lint:ignore:lookup_in_parameter
+  String $puppet_download_mnt_point                               = $oradb::module_mountpoint,
   Boolean $automatic_memory_management                            = true, # for 12.2 , choose false when more than 4gb memory
   Integer $timeout                                      = 0,
 ) {

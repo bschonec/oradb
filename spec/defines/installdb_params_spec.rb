@@ -3,223 +3,64 @@
 require 'spec_helper'
 
 describe 'oradb::installdb', type: :define do
-
-  describe 'with default parameters' do
-    let(:facts) do
-      { os: { name: 'CentOS', family: 'RedHat' },
-        kernel: 'Linux' }
-    end
-    let(:params) do
-      {
-        version: '11.2.0.4',
-        oracle_base: '/oracle',
-        oracle_home: '/oracle/product/11.2/db',
-      }
-    end
-    let(:title) { '10.2.0.4_Linux-x86-64' }
   let(:pre_condition) do
     "class { 'oradb': }"
   end
 
-        it { is_expected.to compile}
-
+  let(:params) do
+    {
+      zip_extract: false,
+    }
   end
 
-  describe 'wrong db version' do
-    let(:params) do
-      {
-        version: '10.2.0.4',
-        file: 'linuxamd64_10gR2_database',
-        database_type: 'SE',
-        oracle_base: '/oracle',
-        oracle_home: '/oracle/product/10.2/db',
-        remote_file: false,
-        zip_extract: false,
-        download_dir: '/install',
-        puppet_download_mnt_point: '/software',
-      }
-    end
-    let(:title) { '10.2.0.4_Linux-x86-64' }
-    let(:facts) do
-      { os: { name: 'CentOS', family: 'RedHat' },
-        kernel: 'Linux' }
-    end
+  on_supported_os.each do |_os, os_facts|
+    let(:facts) { os_facts }
+    let(:title) { 'dbinstall' }
 
-#     it do
-#       expect do
-#         is_expected.to contain_notify('oradb::installdb /oracle/product/10.2/db does not exists')
-#       end.to raise_error(Puppet::Error, %r{Unrecognized database install version, use 11.2.0.1|11.2.0.3|11.2.0.4|12.1.0.1|12.1.0.1})
-#     end
-  end
+    it { is_expected.to compile.with_all_deps }
 
-  describe 'mismatched oracle directory paths' do
-    let(:params) do
-      {
-        oracle_base: '/oracle_wrong',
-        oracle_home: '/oracle_right/product/11.2/db',
-      }
-    end
+    context 'mismatched oracle directory paths' do
+      let(:params) do
+        {
+          oracle_base: '/oracle_right',
+          oracle_home: '/oracle_wrong/product/11.2/db',
+        }
+      end
+      let(:title) { 'dbinstall' }
 
-    it do
-      expect do
-        is_expected.to raise_error(Puppet::Error, %r{oracle_home folder should be under the oracle_base folder})
+      it 'raises an error when oracle_home is outside oracle_base' do
+        expect { catalogue }.to raise_error(Puppet::PreformattedError)
       end
     end
-  end
 
-  describe 'wrong db type' do
-    let(:params) do
-      {
-        version: '11.2.0.4',
-        file: 'linuxamd64_11gR2_database',
-        database_type: 'XX',
-        oracle_base: '/oracle',
-        oracle_home: '/oracle/product/11.2/db',
-        remote_file: false,
-        zip_extract: false,
-        download_dir: '/install',
-        puppet_download_mnt_point: '/software',
-      }
-    end
-    let(:title) { '11.2.0.4_Linux-x86-64' }
-    let(:facts) do
-      { os: { name: 'CentOS', family: 'RedHat' },
-        kernel: 'Linux' }
-    end
+    context 'with invalid database_type' do
+      let(:pre_condition) do
+        "class { 'oradb':
+          database_type => 'INVALID',
+        }"
+      end
+      let(:title) { 'installdb_params' }
 
-    it do
-      expect do
-is_expected.to compile
-        #is_expected.to contain_notify('oradb::installdb /oracle/product/11.2/db does not exists')
-      #end.to raise_error(Puppet::Error, %r{Unrecognized database type, please use EE|SE|SEONE|SE2|HP|XP|PE})
-    end
-    end
-  end
-
-  describe 'oracle_base error' do
-    let(:params) do
-      {
-        version: '11.2.0.4',
-        file: 'linuxamd64_11gR2_database',
-        database_type: 'SE',
-        oracle_home: '/oracle/product/11.2/db',
-        remote_file: false,
-        zip_extract: false,
-        download_dir: '/install',
-        puppet_download_mnt_point: '/software',
-      }
-    end
-    let(:title) { '11.2.0.4_Linux-x86-64' }
-    let(:facts) do
-      { os: { name: 'CentOS', family: 'RedHat' },
-        kernel: 'Linux' }
-    end
-
-  end
-
-  describe 'oracle_base error 2' do
-    let(:params) do
-      {
-        version: '11.2.0.4',
-        file: 'linuxamd64_11gR2_database',
-        database_type: 'SE',
-        oracle_base: 123,
-        oracle_home: '/oracle/product/11.2/db',
-        remote_file: false,
-        zip_extract: false,
-        download_dir: '/install',
-        puppet_download_mnt_point: '/software',
-      }
-    end
-    let(:title) { '11.2.0.4_Linux-x86-64' }
-    let(:facts) do
-      { os: { name: 'CentOS', family: 'RedHat' },
-        kernel: 'Linux' }
-    end
-
-  end
-
-  describe 'oracle_home error' do
-    let(:params) do
-      {
-        version: '11.2.0.4',
-        file: 'linuxamd64_11gR2_database',
-        database_type: 'SE',
-        oracle_base: '/oracle',
-        remote_file: false,
-        zip_extract: false,
-        download_dir: '/install',
-        puppet_download_mnt_point: '/software',
-      }
-    end
-    let(:title) { '11.2.0.4_Linux-x86-64' }
-    let(:facts) do
-      { os: { name: 'CentOS', family: 'RedHat' },
-        kernel: 'Linux' }
-    end
-
-    it do
-      expect do
-        is_expected.to compile
-        #        is_expected.to contain_notify('oradb::installdb /oracle/product/11.2/db does not exists')
-        #      end.to raise_error(Puppet::Error, %r{expects a String value, got Undef})
+      it 'rejects an invalid database_type' do
+        expect { catalogue }.to raise_error(
+          Puppet::PreformattedError,
+          %r{database_type.*expects a match for Enum}
+        )
       end
     end
-  end
 
-  describe 'oracle_home error 2' do
-    let(:params) do
-      {
-        version: '11.2.0.4',
-        file: 'linuxamd64_11gR2_database',
-        database_type: 'SE',
-        oracle_base: 123,
-        oracle_home: 123,
-        remote_file: false,
-        zip_extract: false,
-        download_dir: '/install',
-        puppet_download_mnt_point: '/software',
-      }
-    end
-    let(:title) { '11.2.0.4_Linux-x86-64' }
-    let(:facts) do
-      { os: { name: 'CentOS', family: 'RedHat' },
-        kernel: 'Linux' }
-    end
-
-    it do
-      expect do
-        is_expected.to compile
-        #        is_expected.to contain_notify('oradb::installdb /oracle/product/11.2/db does not exists')
-        #      end.to raise_error(Puppet::Error, %r{expects a String value, got Integer})
+    context 'change this description!!' do
+      let(:params) do
+        {
+          oracle_base: '/oracle',
+          oracle_home: '/oracle/product/11.2/db',
+        }
       end
-    end
-  end
+      let(:title) { '11.2.0.4_Linux-x86-64' }
 
-  describe 'oracle_base and oracle_home error' do
-    let(:params) do
-      {
-        version: '11.2.0.4',
-        file: 'linuxamd64_11gR2_database',
-        database_type: 'SE',
-        oracle_base: '/oraclexxxx',
-        oracle_home: '/oracle/product/11.2/db',
-        remote_file: false,
-        zip_extract: false,
-        download_dir: '/install',
-        puppet_download_mnt_point: '/software',
-      }
-    end
-    let(:title) { '11.2.0.4_Linux-x86-64' }
-    let(:facts) do
-      { os: { name: 'CentOS', family: 'RedHat' },
-        kernel: 'Linux' }
-    end
-
-    it do
-      expect do
-        is_expected.to contain_notify('oradb::installdb /oracle/product/11.2/db does not exists')
-      end.to raise_error(Puppet::Error, %r{oracle_home folder should be under the oracle_base folder})
+      it 'raises an error when the db directory does not exist' do
+        is_expected.to contain_notify('oradb::installdb /oracle/product/11.2/db does not exist')
+      end
     end
   end
 end

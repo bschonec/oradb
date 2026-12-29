@@ -51,32 +51,32 @@
 # @param group_rac
 #
 define oradb::installdb (
-  $version = $oradb::version,
-  Optional[String] $file                                                          = 'p13390677_112040_Linux-x86-64',
-  $database_type                = $oradb::database_type,
+  $version                                                                         = $oradb::version,
+  String $file                                                                     = 'p13390677_112040_Linux-x86-64',
+  $database_type                                                                   = $oradb::database_type,
   Optional[Stdlib::Absolutepath] $ora_inventory_dir                                = undef,
-  Stdlib::Absolutepath $oracle_base                                      = $oradb::oracle_base,
-  Stdlib::Absolutepath $oracle_home                                      = $oradb::oracle_home,
+  Stdlib::Absolutepath $oracle_base                                                = $oradb::oracle_base,
+  Stdlib::Absolutepath $oracle_home                                                = $oradb::oracle_home,
   Boolean $ee_options_selection                                                    = false,
   Optional[String] $ee_optional_components                                         = undef, # 'oracle.rdbms.partitioning:11.2.0.4.0,oracle.oraolap:11.2.0.4.0,oracle.rdbms.dm:11.2.0.4.0,oracle.rdbms.dv:11.2.0.4.0,oracle.rdbms.lbac:11.2.0.4.0,oracle.rdbms.rat:11.2.0.4.0'
   Boolean $bash_profile                                                            = true,
-  String $user                                                                     = 'oracle',
-  String $user_base_dir                                                            = lookup('oradb::user_base_dir'), # lint:ignore:lookup_in_parameter
-  String $group                                                                    = 'dba',
-  String $group_install                                                            = 'oinstall',
-  String $group_oper                                                               = 'oper',
-  String $group_backup                                                             = lookup('oradb::group'), # lint:ignore:lookup_in_parameter
-  String $group_dg                                                                 = lookup('oradb::group'), # lint:ignore:lookup_in_parameter
-  String $group_km                                                                 = lookup('oradb::group'), # lint:ignore:lookup_in_parameter
-  String $group_rac                                                                = lookup('oradb::group'), # lint:ignore:lookup_in_parameter
-  String $download_dir                                                             = lookup('oradb::download_dir'), # lint:ignore:lookup_in_parameter
+  String $user                                                                     = $oradb::user,
+  Stdlib::Absolutepath $user_base_dir                                              = $oradb::user_base_dir,
+  String $group                                                                    = $oradb::group,
+  String $group_install                                                            = $oradb::group_install,
+  String $group_oper                                                               = $oradb::group_oper,
+  String $group_backup                                                             = $oradb::group_backup,
+  String $group_dg                                                                 = $oradb::group_dg,
+  String $group_km                                                                 = $oradb::group_km,
+  String $group_rac                                                                = $oradb::group_rac,
+  Stdlib::Absolutepath $download_dir                                               = $oradb::download_dir,
   Boolean $zip_extract                                                             = true,
-  String $puppet_download_mnt_point                                                = lookup('oradb::module_mountpoint'), # lint:ignore:lookup_in_parameter
+  String $puppet_download_mnt_point                                                = $oradb::module_mountpoint,
   Boolean $remote_file                                                             = true,
   Optional[String] $cluster_nodes                                                  = undef,
   Boolean $cleanup_install_files                                                   = true,
   Boolean $is_rack_one_install                                                     = false,
-  String $temp_dir                                                                 = lookup('oradb::tmp_dir'), # lint:ignore:lookup_in_parameter
+  Stdlib::Absolutepath $temp_dir                                                   = $oradb::temp_dir,
   Optional[String] $remote_node                                                    = undef,   # hostname or ip address
 ) {
   $supported_db_kernels = join( lookup('oradb::kernels'), '|')
@@ -97,7 +97,7 @@ define oradb::installdb (
     if ( $found ) {
       $continue = false
     } else {
-      notify { "oradb::installdb ${oracle_home} does not exists": }
+      notify { "oradb::installdb ${oracle_home} does not exist": }
       $continue = true
     }
   }
