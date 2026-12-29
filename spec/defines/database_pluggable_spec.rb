@@ -4,7 +4,9 @@ require 'spec_helper'
 
 describe 'oradb::database_pluggable', type: :define do
   let(:pre_condition) do
-    "class { 'oradb': }"
+    "class { 'oradb':
+    #      version => '12.1',
+        }"
   end
 
   on_supported_os.each do |_os, os_facts|
@@ -31,7 +33,6 @@ describe 'oradb::database_pluggable', type: :define do
     context 'with default parameters' do
       it { is_expected.to compile.with_all_deps }
     end
-
 
     describe 'wrong database version' do
       let(:params) do

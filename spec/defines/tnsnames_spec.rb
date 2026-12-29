@@ -1,0 +1,43 @@
+# frozen_string_literal: true
+
+require 'spec_helper'
+
+describe 'oradb::tnsnames', type: :define do
+  let(:pre_condition) do
+    "class { 'oradb': }"
+  end
+
+  on_supported_os.each do |_os, os_facts|
+    let(:facts) { os_facts }
+    let(:title) { 'tnsnames' }
+    let(:params) do
+      {
+        connect_service_name: 'soarepos.example.nl',
+        oracle_home: '/manh/3rdparty/swtools/oracle',
+        server: {
+          myserver1: {
+            host: 'nfii-oda-01scan',
+            port: '1521',
+          }
+        }
+      }
+    end
+
+    context 'with default parameters' do
+      it { is_expected.to compile.with_all_deps }
+    end
+
+    describe 'wrong entry type' do
+        let(:params) { base_params.merge(init_params: 'a=1,b=2') }
+        {
+          entry_type: 'tnsnames',
+        }
+      end
+
+      it do
+        expect do
+          is_expected.to raise_error(Puppet::Error, %r{expects a match for Enum})
+        end
+    end
+  end
+end

@@ -38,8 +38,8 @@
 #
 define oradb::tnsnames (
   Optional[String] $oracle_home                          = undef,
-  String $user                                 = lookup('oradb::user'), # lint:ignore:lookup_in_parameter
-  String $group                                = lookup('oradb::group'), # lint:ignore:lookup_in_parameter
+  String $user                                 = $oradb::user,
+  String $group                                = $oradb::group,
   Hash   $server                               = { myserver => { host => undef, port => '1521', protocol => 'TCP' } },
   String $loadbalance                          = 'ON',
   String $failover                             = 'ON',
