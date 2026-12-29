@@ -27,17 +27,19 @@ describe 'oradb::tnsnames', type: :define do
       it { is_expected.to compile.with_all_deps }
     end
 
-    describe 'wrong entry type' do
-        let(:params) { base_params.merge(init_params: 'a=1,b=2') }
-        {
-          entry_type: 'tnsnames',
-        }
-      end
+    context 'wrong entry type' do
+      let(:params) do
+        super().merge(
+          entry_type: 'invalid'
+        )
 
-      it do
-        expect do
-          is_expected.to raise_error(Puppet::Error, %r{expects a match for Enum})
+        it 'reject an invalid entry_type value' do
+          expect { catalogue }.to raise_error(
+            Puppet::PreformattedError,
+            %r{expects a match for Enum}
+          )
         end
+      end
     end
   end
 end
