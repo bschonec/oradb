@@ -32,6 +32,7 @@
 # @param pdb_admin_username the pluggable DB admin username
 # @param pdb_admin_password the pluggable DB admin password
 # @param create_user_tablespace create user tablespace for the pluggable DB
+# @param oracle_base
 #
 define oradb::database_pluggable (
   Stdlib::Absolutepath $oracle_home_dir,
@@ -77,6 +78,5 @@ define oradb::database_pluggable (
       onlyif    => "test ! -f ${oracle_base}/cfgtoollogs/dbca/${source_db}/${pdb_name}/deletePDB.log",
       logoutput => $log_output,
     }
-
   }
 }

@@ -56,6 +56,20 @@ The following parameters are available in the `oradb` class:
 
 * [`oracle_base`](#-oradb--oracle_base)
 * [`oracle_home`](#-oradb--oracle_home)
+* [`version`](#-oradb--version)
+* [`database_type`](#-oradb--database_type)
+* [`group_backup`](#-oradb--group_backup)
+* [`group_dg`](#-oradb--group_dg)
+* [`group_km`](#-oradb--group_km)
+* [`group_rac`](#-oradb--group_rac)
+* [`temp_dir`](#-oradb--temp_dir)
+* [`download_dir`](#-oradb--download_dir)
+* [`user_base_dir`](#-oradb--user_base_dir)
+* [`group`](#-oradb--group)
+* [`group_install`](#-oradb--group_install)
+* [`group_oper`](#-oradb--group_oper)
+* [`user`](#-oradb--user)
+* [`module_mountpoint`](#-oradb--module_mountpoint)
 
 ##### <a name="-oradb--oracle_base"></a>`oracle_base`
 
@@ -72,6 +86,118 @@ Data type: `Stdlib::Absolutepath`
 
 
 Default value: `'/app/oracle/product/11.2/db'`
+
+##### <a name="-oradb--version"></a>`version`
+
+Data type: `Enum['11.2.0.1','11.2.0.3','11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1', '18.0.0.0', '19.0.0.0']`
+
+
+
+Default value: `'19.0.0.0'`
+
+##### <a name="-oradb--database_type"></a>`database_type`
+
+Data type: `Enum['SE', 'EE', 'SEONE', 'SE2', 'HP', 'XP', 'PE']`
+
+
+
+Default value: `'EE'`
+
+##### <a name="-oradb--group_backup"></a>`group_backup`
+
+Data type: `String`
+
+
+
+Default value: `'dba'`
+
+##### <a name="-oradb--group_dg"></a>`group_dg`
+
+Data type: `String`
+
+
+
+Default value: `'dba'`
+
+##### <a name="-oradb--group_km"></a>`group_km`
+
+Data type: `String`
+
+
+
+Default value: `'dba'`
+
+##### <a name="-oradb--group_rac"></a>`group_rac`
+
+Data type: `String`
+
+
+
+Default value: `'dba'`
+
+##### <a name="-oradb--temp_dir"></a>`temp_dir`
+
+Data type: `Stdlib::Absolutepath`
+
+
+
+Default value: `'/tmp'`
+
+##### <a name="-oradb--download_dir"></a>`download_dir`
+
+Data type: `Stdlib::Absolutepath`
+
+
+
+Default value: `'/var/tmp/install'`
+
+##### <a name="-oradb--user_base_dir"></a>`user_base_dir`
+
+Data type: `Stdlib::Absolutepath`
+
+
+
+Default value: `'/home'`
+
+##### <a name="-oradb--group"></a>`group`
+
+Data type: `String`
+
+
+
+Default value: `'dba'`
+
+##### <a name="-oradb--group_install"></a>`group_install`
+
+Data type: `String`
+
+
+
+Default value: `'oinstall'`
+
+##### <a name="-oradb--group_oper"></a>`group_oper`
+
+Data type: `String`
+
+
+
+Default value: `'oper'`
+
+##### <a name="-oradb--user"></a>`user`
+
+Data type: `String`
+
+
+
+Default value: `'oracle'`
+
+##### <a name="-oradb--module_mountpoint"></a>`module_mountpoint`
+
+Data type: `String`
+
+
+
+Default value: `'/fee/baz/oradb/'`
 
 ### <a name="oradb--prepareautostart"></a>`oradb::prepareautostart`
 
@@ -504,19 +630,19 @@ The following parameters are available in the `oradb::database` defined type:
 
 ##### <a name="-oradb--database--oracle_base"></a>`oracle_base`
 
-Data type: `Optional[String]`
+Data type: `Any`
 
 full path to the Oracle Base directory
 
-Default value: `undef`
+Default value: `$oradb::oracle_base`
 
 ##### <a name="-oradb--database--oracle_home"></a>`oracle_home`
 
-Data type: `Optional[String]`
+Data type: `Any`
 
 full path to the Oracle Home directory inside Oracle Base
 
-Default value: `undef`
+Default value: `$oradb::oracle_home`
 
 ##### <a name="-oradb--database--db_port"></a>`db_port`
 
@@ -532,7 +658,7 @@ Data type: `String`
 
 operating system user
 
-Default value: `lookup('oradb::user')`
+Default value: `$oradb::user`
 
 ##### <a name="-oradb--database--group"></a>`group`
 
@@ -540,7 +666,7 @@ Data type: `String`
 
 the operating group name for using the oracle software
 
-Default value: `lookup('oradb::group')`
+Default value: `$oradb::group`
 
 ##### <a name="-oradb--database--download_dir"></a>`download_dir`
 
@@ -548,7 +674,7 @@ Data type: `String`
 
 location for installation files used by this module
 
-Default value: `lookup('oradb::download_dir')`
+Default value: `$oradb::download_dir`
 
 ##### <a name="-oradb--database--puppet_download_mnt_point"></a>`puppet_download_mnt_point`
 
@@ -556,7 +682,7 @@ Data type: `String`
 
 the location where the installation software is available
 
-Default value: `lookup('oradb::module_mountpoint')`
+Default value: `$oradb::module_mountpoint`
 
 ##### <a name="-oradb--database--version"></a>`version`
 
@@ -564,7 +690,7 @@ Data type: `Enum['11.2', '12.1', '12.2', '18.3', '19.3']`
 
 Oracle installation version
 
-Default value: `lookup('oradb::version')`
+Default value: `'11.2'`
 
 ##### <a name="-oradb--database--action"></a>`action`
 
@@ -572,7 +698,7 @@ Data type: `Enum['create','delete']`
 
 create or delete the database
 
-Default value: `lookup('oradb::database::action')`
+Default value: `'create'`
 
 ##### <a name="-oradb--database--template"></a>`template`
 
@@ -1807,15 +1933,15 @@ The following parameters are available in the `oradb::installdb` defined type:
 
 ##### <a name="-oradb--installdb--version"></a>`version`
 
-Data type: `Optional[Enum['11.2.0.1','11.2.0.3','11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1', '18.0.0.0', '19.0.0.0']]`
+Data type: `Any`
 
 Oracle installation version
 
-Default value: `'11.2.0.4'`
+Default value: `$oradb::version`
 
 ##### <a name="-oradb--installdb--file"></a>`file`
 
-Data type: `Optional[String]`
+Data type: `String`
 
 filename of the installation software
 
@@ -1851,15 +1977,15 @@ Data type: `String`
 
 operating system user
 
-Default value: `'oracle'`
+Default value: `$oradb::user`
 
 ##### <a name="-oradb--installdb--user_base_dir"></a>`user_base_dir`
 
-Data type: `String`
+Data type: `Stdlib::Absolutepath`
 
 the location of the base user homes
 
-Default value: `lookup('oradb::user_base_dir')`
+Default value: `$oradb::user_base_dir`
 
 ##### <a name="-oradb--installdb--group"></a>`group`
 
@@ -1867,7 +1993,7 @@ Data type: `String`
 
 the operating group name for using the oracle software
 
-Default value: `'dba'`
+Default value: `$oradb::group`
 
 ##### <a name="-oradb--installdb--group_install"></a>`group_install`
 
@@ -1875,15 +2001,15 @@ Data type: `String`
 
 the operating group name for the installed software
 
-Default value: `'oinstall'`
+Default value: `$oradb::group_install`
 
 ##### <a name="-oradb--installdb--download_dir"></a>`download_dir`
 
-Data type: `String`
+Data type: `Stdlib::Absolutepath`
 
 location for installation files used by this module
 
-Default value: `lookup('oradb::download_dir')`
+Default value: `$oradb::download_dir`
 
 ##### <a name="-oradb--installdb--bash_profile"></a>`bash_profile`
 
@@ -1899,7 +2025,7 @@ Data type: `String`
 
 the location where the installation software is available
 
-Default value: `lookup('oradb::module_mountpoint')`
+Default value: `$oradb::module_mountpoint`
 
 ##### <a name="-oradb--installdb--remote_file"></a>`remote_file`
 
@@ -1911,19 +2037,19 @@ Default value: `true`
 
 ##### <a name="-oradb--installdb--temp_dir"></a>`temp_dir`
 
-Data type: `String`
+Data type: `Stdlib::Absolutepath`
 
 location for temporaray file used by the installer
 
-Default value: `lookup('oradb::tmp_dir')`
+Default value: `$oradb::temp_dir`
 
 ##### <a name="-oradb--installdb--database_type"></a>`database_type`
 
-Data type: `Enum['SE', 'EE', 'SEONE', 'SE2', 'HP', 'XP', 'PE']`
+Data type: `Any`
 
 
 
-Default value: `'EE'`
+Default value: `$oradb::database_type`
 
 ##### <a name="-oradb--installdb--ee_options_selection"></a>`ee_options_selection`
 
@@ -1947,7 +2073,7 @@ Data type: `String`
 
 
 
-Default value: `'oper'`
+Default value: `$oradb::group_oper`
 
 ##### <a name="-oradb--installdb--zip_extract"></a>`zip_extract`
 
@@ -1995,7 +2121,7 @@ Data type: `String`
 
 
 
-Default value: `lookup('oradb::group')`
+Default value: `$oradb::group_backup`
 
 ##### <a name="-oradb--installdb--group_dg"></a>`group_dg`
 
@@ -2003,7 +2129,7 @@ Data type: `String`
 
 
 
-Default value: `lookup('oradb::group')`
+Default value: `$oradb::group_dg`
 
 ##### <a name="-oradb--installdb--group_km"></a>`group_km`
 
@@ -2011,7 +2137,7 @@ Data type: `String`
 
 
 
-Default value: `lookup('oradb::group')`
+Default value: `$oradb::group_km`
 
 ##### <a name="-oradb--installdb--group_rac"></a>`group_rac`
 
@@ -2019,7 +2145,7 @@ Data type: `String`
 
 
 
-Default value: `lookup('oradb::group')`
+Default value: `$oradb::group_rac`
 
 ### <a name="oradb--installem"></a>`oradb::installem`
 
@@ -3348,7 +3474,7 @@ Data type: `String`
 
 operating system user
 
-Default value: `lookup('oradb::user')`
+Default value: `$oradb::user`
 
 ##### <a name="-oradb--tnsnames--group"></a>`group`
 
@@ -3356,7 +3482,7 @@ Data type: `String`
 
 the operating group name for using the oracle software
 
-Default value: `lookup('oradb::group')`
+Default value: `$oradb::group`
 
 ##### <a name="-oradb--tnsnames--server"></a>`server`
 

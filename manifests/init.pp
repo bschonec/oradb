@@ -1,10 +1,26 @@
+# @summary A short summary of the purpose of this class
 #
-# oradb
+# A description of what this class does
 #
-# oradb init class
+# @example
+#   include oradb
+
 # @param oracle_base
 # @param oracle_home
 # @param version
+# @param  database_type
+# @param  group_backup
+# @param  group_dg
+# @param group_km
+# @param grpup_rac
+# @param  temp_dir
+# @param download_dir
+# @param user_base_dir
+# @param group
+# @param group_install
+# @param group_oper
+# @param user
+# @param module_mountpoint
 
 class oradb (
   Stdlib::Absolutepath $oracle_base                                     = '/app/oracle',
