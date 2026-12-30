@@ -27,7 +27,7 @@
 # @param patch_id the opatch id
 # @param patch_file the opatch patch file
 # @param clusterware use opatch auto
-# @param use_opatchauto_utility 
+# @param use_opatchauto_utility
 # @param bundle_sub_patch_id sub opatch id in case of a bundle patch to check if the bundle patch is already applied
 # @param bundle_sub_folder just apply a patch from a bundle
 # @param ocmrf

@@ -59,7 +59,7 @@
 # @param agent_instance_home_dir oracle em agent home
 # @param agent_registration_password em registration password
 # @param agent_port agent listen port
-# @param sysman_user sysman username 
+# @param sysman_user sysman username
 # @param sysman_password sysman user password
 # @param oms_host oms host
 # @param oms_port oms port number

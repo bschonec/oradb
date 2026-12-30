@@ -51,9 +51,9 @@
 # @param group_rac
 #
 define oradb::installdb (
-  $version                                                                         = $oradb::version,
+  Enum['11.2.0.1','11.2.0.3','11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1', '18.0.0.0', '19.0.0.0'] $version  = $oradb::version,
   String $file                                                                     = 'p13390677_112040_Linux-x86-64',
-  $database_type                                                                   = $oradb::database_type,
+  Enum['SE', 'EE', 'SEONE', 'SE2', 'HP', 'XP', 'PE'] $database_type                = $oradb::database_type,
   Optional[Stdlib::Absolutepath] $ora_inventory_dir                                = undef,
   Stdlib::Absolutepath $oracle_base                                                = $oradb::oracle_base,
   Stdlib::Absolutepath $oracle_home                                                = $oradb::oracle_home,

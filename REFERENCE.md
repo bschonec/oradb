@@ -70,6 +70,7 @@ The following parameters are available in the `oradb` class:
 * [`group_oper`](#-oradb--group_oper)
 * [`user`](#-oradb--user)
 * [`module_mountpoint`](#-oradb--module_mountpoint)
+* [`foo`](#-oradb--foo)
 
 ##### <a name="-oradb--oracle_base"></a>`oracle_base`
 
@@ -192,6 +193,14 @@ Data type: `String`
 Default value: `'oracle'`
 
 ##### <a name="-oradb--module_mountpoint"></a>`module_mountpoint`
+
+Data type: `String`
+
+
+
+Default value: `'/fee/baz/oradb/'`
+
+##### <a name="-oradb--foo"></a>`foo`
 
 Data type: `String`
 
@@ -1933,7 +1942,7 @@ The following parameters are available in the `oradb::installdb` defined type:
 
 ##### <a name="-oradb--installdb--version"></a>`version`
 
-Data type: `Any`
+Data type: `Enum['11.2.0.1','11.2.0.3','11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1', '18.0.0.0', '19.0.0.0']`
 
 Oracle installation version
 
@@ -2045,7 +2054,7 @@ Default value: `$oradb::temp_dir`
 
 ##### <a name="-oradb--installdb--database_type"></a>`database_type`
 
-Data type: `Any`
+Data type: `Enum['SE', 'EE', 'SEONE', 'SE2', 'HP', 'XP', 'PE']`
 
 
 

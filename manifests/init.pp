@@ -1,4 +1,5 @@
-# @summary A short summary of the purpose of this class
+#
+# oradb does something
 #
 # A description of what this class does
 #
@@ -8,12 +9,12 @@
 # @param oracle_base
 # @param oracle_home
 # @param version
-# @param  database_type
-# @param  group_backup
-# @param  group_dg
+# @param database_type
+# @param group_backup
+# @param group_dg
 # @param group_km
 # @param group_rac
-# @param  temp_dir
+# @param temp_dir
 # @param download_dir
 # @param user_base_dir
 # @param group
@@ -21,6 +22,7 @@
 # @param group_oper
 # @param user
 # @param module_mountpoint
+# @param foo
 class oradb (
   Stdlib::Absolutepath $oracle_base                                     = '/app/oracle',
   Stdlib::Absolutepath $oracle_home                                     = '/app/oracle/product/11.2/db',
@@ -38,5 +40,6 @@ class oradb (
   String $group_oper                                                               = 'oper',
   String $user                                                                     = 'oracle',
   String $module_mountpoint                                                        = '/fee/baz/oradb/',
+  String $foo                                                                      = '/fee/baz/oradb/',
 ) {
 }
