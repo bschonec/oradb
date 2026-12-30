@@ -70,13 +70,12 @@ The following parameters are available in the `oradb` class:
 * [`group_oper`](#-oradb--group_oper)
 * [`user`](#-oradb--user)
 * [`module_mountpoint`](#-oradb--module_mountpoint)
-* [`foo`](#-oradb--foo)
 
 ##### <a name="-oradb--oracle_base"></a>`oracle_base`
 
 Data type: `Stdlib::Absolutepath`
 
-
+TODO
 
 Default value: `'/app/oracle'`
 
@@ -84,7 +83,7 @@ Default value: `'/app/oracle'`
 
 Data type: `Stdlib::Absolutepath`
 
-
+TODO
 
 Default value: `'/app/oracle/product/11.2/db'`
 
@@ -92,7 +91,7 @@ Default value: `'/app/oracle/product/11.2/db'`
 
 Data type: `Enum['11.2.0.1','11.2.0.3','11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1', '18.0.0.0', '19.0.0.0']`
 
-
+TODO
 
 Default value: `'19.0.0.0'`
 
@@ -100,7 +99,7 @@ Default value: `'19.0.0.0'`
 
 Data type: `Enum['SE', 'EE', 'SEONE', 'SE2', 'HP', 'XP', 'PE']`
 
-
+TODO
 
 Default value: `'EE'`
 
@@ -108,7 +107,7 @@ Default value: `'EE'`
 
 Data type: `String`
 
-
+TODO
 
 Default value: `'dba'`
 
@@ -116,7 +115,7 @@ Default value: `'dba'`
 
 Data type: `String`
 
-
+TODO
 
 Default value: `'dba'`
 
@@ -124,7 +123,7 @@ Default value: `'dba'`
 
 Data type: `String`
 
-
+TODO
 
 Default value: `'dba'`
 
@@ -132,7 +131,7 @@ Default value: `'dba'`
 
 Data type: `String`
 
-
+TODO
 
 Default value: `'dba'`
 
@@ -140,7 +139,7 @@ Default value: `'dba'`
 
 Data type: `Stdlib::Absolutepath`
 
-
+TODO
 
 Default value: `'/tmp'`
 
@@ -148,7 +147,7 @@ Default value: `'/tmp'`
 
 Data type: `Stdlib::Absolutepath`
 
-
+TODO
 
 Default value: `'/var/tmp/install'`
 
@@ -156,7 +155,7 @@ Default value: `'/var/tmp/install'`
 
 Data type: `Stdlib::Absolutepath`
 
-
+TODO
 
 Default value: `'/home'`
 
@@ -164,7 +163,7 @@ Default value: `'/home'`
 
 Data type: `String`
 
-
+TODO
 
 Default value: `'dba'`
 
@@ -172,7 +171,7 @@ Default value: `'dba'`
 
 Data type: `String`
 
-
+TODO
 
 Default value: `'oinstall'`
 
@@ -180,7 +179,7 @@ Default value: `'oinstall'`
 
 Data type: `String`
 
-
+TODO
 
 Default value: `'oper'`
 
@@ -188,7 +187,7 @@ Default value: `'oper'`
 
 Data type: `String`
 
-
+TODO
 
 Default value: `'oracle'`
 
@@ -196,15 +195,7 @@ Default value: `'oracle'`
 
 Data type: `String`
 
-
-
-Default value: `'/fee/baz/oradb/'`
-
-##### <a name="-oradb--foo"></a>`foo`
-
-Data type: `String`
-
-
+TODO
 
 Default value: `'/fee/baz/oradb/'`
 

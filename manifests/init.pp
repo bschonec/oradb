@@ -6,23 +6,22 @@
 # @example
 #   include oradb
 
-# @param oracle_base
-# @param oracle_home
-# @param version
-# @param database_type
-# @param group_backup
-# @param group_dg
-# @param group_km
-# @param group_rac
-# @param temp_dir
-# @param download_dir
-# @param user_base_dir
-# @param group
-# @param group_install
-# @param group_oper
-# @param user
-# @param module_mountpoint
-# @param foo
+# @param oracle_base TODO
+# @param oracle_home TODO
+# @param version TODO
+# @param database_type TODO
+# @param group_backup TODO
+# @param group_dg TODO
+# @param group_km TODO
+# @param group_rac TODO
+# @param temp_dir TODO
+# @param download_dir TODO
+# @param user_base_dir TODO
+# @param group TODO
+# @param group_install TODO
+# @param group_oper TODO
+# @param user TODO
+# @param module_mountpoint TODO
 class oradb (
   Stdlib::Absolutepath $oracle_base                                     = '/app/oracle',
   Stdlib::Absolutepath $oracle_home                                     = '/app/oracle/product/11.2/db',
@@ -40,6 +39,5 @@ class oradb (
   String $group_oper                                                               = 'oper',
   String $user                                                                     = 'oracle',
   String $module_mountpoint                                                        = '/fee/baz/oradb/',
-  String $foo                                                                      = '/fee/baz/oradb/',
 ) {
 }
