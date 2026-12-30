@@ -19,7 +19,7 @@ rescue LoadError
   # only available if gem group releases is installed
 else
   GCGConfig.user = 'bschonec'
-  GCGConfig.project = 'biemond-oradb'
+  GCGConfig.project = 'oradb'
 end
 
 desc "Run main 'test' task and report merged results to coveralls"
