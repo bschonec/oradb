@@ -45,43 +45,46 @@
 # @param cleanup_install_files
 # @param is_rack_one_install
 # @param remote_node
+# @param group_backup
+# @param group_dg
+# @param group_km
+# @param group_rac
 #
-define oradb::installdb(
-  Enum['11.2.0.1','11.2.0.3','11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1', '18.0.0.0', '19.0.0.0'] $version = undef,
-  String $file                                                                     = undef,
-  Enum['SE', 'EE', 'SEONE', 'SE2', 'HP', 'XP', 'PE'] $database_type                = lookup('oradb:installdb:database_type'),
+define oradb::installdb (
+  Enum['11.2.0.1','11.2.0.3','11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1', '18.0.0.0', '19.0.0.0'] $version  = $oradb::version,
+  String $file                                                                     = 'p13390677_112040_Linux-x86-64',
+  Enum['SE', 'EE', 'SEONE', 'SE2', 'HP', 'XP', 'PE'] $database_type                = $oradb::database_type,
   Optional[Stdlib::Absolutepath] $ora_inventory_dir                                = undef,
-  String $oracle_base                                                              = undef,
-  String $oracle_home                                                              = undef,
+  Stdlib::Absolutepath $oracle_base                                                = $oradb::oracle_base,
+  Stdlib::Absolutepath $oracle_home                                                = $oradb::oracle_home,
   Boolean $ee_options_selection                                                    = false,
   Optional[String] $ee_optional_components                                         = undef, # 'oracle.rdbms.partitioning:11.2.0.4.0,oracle.oraolap:11.2.0.4.0,oracle.rdbms.dm:11.2.0.4.0,oracle.rdbms.dv:11.2.0.4.0,oracle.rdbms.lbac:11.2.0.4.0,oracle.rdbms.rat:11.2.0.4.0'
   Boolean $bash_profile                                                            = true,
-  String $user                                                                     = lookup('oradb::user'),
-  String $user_base_dir                                                            = lookup('oradb::user_base_dir'),
-  String $group                                                                    = lookup('oradb::group'),
-  String $group_install                                                            = lookup('oradb::group_install'),
-  String $group_oper                                                               = lookup('oradb::group_oper'),
-  String $group_backup                                                             = lookup('oradb::group'),
-  String $group_dg                                                                 = lookup('oradb::group'),
-  String $group_km                                                                 = lookup('oradb::group'),
-  String $group_rac                                                                = lookup('oradb::group'),
-  String $download_dir                                                             = lookup('oradb::download_dir'),
+  String $user                                                                     = $oradb::user,
+  Stdlib::Absolutepath $user_base_dir                                              = $oradb::user_base_dir,
+  String $group                                                                    = $oradb::group,
+  String $group_install                                                            = $oradb::group_install,
+  String $group_oper                                                               = $oradb::group_oper,
+  String $group_backup                                                             = $oradb::group_backup,
+  String $group_dg                                                                 = $oradb::group_dg,
+  String $group_km                                                                 = $oradb::group_km,
+  String $group_rac                                                                = $oradb::group_rac,
+  Stdlib::Absolutepath $download_dir                                               = $oradb::download_dir,
   Boolean $zip_extract                                                             = true,
-  String $puppet_download_mnt_point                                                = lookup('oradb::module_mountpoint'),
+  String $puppet_download_mnt_point                                                = $oradb::module_mountpoint,
   Boolean $remote_file                                                             = true,
   Optional[String] $cluster_nodes                                                  = undef,
   Boolean $cleanup_install_files                                                   = true,
   Boolean $is_rack_one_install                                                     = false,
-  String $temp_dir                                                                 = lookup('oradb::tmp_dir'),
+  Stdlib::Absolutepath $temp_dir                                                   = $oradb::temp_dir,
   Optional[String] $remote_node                                                    = undef,   # hostname or ip address
-)
-{
+) {
   $supported_db_kernels = join( lookup('oradb::kernels'), '|')
-  if ( $::kernel in $supported_db_kernels == false){
+  if ( $facts['kernel'] in $supported_db_kernels == false) {
     fail("Unrecognized operating system, please use it on a ${supported_db_kernels} host")
   }
 
-  if ( $oracle_base in $oracle_home == false ){
+  if ( $oracle_base in $oracle_home == false ) {
     fail('oracle_home folder should be under the oracle_base folder')
   }
 
@@ -94,7 +97,7 @@ define oradb::installdb(
     if ( $found ) {
       $continue = false
     } else {
-      notify {"oradb::installdb ${oracle_home} does not exists":}
+      notify { "oradb::installdb ${oracle_home} does not exist": }
       $continue = true
     }
   }
@@ -115,7 +118,7 @@ define oradb::installdb(
 
   if ( $version in ['18.0.0.0', '19.0.0.0']) {
     # add oracle home for the unzip
-    db_directory_structure{"oracle structure ${version}_${title}":
+    db_directory_structure { "oracle structure ${version}_${title}":
       ensure            => present,
       oracle_base_dir   => $oracle_base,
       oracle_home_dir   => $oracle_home,
@@ -125,7 +128,7 @@ define oradb::installdb(
       os_group          => $group_install,
     }
   } else {
-    db_directory_structure{"oracle structure ${version}_${title}":
+    db_directory_structure { "oracle structure ${version}_${title}":
       ensure            => present,
       oracle_base_dir   => $oracle_base,
       ora_inventory_dir => $ora_inventory,
@@ -136,7 +139,6 @@ define oradb::installdb(
   }
 
   if ( $continue ) {
-
     if ( $zip_extract ) {
       # In $download_dir, will Puppet extract the ZIP files or is this a pre-extracted directory structure.
 
@@ -158,9 +160,8 @@ define oradb::installdb(
       }
 
       if $remote_file == true {
-
         file { "${download_dir}/${file1}":
-          ensure  => present,
+          ensure  => file,
           source  => "${mount_point}/${file1}",
           mode    => '0775',
           owner   => $user,
@@ -171,13 +172,13 @@ define oradb::installdb(
         if ( $total_files > 1 ) {
           # db file 2 installer zip
           file { "${download_dir}/${file2}":
-            ensure  => present,
+            ensure  => file,
             source  => "${mount_point}/${file2}",
             mode    => '0775',
             owner   => $user,
             group   => $group,
             require => File["${download_dir}/${file1}"],
-            before  => Exec["extract ${download_dir}/${file2}"]
+            before  => Exec["extract ${download_dir}/${file2}"],
           }
         }
         $source = $download_dir
@@ -186,7 +187,7 @@ define oradb::installdb(
       }
 
       if ($version in ['18.0.0.0', '19.0.0.0']) {
-        exec { "extract ${download_dir}/${file1}":
+        exec { "extract ${download_dir}/${file1}": # lint:ignore:exec_idempotency
           command   => "unzip -o ${source}/${file1} -d ${oracle_home}",
           timeout   => 0,
           logoutput => false,
@@ -198,7 +199,7 @@ define oradb::installdb(
           before    => Exec["install oracle database ${title}"],
         }
       } else {
-        exec { "extract ${download_dir}/${file1}":
+        exec { "extract ${download_dir}/${file1}": # lint:ignore:exec_idempotency
           command   => "unzip -o ${source}/${file1} -d ${download_dir}/${file}",
           timeout   => 0,
           logoutput => false,
@@ -209,7 +210,7 @@ define oradb::installdb(
           before    => Exec["install oracle database ${title}"],
         }
         if ( $total_files > 1 ) {
-          exec { "extract ${download_dir}/${file2}":
+          exec { "extract ${download_dir}/${file2}": # lint:ignore:exec_idempotency
             command   => "unzip -o ${source}/${file2} -d ${download_dir}/${file}",
             timeout   => 0,
             logoutput => false,
@@ -223,35 +224,35 @@ define oradb::installdb(
       }
     }
 
-    oradb::utils::dborainst{"database orainst ${version}_${title}":
+    oradb::utils::dborainst { "database orainst ${version}_${title}":
       ora_inventory_dir => $ora_inventory,
       os_group          => $group_install,
     }
 
     if ! defined(File["${download_dir}/db_install_${version}_${title}.rsp"]) {
       file { "${download_dir}/db_install_${version}_${title}.rsp":
-        ensure  => present,
+        ensure  => file,
         content => epp("oradb/db_install_${version}.rsp.epp",
-                      { 'cluster_nodes'          => $cluster_nodes,
-                        'group_install'          => $group_install,
-                        'oraInventory'           => $ora_inventory,
-                        'oracle_home'            => $oracle_home,
-                        'oracle_base'            => $oracle_base,
-                        'group_oper'             => $group_oper,
-                        'group'                  => $group,
-                        'group_backup'           => $group_backup,
-                        'group_dg'               => $group_dg,
-                        'group_km'               => $group_km,
-                        'group_rac'              => $group_rac,
-                        'database_type'          => $database_type,
-                        'is_rack_one_install'    => $is_rack_one_install,
-                        'ee_optional_components' => $ee_optional_components,
-                        'ee_options_selection'   => $ee_options_selection }),
+          { 'cluster_nodes'          => $cluster_nodes,
+            'group_install'          => $group_install,
+            'oraInventory'           => $ora_inventory,
+            'oracle_home'            => $oracle_home,
+            'oracle_base'            => $oracle_base,
+            'group_oper'             => $group_oper,
+            'group'                  => $group,
+            'group_backup'           => $group_backup,
+            'group_dg'               => $group_dg,
+            'group_km'               => $group_km,
+            'group_rac'              => $group_rac,
+            'database_type'          => $database_type,
+            'is_rack_one_install'    => $is_rack_one_install,
+            'ee_optional_components' => $ee_optional_components,
+        'ee_options_selection'       => $ee_options_selection }),
         mode    => '0775',
         owner   => $user,
         group   => $group,
         require => [Oradb::Utils::Dborainst["database orainst ${version}_${title}"],
-                    Db_directory_structure["oracle structure ${version}_${title}"],],
+        Db_directory_structure["oracle structure ${version}_${title}"],],
       }
     }
 
@@ -261,7 +262,7 @@ define oradb::installdb(
       $command = "/bin/sh -c 'unset DISPLAY;${download_dir}/${file}/database/runInstaller -silent -waitforcompletion -ignoreSysPrereqs -ignorePrereq -responseFile ${download_dir}/db_install_${version}_${title}.rsp'"
     }
 
-    exec { "install oracle database ${title}":
+    exec { "install oracle database ${title}": # lint:ignore:exec_idempotency
       command     => $command,
       # creates     => "${oracle_home}/dbs",
       environment => ["USER=${user}","LOGNAME=${user}"],
@@ -273,17 +274,17 @@ define oradb::installdb(
       cwd         => $oracle_base,
       logoutput   => true,
       require     => [Oradb::Utils::Dborainst["database orainst ${version}_${title}"],
-                      File["${download_dir}/db_install_${version}_${title}.rsp"]],
+      File["${download_dir}/db_install_${version}_${title}.rsp"]],
     }
 
     if ( $bash_profile == true ) {
       if ! defined(File["${user_base_dir}/${user}/.bash_profile"]) {
         file { "${user_base_dir}/${user}/.bash_profile":
-          ensure  => present,
+          ensure  => file,
           # content => template('oradb/bash_profile.erb'),
           content => regsubst(epp('oradb/bash_profile.epp', { 'oracle_home' => $oracle_home,
-                                                              'oracle_base' => $oracle_base,
-                                                              'temp_dir'    => $temp_dir }), '\r\n', "\n", 'EMG'),
+            'oracle_base'                                                   => $oracle_base,
+          'temp_dir'                                                        => $temp_dir }), '\r\n', "\n", 'EMG'),
           mode    => '0775',
           owner   => $user,
           group   => $group,
@@ -291,7 +292,7 @@ define oradb::installdb(
       }
     }
 
-    exec { "run root.sh script ${title}":
+    exec { "run root.sh script ${title}": # lint:ignore:exec_idempotency
       command   => "${oracle_home}/root.sh",
       user      => 'root',
       group     => 'root',
@@ -303,7 +304,7 @@ define oradb::installdb(
 
     if ( $remote_node != undef) {
       # execute the scripts on the remote nodes
-      exec { "run root.sh script ${title} on ${remote_node}":
+      exec { "run root.sh script ${title} on ${remote_node}": # lint:ignore:exec_idempotency
         command   => "ssh ${remote_node} ${oracle_home}/root.sh",
         user      => 'root',
         group     => 'root',
@@ -329,35 +330,35 @@ define oradb::installdb(
     # cleanup
     if ( $cleanup_install_files ) {
       if ( $zip_extract ) {
-        exec { "remove oracle db extract folder ${title}":
+        exec { "remove oracle db extract folder ${title}": # lint:ignore:exec_idempotency
           command => "rm -rf ${download_dir}/${file}",
           user    => 'root',
           group   => 'root',
           path    => $exec_path,
           cwd     => $oracle_base,
           require => [Exec["install oracle database ${title}"],
-                      Exec["run root.sh script ${title}"],],
-          }
+          Exec["run root.sh script ${title}"],],
+        }
 
-        if ( $remote_file == true ){
-          exec { "remove oracle db file1 ${file1} ${title}":
+        if ( $remote_file == true ) {
+          exec { "remove oracle db file1 ${file1} ${title}": # lint:ignore:exec_idempotency
             command => "rm -rf ${download_dir}/${file1}",
             user    => 'root',
             group   => 'root',
             path    => $exec_path,
             cwd     => $oracle_base,
             require => [Exec["install oracle database ${title}"],
-                          Exec["run root.sh script ${title}"],],
+            Exec["run root.sh script ${title}"],],
           }
           if ( $total_files > 1 ) {
-            exec { "remove oracle db file2 ${file2} ${title}":
+            exec { "remove oracle db file2 ${file2} ${title}": # lint:ignore:exec_idempotency
               command => "rm -rf ${download_dir}/${file2}",
               user    => 'root',
               group   => 'root',
               path    => $exec_path,
               cwd     => $oracle_base,
               require => [Exec["install oracle database ${title}"],
-                          Exec["run root.sh script ${title}"],],
+              Exec["run root.sh script ${title}"],],
             }
           }
         }

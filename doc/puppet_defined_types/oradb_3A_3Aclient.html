@@ -6,15 +6,15 @@
 <title>
   Defined Type: oradb::client
   
-    &mdash; Documentation by YARD 0.9.16
+    &mdash; Documentation by YARD 0.9.49
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" charset="utf-8" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" charset="utf-8" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
-<script type="text/javascript" charset="utf-8">
+<script type="text/javascript">
   pathId = "puppet_defined_types::oradb::client";
   relpath = '../';
 </script>
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../puppet_defined_type_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -72,24 +74,20 @@
 <h2>Overview</h2>
 <div class="docstring">
   <div class="discussion">
-    
-<p>client</p>
-
+    <p>client</p>
 <p>installs oracle client</p>
-
   </div>
 </div>
+
 
 
 <div class="tags">
   
   <div class="examples">
-    <p class="tag_title">Examples:</p>
+    <h4 class="tag_title">Examples:</h4>
     
       
-        <p class="example_title"><div class='inline'>
-<p>example installation of oracle client</p>
-</div></p>
+        <h5 class="example_title"><div class='inline'><p>example installation of oracle client</p></div></h5>
       
       <pre class="example code"><code>oradb::client{ &#39;12.1.0.1_Linux-x86-64&#39;:
   version                   =&gt; &#39;12.1.0.1&#39;,
@@ -130,16 +128,14 @@ oradb::client{ &#39;11.2.0.1_Linux-x86-64&#39;:
         <span class='name'>version</span>
       
       
-        <span class='type'>(<tt>Enum['11.2.0.1','11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1']</tt>)</span>
+        <span class='type'>(<tt>Optional[Enum['11.2.0.1','11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1','18.0.0.0','19.0.0.0']]</tt>)</span>
       
       
         <em class="default">(defaults to: <tt>undef</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>Oracle installation version</p>
-</div>
+        <div class='inline'><p>Oracle installation version</p></div>
       
     </li>
   
@@ -148,16 +144,14 @@ oradb::client{ &#39;11.2.0.1_Linux-x86-64&#39;:
         <span class='name'>file</span>
       
       
-        <span class='type'>(<tt>String</tt>)</span>
+        <span class='type'>(<tt>Optional[String]</tt>)</span>
       
       
         <em class="default">(defaults to: <tt>undef</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>filename of the installation software</p>
-</div>
+        <div class='inline'><p>filename of the installation software</p></div>
       
     </li>
   
@@ -169,13 +163,11 @@ oradb::client{ &#39;11.2.0.1_Linux-x86-64&#39;:
         <span class='type'>(<tt>Stdlib::Absolutepath</tt>)</span>
       
       
-        <em class="default">(defaults to: <tt>undef</tt>)</em>
+        <em class="default">(defaults to: <tt>$oradb::oracle_base</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>full path to the Oracle Base directory</p>
-</div>
+        <div class='inline'><p>full path to the Oracle Base directory</p></div>
       
     </li>
   
@@ -187,13 +179,11 @@ oradb::client{ &#39;11.2.0.1_Linux-x86-64&#39;:
         <span class='type'>(<tt>Stdlib::Absolutepath</tt>)</span>
       
       
-        <em class="default">(defaults to: <tt>undef</tt>)</em>
+        <em class="default">(defaults to: <tt>$oradb::oracle_home</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>full path to the Oracle Home directory inside Oracle Base</p>
-</div>
+        <div class='inline'><p>full path to the Oracle Home directory inside Oracle Base</p></div>
       
     </li>
   
@@ -202,16 +192,14 @@ oradb::client{ &#39;11.2.0.1_Linux-x86-64&#39;:
         <span class='name'>ora_inventory_dir</span>
       
       
-        <span class='type'>(<tt>Optional[String]</tt>)</span>
+        <span class='type'>(<tt>Optional[Stdlib::Absolutepath]</tt>)</span>
       
       
         <em class="default">(defaults to: <tt>undef</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>full path to the Oracle Inventory location directory</p>
-</div>
+        <div class='inline'><p>full path to the Oracle Inventory location directory</p></div>
       
     </li>
   
@@ -227,9 +215,7 @@ oradb::client{ &#39;11.2.0.1_Linux-x86-64&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>database listener port number</p>
-</div>
+        <div class='inline'><p>database listener port number</p></div>
       
     </li>
   
@@ -245,9 +231,7 @@ oradb::client{ &#39;11.2.0.1_Linux-x86-64&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>operating system user</p>
-</div>
+        <div class='inline'><p>operating system user</p></div>
       
     </li>
   
@@ -263,9 +247,7 @@ oradb::client{ &#39;11.2.0.1_Linux-x86-64&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>the location of the base user homes</p>
-</div>
+        <div class='inline'><p>the location of the base user homes</p></div>
       
     </li>
   
@@ -281,9 +263,7 @@ oradb::client{ &#39;11.2.0.1_Linux-x86-64&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>the operating group name for using the oracle software</p>
-</div>
+        <div class='inline'><p>the operating group name for using the oracle software</p></div>
       
     </li>
   
@@ -299,9 +279,7 @@ oradb::client{ &#39;11.2.0.1_Linux-x86-64&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>the operating group name for the installed software</p>
-</div>
+        <div class='inline'><p>the operating group name for the installed software</p></div>
       
     </li>
   
@@ -317,9 +295,7 @@ oradb::client{ &#39;11.2.0.1_Linux-x86-64&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>location for installation files used by this module</p>
-</div>
+        <div class='inline'><p>location for installation files used by this module</p></div>
       
     </li>
   
@@ -335,9 +311,7 @@ oradb::client{ &#39;11.2.0.1_Linux-x86-64&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>add a bash profile to the operating user</p>
-</div>
+        <div class='inline'><p>add a bash profile to the operating user</p></div>
       
     </li>
   
@@ -353,9 +327,7 @@ oradb::client{ &#39;11.2.0.1_Linux-x86-64&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>the location where the installation software is available</p>
-</div>
+        <div class='inline'><p>the location where the installation software is available</p></div>
       
     </li>
   
@@ -371,9 +343,7 @@ oradb::client{ &#39;11.2.0.1_Linux-x86-64&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>the installation is remote accessiable or not</p>
-</div>
+        <div class='inline'><p>the installation is remote accessiable or not</p></div>
       
     </li>
   
@@ -389,9 +359,7 @@ oradb::client{ &#39;11.2.0.1_Linux-x86-64&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>log all output</p>
-</div>
+        <div class='inline'><p>log all output</p></div>
       
     </li>
   
@@ -407,9 +375,23 @@ oradb::client{ &#39;11.2.0.1_Linux-x86-64&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>location for temporaray file used by the installer</p>
-</div>
+        <div class='inline'><p>location for temporaray file used by the installer</p></div>
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>image_install</span>
+      
+      
+        <span class='type'>(<tt>Boolean</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>false</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>unzip client_home.zip and use runInstaller</p></div>
       
     </li>
   
@@ -429,6 +411,7 @@ oradb::client{ &#39;11.2.0.1_Linux-x86-64&#39;:
 </ul>
 
 
+
 </div><div class="method_details_list">
   <table class="source_code">
     <tr>
@@ -436,8 +419,6 @@ oradb::client{ &#39;11.2.0.1_Linux-x86-64&#39;:
         <pre class="lines">
 
 
-53
-54
 55
 56
 57
@@ -615,31 +596,65 @@ oradb::client{ &#39;11.2.0.1_Linux-x86-64&#39;:
 229
 230
 231
-232</pre>
+232
+233
+234
+235
+236
+237
+238
+239
+240
+241
+242
+243
+244
+245
+246
+247
+248
+249
+250
+251
+252
+253
+254
+255
+256
+257
+258
+259
+260
+261
+262
+263
+264
+265
+266</pre>
       </td>
       <td>
-        <pre class="code"><span class="info file"># File 'manifests/client.pp', line 53</span>
+        <pre class="code"><span class="info file"># File 'manifests/client.pp', line 55</span>
 
-define oradb::client(
-  Enum[&#39;11.2.0.1&#39;,&#39;11.2.0.4&#39;,&#39;12.1.0.1&#39;,&#39;12.1.0.2&#39;,&#39;12.2.0.1&#39;] $version = undef,
-  String $file                                                          = undef,
-  Stdlib::Absolutepath $oracle_base                                     = undef,
-  Stdlib::Absolutepath $oracle_home                                     = undef,
-  Optional[String] $ora_inventory_dir                                   = undef,
-  Integer $db_port                                                      = lookup(&#39;oradb::listener_port&#39;),
-  String $user                                                          = lookup(&#39;oradb::user&#39;),
-  String $user_base_dir                                                 = lookup(&#39;oradb::user_base_dir&#39;),
-  String $group                                                         = lookup(&#39;oradb::group&#39;),
-  String $group_install                                                 = lookup(&#39;oradb::group_install&#39;),
-  String $download_dir                                                  = lookup(&#39;oradb::download_dir&#39;),
+define oradb::client (
+  Optional[Enum[&#39;11.2.0.1&#39;,&#39;11.2.0.4&#39;,&#39;12.1.0.1&#39;,&#39;12.1.0.2&#39;,&#39;12.2.0.1&#39;,&#39;18.0.0.0&#39;,&#39;19.0.0.0&#39;]] $version = undef,
+  Optional[String] $file                                                          = undef,
+  Stdlib::Absolutepath $oracle_base                                     = $oradb::oracle_base,
+  Stdlib::Absolutepath $oracle_home                                     = $oradb::oracle_home,
+  Optional[Stdlib::Absolutepath] $ora_inventory_dir                     = undef,
+  Integer $db_port                                                      = lookup(&#39;oradb::listener_port&#39;), # lint:ignore:lookup_in_parameter
+  String $user                                                          = lookup(&#39;oradb::user&#39;), # lint:ignore:lookup_in_parameter
+  String $user_base_dir                                                 = lookup(&#39;oradb::user_base_dir&#39;), # lint:ignore:lookup_in_parameter
+  String $group                                                         = lookup(&#39;oradb::group&#39;), # lint:ignore:lookup_in_parameter
+  String $group_install                                                 = lookup(&#39;oradb::group_install&#39;), # lint:ignore:lookup_in_parameter
+  String $download_dir                                                  = lookup(&#39;oradb::download_dir&#39;), # lint:ignore:lookup_in_parameter
   Boolean $bash_profile                                                 = true,
-  String $puppet_download_mnt_point                                     = lookup(&#39;oradb::module_mountpoint&#39;),
+  String $puppet_download_mnt_point                                     = lookup(&#39;oradb::module_mountpoint&#39;), # lint:ignore:lookup_in_parameter
   Boolean $remote_file                                                  = true,
   Boolean $log_output                                                   = true,
-  String $temp_dir                                                      = lookup(&#39;oradb::tmp_dir&#39;),
+  String $temp_dir                                                      = lookup(&#39;oradb::tmp_dir&#39;), # lint:ignore:lookup_in_parameter
   Enum[&#39;client&#39;,&#39;client32&#39;] $install_type                               = &#39;client&#39;,
-)
-{
+  Boolean $image_install                                                = false,
+) {
   # check if the oracle software already exists
   $found = oradb::oracle_exists( $oracle_home )
 
@@ -649,7 +664,7 @@ define oradb::client(
     if ( $found ) {
       $continue = false
     } else {
-      notify {&quot;oradb::installdb ${oracle_home} does not exists&quot;:}
+      notify { &quot;oradb::installdb ${oracle_home} does not exists&quot;: }
       $continue = true
     }
   }
@@ -657,27 +672,42 @@ define oradb::client(
   if $ora_inventory_dir == undef {
     $ora_inventory = oradb::cleanpath(&quot;${oracle_base}/../oraInventory&quot;)
   } else {
-    validate_absolute_path($ora_inventory_dir)
     $ora_inventory = &quot;${ora_inventory_dir}/oraInventory&quot;
   }
 
-  db_directory_structure{&quot;client structure ${title}&quot;:
-    ensure            =&gt; present,
-    oracle_base_dir   =&gt; $oracle_base,
-    ora_inventory_dir =&gt; $ora_inventory,
-    download_dir      =&gt; $download_dir,
-    os_user           =&gt; $user,
-    os_group          =&gt; $group_install,
+  if ( $image_install ) {
+    # add oracle home for the unzip
+    db_directory_structure { &quot;client structure ${title}&quot;:
+      ensure            =&gt; present,
+      oracle_base_dir   =&gt; $oracle_base,
+      oracle_home_dir   =&gt; $oracle_home,
+      ora_inventory_dir =&gt; $ora_inventory,
+      download_dir      =&gt; $download_dir,
+      os_user           =&gt; $user,
+      os_group          =&gt; $group_install,
+    }
+  } else {
+    db_directory_structure { &quot;client structure ${title}&quot;:
+      ensure            =&gt; present,
+      oracle_base_dir   =&gt; $oracle_base,
+      ora_inventory_dir =&gt; $ora_inventory,
+      download_dir      =&gt; $download_dir,
+      os_user           =&gt; $user,
+      os_group          =&gt; $group_install,
+    }
+  }
+
+  if ( $image_install ) and !( $version in [&#39;18.0.0.0&#39;, &#39;19.0.0.0&#39;]) {
+    fail(&#39;Image Install not supported on this oracle client version!&#39;)
   }
 
   if ( $continue ) {
-
     $exec_path = lookup(&#39;oradb::exec_path&#39;)
 
     # db file installer zip
     if $remote_file == true {
       file { &quot;${download_dir}/${file}&quot;:
-        ensure  =&gt; present,
+        ensure  =&gt; file,
         source  =&gt; &quot;${puppet_download_mnt_point}/${file}&quot;,
         before  =&gt; Exec[&quot;extract ${download_dir}/${file}&quot;],
         mode    =&gt; &#39;0775&#39;,
@@ -689,44 +719,61 @@ define oradb::client(
     } else {
       $source = $puppet_download_mnt_point
     }
-    exec { &quot;extract ${download_dir}/${file}&quot;:
-      command   =&gt; &quot;unzip -o ${source}/${file} -d ${download_dir}/client_${version}&quot;,
-      timeout   =&gt; 0,
-      path      =&gt; $exec_path,
-      user      =&gt; $user,
-      group     =&gt; $group,
-      logoutput =&gt; false,
-      require   =&gt; Db_directory_structure[&quot;client structure ${title}&quot;],
+
+    if ( $image_install ) {
+      exec { &quot;extract ${download_dir}/${file}&quot;: # lint:ignore:exec_idempotency
+        command   =&gt; &quot;unzip -o ${source}/${file} -d ${oracle_home}&quot;,
+        timeout   =&gt; 0,
+        path      =&gt; $exec_path,
+        user      =&gt; $user,
+        group     =&gt; $group,
+        logoutput =&gt; false,
+        require   =&gt; Db_directory_structure[&quot;client structure ${title}&quot;],
+      }
+    } else {
+      exec { &quot;extract ${download_dir}/${file}&quot;: # lint:ignore:exec_idempotency
+        command   =&gt; &quot;unzip -o ${source}/${file} -d ${download_dir}/client_${version}&quot;,
+        timeout   =&gt; 0,
+        path      =&gt; $exec_path,
+        user      =&gt; $user,
+        group     =&gt; $group,
+        logoutput =&gt; false,
+        require   =&gt; Db_directory_structure[&quot;client structure ${title}&quot;],
+      }
     }
 
-    oradb::utils::dborainst{&quot;oracle orainst ${title}&quot;:
+    oradb::utils::dborainst { &quot;oracle orainst ${title}&quot;:
       ora_inventory_dir =&gt; $ora_inventory,
       os_group          =&gt; $group_install,
     }
 
     if ! defined(File[&quot;${download_dir}/db_${install_type}_${version}.rsp&quot;]) {
       file { &quot;${download_dir}/db_${install_type}_${version}.rsp&quot;:
-        ensure  =&gt; present,
+        ensure  =&gt; file,
         content =&gt; epp(&quot;oradb/db_client_${version}.rsp.epp&quot;, {
-                        &#39;group_install&#39; =&gt; $group_install,
-                        &#39;oraInventory&#39;  =&gt; $ora_inventory,
-                        &#39;oracle_home&#39;   =&gt; $oracle_home,
-                        &#39;oracle_base&#39;   =&gt; $oracle_base }),
+          &#39;group_install&#39; =&gt; $group_install,
+          &#39;oraInventory&#39;  =&gt; $ora_inventory,
+          &#39;oracle_home&#39;   =&gt; $oracle_home,
+        &#39;oracle_base&#39;     =&gt; $oracle_base }),
         mode    =&gt; &#39;0775&#39;,
         owner   =&gt; $user,
         group   =&gt; $group,
         require =&gt; [Oradb::Utils::Dborainst[&quot;oracle orainst ${title}&quot;],
-                    Db_directory_structure[&quot;client structure ${title}&quot;],],
+        Db_directory_structure[&quot;client structure ${title}&quot;],],
       }
     }
-
+    if ($image_install) {
+      $command = &quot;/bin/sh -c &#39;unset DISPLAY;cd ${oracle_home};./runInstaller -silent -waitforcompletion -force -responseFile ${download_dir}/db_${install_type}_${version}.rsp&#39;&quot;
+    } else {
+      $command = &quot;/bin/sh -c &#39;unset DISPLAY;${download_dir}/client_${version}/${install_type}/runInstaller -silent -waitforcompletion -ignoreSysPrereqs -ignorePrereq -responseFile ${download_dir}/db_${install_type}_${version}.rsp&#39;&quot;
+    }
     # In $download_dir, will Puppet extract the ZIP files or is this a pre-extracted directory structure.
-    exec { &quot;install oracle client ${title}&quot;:
-      command     =&gt; &quot;/bin/sh -c &#39;unset DISPLAY;${download_dir}/client_${version}/${install_type}/runInstaller -silent -waitforcompletion -ignoreSysPrereqs -ignorePrereq -responseFile ${download_dir}/db_${install_type}_${version}.rsp&#39;&quot;,
+    exec { &quot;install oracle client ${title}&quot;: # lint:ignore:exec_idempotency
+      command     =&gt; $command,
       require     =&gt; [Oradb::Utils::Dborainst[&quot;oracle orainst ${title}&quot;],
-                      File[&quot;${download_dir}/db_${install_type}_${version}.rsp&quot;],
-                      Exec[&quot;extract ${download_dir}/${file}&quot;]],
-      creates     =&gt; $oracle_home,
+        File[&quot;${download_dir}/db_${install_type}_${version}.rsp&quot;],
+      Exec[&quot;extract ${download_dir}/${file}&quot;]],
+      #creates     =&gt; $oracle_home, # remove creates to support image install.
       timeout     =&gt; 0,
       returns     =&gt; [6,0],
       path        =&gt; $exec_path,
@@ -736,7 +783,7 @@ define oradb::client(
       environment =&gt; &quot;TEMP=${temp_dir}&quot;,
     }
 
-    exec { &quot;run root.sh script ${title}&quot;:
+    exec { &quot;run root.sh script ${title}&quot;: # lint:ignore:exec_idempotency
       command   =&gt; &quot;${oracle_home}/root.sh&quot;,
       user      =&gt; &#39;root&#39;,
       group     =&gt; &#39;root&#39;,
@@ -746,7 +793,7 @@ define oradb::client(
     }
 
     file { &quot;${download_dir}/netca_${install_type}_${version}.rsp&quot;:
-      ensure  =&gt; present,
+      ensure  =&gt; file,
       content =&gt; epp(&quot;oradb/netca_client_${version}.rsp.epp&quot;, { &#39;db_port&#39; =&gt; $db_port }),
       require =&gt; Exec[&quot;run root.sh script ${title}&quot;],
       mode    =&gt; &#39;0775&#39;,
@@ -754,7 +801,7 @@ define oradb::client(
       group   =&gt; $group,
     }
 
-    exec { &quot;install oracle net ${title}&quot;:
+    exec { &quot;install oracle net ${title}&quot;: # lint:ignore:exec_idempotency
       command   =&gt; &quot;${oracle_home}/bin/netca /silent /responsefile ${download_dir}/netca_${install_type}_${version}.rsp&quot;,
       require   =&gt; [File[&quot;${download_dir}/netca_${install_type}_${version}.rsp&quot;],Exec[&quot;run root.sh script ${title}&quot;],],
       creates   =&gt; &quot;${oracle_home}/network/admin/sqlnet.ora&quot;,
@@ -767,11 +814,11 @@ define oradb::client(
     if ( $bash_profile == true ) {
       if ! defined(File[&quot;${user_base_dir}/${user}/.bash_profile&quot;]) {
         file { &quot;${user_base_dir}/${user}/.bash_profile&quot;:
-          ensure  =&gt; present,
+          ensure  =&gt; file,
           # content =&gt; template(&#39;oradb/bash_profile.erb&#39;),
           content =&gt; regsubst(epp(&#39;oradb/bash_profile.epp&#39;, { &#39;oracle_home&#39; =&gt; $oracle_home,
-                                                              &#39;oracle_base&#39; =&gt; $oracle_base,
-                                                              &#39;temp_dir&#39;    =&gt; $temp_dir }), &#39;\r\n&#39;, &quot;\n&quot;, &#39;EMG&#39;),
+            &#39;oracle_base&#39;                                                   =&gt; $oracle_base,
+          &#39;temp_dir&#39;                                                        =&gt; $temp_dir }), &#39;\r\n&#39;, &quot;\n&quot;, &#39;EMG&#39;),
           mode    =&gt; &#39;0775&#39;,
           owner   =&gt; $user,
           group   =&gt; $group,
@@ -780,7 +827,7 @@ define oradb::client(
     }
 
     # cleanup
-    exec { &quot;remove oracle client extract folder ${title}&quot;:
+    exec { &quot;remove oracle client extract folder ${title}&quot;: # lint:ignore:exec_idempotency
       command =&gt; &quot;rm -rf ${download_dir}/client_${version}&quot;,
       user    =&gt; &#39;root&#39;,
       group   =&gt; &#39;root&#39;,
@@ -788,16 +835,16 @@ define oradb::client(
       require =&gt; Exec[&quot;install oracle net ${title}&quot;],
     }
 
-    if ( $remote_file == true ){
-      exec { &quot;remove oracle client file ${file} ${title}&quot;:
+    if ( $remote_file == true ) {
+      exec { &quot;remove oracle client file ${file} ${title}&quot;: # lint:ignore:exec_idempotency
         command =&gt; &quot;rm -rf ${download_dir}/${file}&quot;,
         user    =&gt; &#39;root&#39;,
         group   =&gt; &#39;root&#39;,
         path    =&gt; $exec_path,
-        require =&gt; Exec[&quot;install oracle net ${title}&quot;],
+        before  =&gt; Exec[&quot;install oracle client ${title}&quot;],
+        require =&gt; Exec[&quot;extract ${download_dir}/${file}&quot;],
       }
     }
-
   }
 }</pre>
       </td>

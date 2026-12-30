@@ -6,7 +6,7 @@
 
 ### Classes
 
-* [`oradb`](#oradb): oradb  oradb init class
+* [`oradb`](#oradb)
 * [`oradb::prepareautostart`](#oradb--prepareautostart): prepareautostart  prepare autostart of the nodemanager for linux or solaris
 
 ### Defined types
@@ -40,17 +40,164 @@
 ### Functions
 
 * [`oradb::cleanpath`](#oradb--cleanpath): clean and return the path
-* [`oradb::is_oracle_patch_installed`](#oradb--is_oracle_patch_installed): check is Oracle patch is already installed
-* [`oradb::opatch_version`](#oradb--opatch_version): determine the opatch version of an oracle home
+* [`oradb::is_oracle_patch_installed`](#oradb--is_oracle_patch_installed): Checks whether an Oracle patch is already installed.
+* [`oradb::opatch_version`](#oradb--opatch_version): Determines the OPatch version of an Oracle home.
 * [`oradb::oracle_exists`](#oradb--oracle_exists): Check if the oracle software already exists on the vm
 
 ## Classes
 
 ### <a name="oradb"></a>`oradb`
 
-oradb
+The oradb class.
 
-oradb init class
+#### Parameters
+
+The following parameters are available in the `oradb` class:
+
+* [`oracle_base`](#-oradb--oracle_base)
+* [`oracle_home`](#-oradb--oracle_home)
+* [`version`](#-oradb--version)
+* [`database_type`](#-oradb--database_type)
+* [`group_backup`](#-oradb--group_backup)
+* [`group_dg`](#-oradb--group_dg)
+* [`group_km`](#-oradb--group_km)
+* [`group_rac`](#-oradb--group_rac)
+* [`temp_dir`](#-oradb--temp_dir)
+* [`download_dir`](#-oradb--download_dir)
+* [`user_base_dir`](#-oradb--user_base_dir)
+* [`group`](#-oradb--group)
+* [`group_install`](#-oradb--group_install)
+* [`group_oper`](#-oradb--group_oper)
+* [`user`](#-oradb--user)
+* [`module_mountpoint`](#-oradb--module_mountpoint)
+
+##### <a name="-oradb--oracle_base"></a>`oracle_base`
+
+Data type: `Stdlib::Absolutepath`
+
+TODO
+
+Default value: `'/app/oracle'`
+
+##### <a name="-oradb--oracle_home"></a>`oracle_home`
+
+Data type: `Stdlib::Absolutepath`
+
+TODO
+
+Default value: `'/app/oracle/product/11.2/db'`
+
+##### <a name="-oradb--version"></a>`version`
+
+Data type: `Enum['11.2.0.1','11.2.0.3','11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1', '18.0.0.0', '19.0.0.0']`
+
+TODO
+
+Default value: `'19.0.0.0'`
+
+##### <a name="-oradb--database_type"></a>`database_type`
+
+Data type: `Enum['SE', 'EE', 'SEONE', 'SE2', 'HP', 'XP', 'PE']`
+
+TODO
+
+Default value: `'EE'`
+
+##### <a name="-oradb--group_backup"></a>`group_backup`
+
+Data type: `String`
+
+TODO
+
+Default value: `'dba'`
+
+##### <a name="-oradb--group_dg"></a>`group_dg`
+
+Data type: `String`
+
+TODO
+
+Default value: `'dba'`
+
+##### <a name="-oradb--group_km"></a>`group_km`
+
+Data type: `String`
+
+TODO
+
+Default value: `'dba'`
+
+##### <a name="-oradb--group_rac"></a>`group_rac`
+
+Data type: `String`
+
+TODO
+
+Default value: `'dba'`
+
+##### <a name="-oradb--temp_dir"></a>`temp_dir`
+
+Data type: `Stdlib::Absolutepath`
+
+TODO
+
+Default value: `'/tmp'`
+
+##### <a name="-oradb--download_dir"></a>`download_dir`
+
+Data type: `Stdlib::Absolutepath`
+
+TODO
+
+Default value: `'/var/tmp/install'`
+
+##### <a name="-oradb--user_base_dir"></a>`user_base_dir`
+
+Data type: `Stdlib::Absolutepath`
+
+TODO
+
+Default value: `'/home'`
+
+##### <a name="-oradb--group"></a>`group`
+
+Data type: `String`
+
+TODO
+
+Default value: `'dba'`
+
+##### <a name="-oradb--group_install"></a>`group_install`
+
+Data type: `String`
+
+TODO
+
+Default value: `'oinstall'`
+
+##### <a name="-oradb--group_oper"></a>`group_oper`
+
+Data type: `String`
+
+TODO
+
+Default value: `'oper'`
+
+##### <a name="-oradb--user"></a>`user`
+
+Data type: `String`
+
+TODO
+
+Default value: `'oracle'`
+
+##### <a name="-oradb--module_mountpoint"></a>`module_mountpoint`
+
+Data type: `String`
+
+TODO
+
+Default value: `'/fee/baz/oradb/'`
 
 ### <a name="oradb--prepareautostart"></a>`oradb::prepareautostart`
 
@@ -80,7 +227,7 @@ The following parameters are available in the `oradb::prepareautostart` class:
 
 ##### <a name="-oradb--prepareautostart--oracle_home"></a>`oracle_home`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 
 
@@ -135,7 +282,7 @@ The following parameters are available in the `oradb::autostartdatabase` defined
 
 ##### <a name="-oradb--autostartdatabase--oracle_home"></a>`oracle_home`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 
 
@@ -143,27 +290,27 @@ Default value: `undef`
 
 ##### <a name="-oradb--autostartdatabase--db_name"></a>`db_name`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 
 
-Default value: `lookup('oradb::database_name')`
+Default value: `undef`
 
 ##### <a name="-oradb--autostartdatabase--user"></a>`user`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 
 
-Default value: `lookup('oradb::user')`
+Default value: `undef`
 
 ##### <a name="-oradb--autostartdatabase--service_name"></a>`service_name`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 
 
-Default value: `lookup('oradb::host::service_name')`
+Default value: `undef`
 
 ### <a name="oradb--client"></a>`oradb::client`
 
@@ -232,7 +379,7 @@ The following parameters are available in the `oradb::client` defined type:
 
 ##### <a name="-oradb--client--version"></a>`version`
 
-Data type: `Enum['11.2.0.1','11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1','18.0.0.0','19.0.0.0']`
+Data type: `Optional[Enum['11.2.0.1','11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1','18.0.0.0','19.0.0.0']]`
 
 Oracle installation version
 
@@ -240,7 +387,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--client--file"></a>`file`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 filename of the installation software
 
@@ -252,7 +399,7 @@ Data type: `Stdlib::Absolutepath`
 
 full path to the Oracle Base directory
 
-Default value: `undef`
+Default value: `$oradb::oracle_base`
 
 ##### <a name="-oradb--client--oracle_home"></a>`oracle_home`
 
@@ -260,7 +407,7 @@ Data type: `Stdlib::Absolutepath`
 
 full path to the Oracle Home directory inside Oracle Base
 
-Default value: `undef`
+Default value: `$oradb::oracle_home`
 
 ##### <a name="-oradb--client--ora_inventory_dir"></a>`ora_inventory_dir`
 
@@ -483,19 +630,19 @@ The following parameters are available in the `oradb::database` defined type:
 
 ##### <a name="-oradb--database--oracle_base"></a>`oracle_base`
 
-Data type: `String`
+Data type: `Any`
 
 full path to the Oracle Base directory
 
-Default value: `undef`
+Default value: `$oradb::oracle_base`
 
 ##### <a name="-oradb--database--oracle_home"></a>`oracle_home`
 
-Data type: `String`
+Data type: `Any`
 
 full path to the Oracle Home directory inside Oracle Base
 
-Default value: `undef`
+Default value: `$oradb::oracle_home`
 
 ##### <a name="-oradb--database--db_port"></a>`db_port`
 
@@ -511,7 +658,7 @@ Data type: `String`
 
 operating system user
 
-Default value: `lookup('oradb::user')`
+Default value: `$oradb::user`
 
 ##### <a name="-oradb--database--group"></a>`group`
 
@@ -519,7 +666,7 @@ Data type: `String`
 
 the operating group name for using the oracle software
 
-Default value: `lookup('oradb::group')`
+Default value: `$oradb::group`
 
 ##### <a name="-oradb--database--download_dir"></a>`download_dir`
 
@@ -527,7 +674,7 @@ Data type: `String`
 
 location for installation files used by this module
 
-Default value: `lookup('oradb::download_dir')`
+Default value: `$oradb::download_dir`
 
 ##### <a name="-oradb--database--puppet_download_mnt_point"></a>`puppet_download_mnt_point`
 
@@ -535,7 +682,7 @@ Data type: `String`
 
 the location where the installation software is available
 
-Default value: `lookup('oradb::module_mountpoint')`
+Default value: `$oradb::module_mountpoint`
 
 ##### <a name="-oradb--database--version"></a>`version`
 
@@ -543,7 +690,7 @@ Data type: `Enum['11.2', '12.1', '12.2', '18.3', '19.3']`
 
 Oracle installation version
 
-Default value: `lookup('oradb::version')`
+Default value: `'11.2'`
 
 ##### <a name="-oradb--database--action"></a>`action`
 
@@ -551,7 +698,7 @@ Data type: `Enum['create','delete']`
 
 create or delete the database
 
-Default value: `lookup('oradb::database::action')`
+Default value: `'create'`
 
 ##### <a name="-oradb--database--template"></a>`template`
 
@@ -755,7 +902,7 @@ Default value: `true`
 
 ##### <a name="-oradb--database--timeout"></a>`timeout`
 
-Data type: `Optional[Integer]`
+Data type: `Integer`
 
 
 
@@ -817,11 +964,9 @@ Default value: `lookup('oradb::version')`
 
 ##### <a name="-oradb--database_pluggable--oracle_home_dir"></a>`oracle_home_dir`
 
-Data type: `String`
+Data type: `Stdlib::Absolutepath`
 
 full path to the Oracle Home directory inside Oracle Base
-
-Default value: `undef`
 
 ##### <a name="-oradb--database_pluggable--user"></a>`user`
 
@@ -829,7 +974,7 @@ Data type: `String`
 
 operating system user
 
-Default value: `lookup('oradb::user')`
+Default value: `'oracle'`
 
 ##### <a name="-oradb--database_pluggable--group"></a>`group`
 
@@ -837,7 +982,7 @@ Data type: `String`
 
 the operating group name for using the oracle software
 
-Default value: `lookup('oradb::group')`
+Default value: `'dba'`
 
 ##### <a name="-oradb--database_pluggable--log_output"></a>`log_output`
 
@@ -861,7 +1006,7 @@ Data type: `String`
 
 the source container database
 
-Default value: `undef`
+Default value: `'orcl'`
 
 ##### <a name="-oradb--database_pluggable--pdb_name"></a>`pdb_name`
 
@@ -869,11 +1014,11 @@ Data type: `String`
 
 the pluggable DB name
 
-Default value: `undef`
+Default value: `'pdb1'`
 
 ##### <a name="-oradb--database_pluggable--pdb_datafile_destination"></a>`pdb_datafile_destination`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 the pluggable DB datafile location
 
@@ -889,7 +1034,7 @@ Default value: `'pdb_adm'`
 
 ##### <a name="-oradb--database_pluggable--pdb_admin_password"></a>`pdb_admin_password`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 the pluggable DB admin password
 
@@ -905,7 +1050,7 @@ Default value: `true`
 
 ##### <a name="-oradb--database_pluggable--oracle_base"></a>`oracle_base`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 
 
@@ -1066,9 +1211,6 @@ The following parameters are available in the `oradb::goldengate` defined type:
 * [`database_version`](#-oradb--goldengate--database_version)
 * [`oracle_base`](#-oradb--goldengate--oracle_base)
 * [`ora_inventory_dir`](#-oradb--goldengate--ora_inventory_dir)
-* [`database_version`](#-oradb--goldengate--database_version)
-* [`oracle_base`](#-oradb--goldengate--oracle_base)
-* [`ora_inventory_dir`](#-oradb--goldengate--ora_inventory_dir)
 * [`manager_port`](#-oradb--goldengate--manager_port)
 * [`goldengate_home`](#-oradb--goldengate--goldengate_home)
 * [`user`](#-oradb--goldengate--user)
@@ -1088,7 +1230,7 @@ Default value: `'12.2.1'`
 
 ##### <a name="-oradb--goldengate--file"></a>`file`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 goldengate installation file
 
@@ -1134,24 +1276,6 @@ full path to the oracle inventory directory only for 12c
 
 Default value: `undef`
 
-##### <a name="-oradb--goldengate--database_version"></a>`database_version`
-
-for oracle database 11g or 12c only for 12c
-
-Default value: `'ORA11g'`
-
-##### <a name="-oradb--goldengate--oracle_base"></a>`oracle_base`
-
-oracle base directory only for 12c
-
-Default value: `undef`
-
-##### <a name="-oradb--goldengate--ora_inventory_dir"></a>`ora_inventory_dir`
-
-full path to the oracle inventory directory only for 12c
-
-Default value: `undef`
-
 ##### <a name="-oradb--goldengate--manager_port"></a>`manager_port`
 
 Data type: `Optional[Integer]`
@@ -1162,7 +1286,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--goldengate--goldengate_home"></a>`goldengate_home`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 full path to the goldengate home under oracle base
 
@@ -1307,7 +1431,7 @@ The following parameters are available in the `oradb::installasm` defined type:
 
 ##### <a name="-oradb--installasm--version"></a>`version`
 
-Data type: `Enum['11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1','18.0.0.0','19.0.0.0']`
+Data type: `Optional[Enum['11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1','18.0.0.0','19.0.0.0']]`
 
 Oracle installation version
 
@@ -1315,7 +1439,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installasm--file"></a>`file`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 filename of the installation software
 
@@ -1323,7 +1447,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installasm--grid_base"></a>`grid_base`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 full path to the Oracle Grid Base directory
 
@@ -1331,7 +1455,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installasm--grid_home"></a>`grid_home`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 full path to the Oracle Grid Home directory inside Oracle Grid Base
 
@@ -1347,7 +1471,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installasm--user"></a>`user`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 operating system user
 
@@ -1355,7 +1479,7 @@ Default value: `lookup('oradb::grid::user')`
 
 ##### <a name="-oradb--installasm--user_base_dir"></a>`user_base_dir`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 the location of the base user homes
 
@@ -1813,7 +1937,7 @@ Data type: `Enum['11.2.0.1','11.2.0.3','11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.
 
 Oracle installation version
 
-Default value: `undef`
+Default value: `$oradb::version`
 
 ##### <a name="-oradb--installdb--file"></a>`file`
 
@@ -1821,23 +1945,23 @@ Data type: `String`
 
 filename of the installation software
 
-Default value: `undef`
+Default value: `'p13390677_112040_Linux-x86-64'`
 
 ##### <a name="-oradb--installdb--oracle_base"></a>`oracle_base`
 
-Data type: `String`
+Data type: `Stdlib::Absolutepath`
 
 full path to the Oracle Base directory
 
-Default value: `undef`
+Default value: `$oradb::oracle_base`
 
 ##### <a name="-oradb--installdb--oracle_home"></a>`oracle_home`
 
-Data type: `String`
+Data type: `Stdlib::Absolutepath`
 
 full path to the Oracle Home directory inside Oracle Base
 
-Default value: `undef`
+Default value: `$oradb::oracle_home`
 
 ##### <a name="-oradb--installdb--ora_inventory_dir"></a>`ora_inventory_dir`
 
@@ -1853,15 +1977,15 @@ Data type: `String`
 
 operating system user
 
-Default value: `lookup('oradb::user')`
+Default value: `$oradb::user`
 
 ##### <a name="-oradb--installdb--user_base_dir"></a>`user_base_dir`
 
-Data type: `String`
+Data type: `Stdlib::Absolutepath`
 
 the location of the base user homes
 
-Default value: `lookup('oradb::user_base_dir')`
+Default value: `$oradb::user_base_dir`
 
 ##### <a name="-oradb--installdb--group"></a>`group`
 
@@ -1869,7 +1993,7 @@ Data type: `String`
 
 the operating group name for using the oracle software
 
-Default value: `lookup('oradb::group')`
+Default value: `$oradb::group`
 
 ##### <a name="-oradb--installdb--group_install"></a>`group_install`
 
@@ -1877,15 +2001,15 @@ Data type: `String`
 
 the operating group name for the installed software
 
-Default value: `lookup('oradb::group_install')`
+Default value: `$oradb::group_install`
 
 ##### <a name="-oradb--installdb--download_dir"></a>`download_dir`
 
-Data type: `String`
+Data type: `Stdlib::Absolutepath`
 
 location for installation files used by this module
 
-Default value: `lookup('oradb::download_dir')`
+Default value: `$oradb::download_dir`
 
 ##### <a name="-oradb--installdb--bash_profile"></a>`bash_profile`
 
@@ -1901,7 +2025,7 @@ Data type: `String`
 
 the location where the installation software is available
 
-Default value: `lookup('oradb::module_mountpoint')`
+Default value: `$oradb::module_mountpoint`
 
 ##### <a name="-oradb--installdb--remote_file"></a>`remote_file`
 
@@ -1913,11 +2037,11 @@ Default value: `true`
 
 ##### <a name="-oradb--installdb--temp_dir"></a>`temp_dir`
 
-Data type: `String`
+Data type: `Stdlib::Absolutepath`
 
 location for temporaray file used by the installer
 
-Default value: `lookup('oradb::tmp_dir')`
+Default value: `$oradb::temp_dir`
 
 ##### <a name="-oradb--installdb--database_type"></a>`database_type`
 
@@ -1925,7 +2049,7 @@ Data type: `Enum['SE', 'EE', 'SEONE', 'SE2', 'HP', 'XP', 'PE']`
 
 
 
-Default value: `lookup('oradb:installdb:database_type')`
+Default value: `$oradb::database_type`
 
 ##### <a name="-oradb--installdb--ee_options_selection"></a>`ee_options_selection`
 
@@ -1949,7 +2073,7 @@ Data type: `String`
 
 
 
-Default value: `lookup('oradb::group_oper')`
+Default value: `$oradb::group_oper`
 
 ##### <a name="-oradb--installdb--zip_extract"></a>`zip_extract`
 
@@ -1997,7 +2121,7 @@ Data type: `String`
 
 
 
-Default value: `lookup('oradb::group')`
+Default value: `$oradb::group_backup`
 
 ##### <a name="-oradb--installdb--group_dg"></a>`group_dg`
 
@@ -2005,7 +2129,7 @@ Data type: `String`
 
 
 
-Default value: `lookup('oradb::group')`
+Default value: `$oradb::group_dg`
 
 ##### <a name="-oradb--installdb--group_km"></a>`group_km`
 
@@ -2013,7 +2137,7 @@ Data type: `String`
 
 
 
-Default value: `lookup('oradb::group')`
+Default value: `$oradb::group_km`
 
 ##### <a name="-oradb--installdb--group_rac"></a>`group_rac`
 
@@ -2021,7 +2145,7 @@ Data type: `String`
 
 
 
-Default value: `lookup('oradb::group')`
+Default value: `$oradb::group_rac`
 
 ### <a name="oradb--installem"></a>`oradb::installem`
 
@@ -2111,7 +2235,7 @@ Default value: `'12.1.0.5'`
 
 ##### <a name="-oradb--installem--file"></a>`file`
 
-Data type: `String`
+Data type: `Optional[Strin]`
 
 filename of the installation software
 
@@ -2119,7 +2243,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installem--oracle_base_dir"></a>`oracle_base_dir`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 full path to the Oracle Base directory
 
@@ -2127,7 +2251,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installem--oracle_home_dir"></a>`oracle_home_dir`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 full path to the Oracle Home directory inside Oracle Base
 
@@ -2223,7 +2347,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installem--database_hostname"></a>`database_hostname`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 
 
@@ -2239,7 +2363,7 @@ Default value: `1521`
 
 ##### <a name="-oradb--installem--database_service_sid_name"></a>`database_service_sid_name`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 
 
@@ -2247,7 +2371,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installem--database_sys_password"></a>`database_sys_password`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 
 
@@ -2255,7 +2379,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installem--sysman_password"></a>`sysman_password`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 
 
@@ -2471,7 +2595,7 @@ Default value: `'12.1.0.5'`
 
 ##### <a name="-oradb--installem_agent--install_type"></a>`install_type`
 
-Data type: `Enum['agentPull', 'agentDeploy']`
+Data type: `Optional[Enum['agentPull', 'agentDeploy']]`
 
 
 
@@ -2479,7 +2603,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installem_agent--oracle_base_dir"></a>`oracle_base_dir`
 
-Data type: `Stdlib::Absolutepath`
+Data type: `Optional[Stdlib::Absolutepath]`
 
 full path to the Oracle Base directory
 
@@ -2487,7 +2611,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installem_agent--agent_base_dir"></a>`agent_base_dir`
 
-Data type: `Stdlib::Absolutepath`
+Data type: `Optional[Stdlib::Absolutepath]`
 
 full path to the Oracle Agent Home directory inside Oracle Base
 
@@ -2551,7 +2675,7 @@ Default value: `'Linux x86-64'`
 
 ##### <a name="-oradb--installem_agent--source"></a>`source`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 url or local install file
 
@@ -2559,7 +2683,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installem_agent--agent_instance_home_dir"></a>`agent_instance_home_dir`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 oracle em agent home
 
@@ -2567,7 +2691,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installem_agent--agent_registration_password"></a>`agent_registration_password`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 em registration password
 
@@ -2599,7 +2723,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installem_agent--oms_host"></a>`oms_host`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 oms host
 
@@ -2607,7 +2731,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installem_agent--oms_port"></a>`oms_port`
 
-Data type: `Integer`
+Data type: `Optional[Integer]`
 
 oms port number
 
@@ -2615,7 +2739,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--installem_agent--em_upload_port"></a>`em_upload_port`
 
-Data type: `Integer`
+Data type: `Optional[Integer]`
 
 em upload port
 
@@ -2627,7 +2751,7 @@ Data type: `String`
 
 the FQDN hostname to install the agent on
 
-Default value: `lookup('oradb::oracle_hostname',{default_value => $facts['networking']['fqdn']})`
+Default value: `lookup('oradb::oracle_hostname', { default_value => $facts['networking']['fqdn'] })`
 
 ##### <a name="-oradb--installem_agent--manage_curl"></a>`manage_curl`
 
@@ -2680,7 +2804,7 @@ The following parameters are available in the `oradb::listener` defined type:
 
 ##### <a name="-oradb--listener--oracle_base"></a>`oracle_base`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 full path to the Oracle Base directory
 
@@ -2688,7 +2812,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--listener--oracle_home"></a>`oracle_home`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 full path to the Oracle Home directory inside Oracle Base
 
@@ -2769,7 +2893,7 @@ Default value: `lookup('oradb::version')`
 
 ##### <a name="-oradb--net--oracle_home"></a>`oracle_home`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 full path to the Oracle Home directory inside Oracle Base
 
@@ -2854,7 +2978,7 @@ The following parameters are available in the `oradb::opatch` defined type:
 
 ##### <a name="-oradb--opatch--oracle_product_home"></a>`oracle_product_home`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 full path to the Oracle Home directory
 
@@ -2910,7 +3034,7 @@ Default value: `'present'`
 
 ##### <a name="-oradb--opatch--patch_id"></a>`patch_id`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 the opatch id
 
@@ -2918,7 +3042,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--opatch--patch_file"></a>`patch_file`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 the opatch patch file
 
@@ -3014,7 +3138,7 @@ The following parameters are available in the `oradb::opatchupgrade` defined typ
 
 ##### <a name="-oradb--opatchupgrade--oracle_home"></a>`oracle_home`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 full path to the Oracle Home directory
 
@@ -3054,7 +3178,7 @@ Default value: `lookup('oradb::module_mountpoint')`
 
 ##### <a name="-oradb--opatchupgrade--patch_file"></a>`patch_file`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 the opatch upgrade patch file
 
@@ -3078,7 +3202,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--opatchupgrade--opversion"></a>`opversion`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 opatch version of current patch
 
@@ -3154,7 +3278,7 @@ Default value: `'11.1.1.7'`
 
 ##### <a name="-oradb--rcu--rcu_file"></a>`rcu_file`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 filename of the installation software
 
@@ -3234,7 +3358,7 @@ Default value: `'create'`
 
 ##### <a name="-oradb--rcu--db_server"></a>`db_server`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 the database server
 
@@ -3242,7 +3366,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--rcu--db_service"></a>`db_service`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 the database service name
 
@@ -3258,7 +3382,7 @@ Default value: `'sys'`
 
 ##### <a name="-oradb--rcu--sys_password"></a>`sys_password`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 the sys username password
 
@@ -3266,7 +3390,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--rcu--schema_prefix"></a>`schema_prefix`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 prefix of the rcu schemas
 
@@ -3274,7 +3398,7 @@ Default value: `undef`
 
 ##### <a name="-oradb--rcu--repos_password"></a>`repos_password`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 the rcu schemas password
 
@@ -3338,7 +3462,7 @@ The following parameters are available in the `oradb::tnsnames` defined type:
 
 ##### <a name="-oradb--tnsnames--oracle_home"></a>`oracle_home`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 full path to the Oracle Home directory
 
@@ -3350,7 +3474,7 @@ Data type: `String`
 
 operating system user
 
-Default value: `lookup('oradb::user')`
+Default value: `$oradb::user`
 
 ##### <a name="-oradb--tnsnames--group"></a>`group`
 
@@ -3358,7 +3482,7 @@ Data type: `String`
 
 the operating group name for using the oracle software
 
-Default value: `lookup('oradb::group')`
+Default value: `$oradb::group`
 
 ##### <a name="-oradb--tnsnames--server"></a>`server`
 
@@ -3366,7 +3490,7 @@ Data type: `Hash`
 
 the tnsnames connection details
 
-Default value: `{ myserver => { host => undef, port => '1521', protocol => 'TCP' }}`
+Default value: `{ myserver => { host => undef, port => '1521', protocol => 'TCP' } }`
 
 ##### <a name="-oradb--tnsnames--loadbalance"></a>`loadbalance`
 
@@ -3466,7 +3590,7 @@ The following parameters are available in the `oradb::utils::dborainst` defined 
 
 ##### <a name="-oradb--utils--dborainst--ora_inventory_dir"></a>`ora_inventory_dir`
 
-Data type: `String`
+Data type: `Optional[String]`
 
 full path to the ora inventory directory
 
@@ -3874,51 +3998,51 @@ some directory
 
 Type: Ruby 4.x API
 
-check is Oracle patch is already installed
+Checks whether an Oracle patch is already installed.
 
 #### Examples
 
-##### is_oracle_patch_installed
+#####
 
 ```puppet
-oradb::is_oracle_patch_installed('/opt/oracle/db/','1111') => true
+oradb::is_oracle_patch_installed('/opt/oracle/db/', '1111') => true
 ```
 
 #### `oradb::is_oracle_patch_installed(String $oracle_home_path, String $patch_id)`
 
-check is Oracle patch is already installed
+Checks whether an Oracle patch is already installed.
 
-Returns: `Boolean` Return if it is found or not
+Returns: `Boolean` Whether the patch is installed.
 
 ##### Examples
 
-###### is_oracle_patch_installed
+######
 
 ```puppet
-oradb::is_oracle_patch_installed('/opt/oracle/db/','1111') => true
+oradb::is_oracle_patch_installed('/opt/oracle/db/', '1111') => true
 ```
 
 ##### `oracle_home_path`
 
 Data type: `String`
 
-full path to the oracle home directory
+Full path to the Oracle home directory.
 
 ##### `patch_id`
 
 Data type: `String`
 
-the patch id number
+Oracle patch ID number.
 
 ### <a name="oradb--opatch_version"></a>`oradb::opatch_version`
 
 Type: Ruby 4.x API
 
-determine the opatch version of an oracle home
+Determines the OPatch version of an Oracle home.
 
 #### Examples
 
-##### Finding an Oracle product
+#####
 
 ```puppet
 oradb::opatch_version('/opt/oracle/db') => '11.1'
@@ -3926,13 +4050,13 @@ oradb::opatch_version('/opt/oracle/db') => '11.1'
 
 #### `oradb::opatch_version(String $oracle_home_path)`
 
-determine the opatch version of an oracle home
+Determines the OPatch version of an Oracle home.
 
-Returns: `String` Return opatch version
+Returns: `String` OPatch version or NotFound.
 
 ##### Examples
 
-###### Finding an Oracle product
+######
 
 ```puppet
 oradb::opatch_version('/opt/oracle/db') => '11.1'
@@ -3942,7 +4066,7 @@ oradb::opatch_version('/opt/oracle/db') => '11.1'
 
 Data type: `String`
 
-the full path to the oracle home directory
+Full path to the Oracle home directory.
 
 ### <a name="oradb--oracle_exists"></a>`oradb::oracle_exists`
 
@@ -3977,4 +4101,3 @@ oradb::oracle_exists('/opt/oracle/db') => true
 Data type: `String`
 
 the full path to the oracle home directory
-

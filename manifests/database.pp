@@ -92,48 +92,48 @@
 # @param recovery_diskgroup
 # @param cluster_nodes
 # @param container_database configure as a 12c container database which allows plugleable databases
+# @param automatic_memory_management
+# @param timeout
 #
-define oradb::database(
-  String $oracle_base                                             = undef,
-  String $oracle_home                                             = undef,
-  Enum['11.2', '12.1', '12.2', '18.3', '19.3'] $version           = lookup('oradb::version'),
-  String $user                                                    = lookup('oradb::user'),
-  String $group                                                   = lookup('oradb::group'),
-  String $download_dir                                            = lookup('oradb::download_dir'),
-  Enum['create','delete'] $action                                 = lookup('oradb::database::action'),
+define oradb::database (
+  $oracle_base                                             = $oradb::oracle_base,
+  $oracle_home                                             = $oradb::oracle_home,
+  Enum['11.2', '12.1', '12.2', '18.3', '19.3'] $version           = '11.2',
+  String $user                                                    = $oradb::user,
+  String $group                                                   = $oradb::group,
+  String $download_dir                                            = $oradb::download_dir,
+  Enum['create','delete'] $action                                 = 'create',
   Optional[String] $template                                      = undef,
   Optional[String] $template_seeded                               = undef,
   Optional[Hash] $template_variables                              = undef, # for dbt template
-  String $db_name                                                 = lookup('oradb::database_name'),
+  String $db_name                                                 = lookup('oradb::database_name'), # lint:ignore:lookup_in_parameter
   Optional[String] $db_domain                                     = undef,
-  Integer $db_port                                                = lookup('oradb::listener_port'),
-  String $sys_password                                            = lookup('oradb::default::password'),
-  String $system_password                                         = lookup('oradb::default::password'),
+  Integer $db_port                                                = lookup('oradb::listener_port'), # lint:ignore:lookup_in_parameter
+  String $sys_password                                            = lookup('oradb::default::password'), # lint:ignore:lookup_in_parameter
+  String $system_password                                         = lookup('oradb::default::password'), # lint:ignore:lookup_in_parameter
   Optional[String] $data_file_destination                         = undef,
   Optional[String] $recovery_area_destination                     = undef,
-  String $character_set                                           = lookup('oradb::database::character_set'),
-  String $nationalcharacter_set                                   = lookup('oradb::database::nationalcharacter_set'),
+  String $character_set                                           = lookup('oradb::database::character_set'), # lint:ignore:lookup_in_parameter
+  String $nationalcharacter_set                                   = lookup('oradb::database::nationalcharacter_set'), # lint:ignore:lookup_in_parameter
   Optional[Hash] $init_params                                     = undef,
-  String $sample_schema                                           = lookup('oradb::database::sample_schema'),
-  Integer $memory_percentage                                      = lookup('oradb::database::memory_percentage'),
-  Integer $memory_total                                           = lookup('oradb::database::memory_total'),
-  Enum['MULTIPURPOSE', 'DATA_WAREHOUSING', 'OLTP'] $database_type = lookup('oradb::database::database_type'),
-  Enum['NONE', 'CENTRAL', 'LOCAL', 'ALL'] $em_configuration       = lookup('oradb::database::em_configuration'),
+  String $sample_schema                                           = lookup('oradb::database::sample_schema'), # lint:ignore:lookup_in_parameter
+  Integer $memory_percentage                                      = lookup('oradb::database::memory_percentage'), # lint:ignore:lookup_in_parameter
+  Integer $memory_total                                           = lookup('oradb::database::memory_total'), # lint:ignore:lookup_in_parameter
+  Enum['MULTIPURPOSE', 'DATA_WAREHOUSING', 'OLTP'] $database_type = lookup('oradb::database::database_type'), # lint:ignore:lookup_in_parameter
+  Enum['NONE', 'CENTRAL', 'LOCAL', 'ALL'] $em_configuration       = lookup('oradb::database::em_configuration'), # lint:ignore:lookup_in_parameter
   Optional[Enum['FS', 'CFS', 'ASM']] $storage_type                = undef,
-  String $asm_snmp_password                                       = lookup('oradb::default::password'),
-  String $db_snmp_password                                        = lookup('oradb::default::password'),
-  String $asm_diskgroup                                           = lookup('oradb::database::asm_diskgroup'),
+  String $asm_snmp_password                                       = lookup('oradb::default::password'), # lint:ignore:lookup_in_parameter
+  String $db_snmp_password                                        = lookup('oradb::default::password'), # lint:ignore:lookup_in_parameter
+  String $asm_diskgroup                                           = lookup('oradb::database::asm_diskgroup'), # lint:ignore:lookup_in_parameter
   Optional[String] $recovery_diskgroup                            = undef,
   Optional[String] $cluster_nodes                                 = undef, # comma separated list with at first the local and at second the remode host e.g. "racnode1,racnode2"
   Boolean $container_database                                     = false, # 12.1 feature for pluggable database
-  String $puppet_download_mnt_point                               = lookup('oradb::module_mountpoint'),
+  String $puppet_download_mnt_point                               = $oradb::module_mountpoint,
   Boolean $automatic_memory_management                            = true, # for 12.2 , choose false when more than 4gb memory
-  Optional[Integer] $timeout                                      = 0,
-)
-{
-
+  Integer $timeout                                      = 0,
+) {
   $supported_db_kernels = join( lookup('oradb::kernels'), '|')
-  if ( $::kernel in $supported_db_kernels == false){
+  if ( $facts['kernel'] in $supported_db_kernels == false) {
     fail("Unrecognized operating system, please use it on a ${supported_db_kernels} host")
   }
 
@@ -157,7 +157,7 @@ define oradb::database(
     fail('Unrecognized storageType')
   }
 
-  if ( $version == '11.2' and $container_database == true ){
+  if ( $version == '11.2' and $container_database == true ) {
     fail('container or pluggable database is not supported on version 11.2')
   }
 
@@ -185,32 +185,32 @@ define oradb::database(
 
   if ! defined(File["${download_dir}/database_${sanitized_title}.rsp"]) {
     file { "${download_dir}/database_${sanitized_title}.rsp":
-      ensure  => present,
+      ensure  => file,
       content => epp("oradb/dbca_${version}.rsp.epp",
-                    { 'operationType'               => $operation_type,
-                      'globaldb_name'               => $globaldb_name,
-                      'db_name'                     => $db_name,
-                      'cluster_nodes'               => $cluster_nodes,
-                      'sys_password'                => $sys_password,
-                      'system_password'             => $system_password,
-                      'em_configuration'            => $em_configuration,
-                      'db_snmp_password'            => $db_snmp_password,
-                      'data_file_destination'       => $data_file_destination,
-                      'recovery_area_destination'   => $recovery_area_destination,
-                      'storage_type'                => $storage_type,
-                      'asm_diskgroup'               => $asm_diskgroup,
-                      'asm_snmp_password'           => $asm_snmp_password,
-                      'recovery_diskgroup'          => $recovery_diskgroup,
-                      'character_set'               => $character_set,
-                      'nationalcharacter_set'       => $nationalcharacter_set,
-                      'sanitizedInitParams'         => $sanitized_init_params,
-                      'sample_schema'               => $sample_schema,
-                      'memory_percentage'           => $memory_percentage,
-                      'database_type'               => $database_type,
-                      'memory_total'                => $memory_total,
-                      'db_port'                     => $db_port,
-                      'container_database'          => $container_database,
-                      'automatic_memory_management' => $automatic_memory_management }),
+        { 'operationType'             => $operation_type,
+          'globaldb_name'             => $globaldb_name,
+          'db_name'                   => $db_name,
+          'cluster_nodes'             => $cluster_nodes,
+          'sys_password'              => $sys_password,
+          'system_password'           => $system_password,
+          'em_configuration'          => $em_configuration,
+          'db_snmp_password'          => $db_snmp_password,
+          'data_file_destination'     => $data_file_destination,
+          'recovery_area_destination' => $recovery_area_destination,
+          'storage_type'              => $storage_type,
+          'asm_diskgroup'             => $asm_diskgroup,
+          'asm_snmp_password'         => $asm_snmp_password,
+          'recovery_diskgroup'        => $recovery_diskgroup,
+          'character_set'             => $character_set,
+          'nationalcharacter_set'     => $nationalcharacter_set,
+          'sanitizedInitParams'       => $sanitized_init_params,
+          'sample_schema'             => $sample_schema,
+          'memory_percentage'         => $memory_percentage,
+          'database_type'             => $database_type,
+          'memory_total'              => $memory_total,
+          'db_port'                   => $db_port,
+          'container_database'        => $container_database,
+      'automatic_memory_management'   => $automatic_memory_management }),
       mode    => '0770',
       owner   => $user,
       group   => $group,
@@ -223,7 +223,7 @@ define oradb::database(
   } elsif ( $template ) {
     $templatename = "${download_dir}/${template}_${sanitized_title}.dbt"
     file { $templatename:
-      ensure  => present,
+      ensure  => file,
       content => template("${puppet_download_mnt_point}/${template}.dbt.erb"),
       mode    => '0775',
       owner   => $user,
@@ -243,10 +243,9 @@ define oradb::database(
 
   if $action == 'create' {
     if ( $templatename ) {
-
       if ( $template_variables != undef ) {
         file { "${download_dir}/vars_${sanitized_title}.txt":
-          ensure  => present,
+          ensure  => file,
           content => epp('oradb/dbca_vars.epp', { 'vars' => $template_variables }),
           mode    => '0775',
           owner   => $user,
@@ -298,7 +297,6 @@ define oradb::database(
       }
 
       $command = "${command_pre} ${command_amm} ${command_storage} ${command_data_file} ${command_var} ${command_init} ${command_nodes} ${elevation_suffix}"
-
     } else {
       if ( $version in ['12.2','18.3','19.3']) {
         $command = "${elevation_prefix}${oracle_home}/bin/dbca -silent -createDatabase -responseFile ${download_dir}/database_${sanitized_title}.rsp${elevation_suffix}"

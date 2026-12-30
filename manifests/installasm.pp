@@ -53,29 +53,52 @@
 # @param cluster_nodes
 # @param network_interface_list
 # @param storage_option
+# @param config_asm
+# @param install_cvuqdisk
+# @param cvuqdisk_rpmname
+# @param gimr_diskgroup
+# @param gimr_disk_redundancy
+# @param execute_root_script
+# @param scan_type
+# @param configure_gns
+# @param configure_gimr_data
+# @param configure_gimr
+# @param auto_configure_vip
+# @param use_ipmi
+# @param configure_afd
+# @param configure_rhps
+# @param ignore_down_nodes
+# @param management_option
+# @param root_script_config
+# @param root_script_sudo_path
+# @param root_script_sudo_user
+# @param disks_with_failure_groups
+# @param gimr_disks
+# @param gimr_disks_with_failure_groups
+# @param oms_port
 #
-define oradb::installasm(
-  Enum['11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1','18.0.0.0','19.0.0.0'] $version = undef,
-  String $file                                                                     = undef,
+define oradb::installasm (
+  Optional[Enum['11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1','18.0.0.0','19.0.0.0']] $version = undef,
+  Optional[String] $file                                                          = undef,
   Enum['HA_CONFIG', 'CRS_CONFIG', 'UPGRADE', 'CRS_SWONLY'] $grid_type              = 'HA_CONFIG',
   Boolean $stand_alone                                                             = true, # in case of 'CRS_SWONLY' and used as stand alone or in RAC
   Boolean $config_asm                                                              = true,
   Boolean $install_cvuqdisk                                                        = false,
   String $cvuqdisk_rpmname                                                         = 'cvuqdisk-1.0.10-1.rpm',
-  String $grid_base                                                                = undef,
-  String $grid_home                                                                = undef,
+  Optional[String] $grid_base                                                      = undef,
+  Optional[String] $grid_home                                                      = undef,
   Optional[Stdlib::Absolutepath] $ora_inventory_dir                                = undef,
-  String $user                                                                     = lookup('oradb::grid::user'),
-  String $user_base_dir                                                            = lookup('oradb::user_base_dir'),
-  String $group                                                                    = lookup('oradb::grid::group'),
-  String $group_install                                                            = lookup('oradb::grid::group_install'),
-  String $group_oper                                                               = lookup('oradb::grid::group_oper'),
-  String $group_asm                                                                = lookup('oradb::grid::group_asm'),
-  String $download_dir                                                             = lookup('oradb::download_dir'),
+  Optional[String] $user                                                           = lookup('oradb::grid::user'), # lint:ignore:lookup_in_parameter
+  Optional[String] $user_base_dir                                                  = lookup('oradb::user_base_dir'), # lint:ignore:lookup_in_parameter
+  String $group                                                                    = lookup('oradb::grid::group'), # lint:ignore:lookup_in_parameter
+  String $group_install                                                            = lookup('oradb::grid::group_install'), # lint:ignore:lookup_in_parameter
+  String $group_oper                                                               = lookup('oradb::grid::group_oper'), # lint:ignore:lookup_in_parameter
+  String $group_asm                                                                = lookup('oradb::grid::group_asm'), # lint:ignore:lookup_in_parameter
+  String $download_dir                                                             = lookup('oradb::download_dir'), # lint:ignore:lookup_in_parameter
   Boolean $zip_extract                                                             = true,
-  String $puppet_download_mnt_point                                                = lookup('oradb::module_mountpoint'),
-  String $sys_asm_password                                                         = lookup('oradb::grid::default::password'),
-  String $asm_monitor_password                                                     = lookup('oradb::grid::default::password'),
+  String $puppet_download_mnt_point                                                = lookup('oradb::module_mountpoint'), # lint:ignore:lookup_in_parameter
+  String $sys_asm_password                                                         = lookup('oradb::grid::default::password'), # lint:ignore:lookup_in_parameter
+  String $asm_monitor_password                                                     = lookup('oradb::grid::default::password'), # lint:ignore:lookup_in_parameter
   String $asm_diskgroup                                                            = 'DATA',
   Optional[String] $gimr_diskgroup                                                 = undef,
   Optional[String] $disk_discovery_string                                          = undef,
@@ -108,13 +131,11 @@ define oradb::installasm(
   Optional[String] $cluster_nodes                                                  = undef,
   Optional[String] $network_interface_list                                         = undef,
   Optional[String] $storage_option                                                 = undef,
-  String $temp_dir                                                                 = lookup('oradb::tmp_dir'),
+  String $temp_dir                                                                 = lookup('oradb::tmp_dir'), # lint:ignore:lookup_in_parameter
   Boolean $bash_profile                                                            = true,
-)
-{
-
+) {
   case $disk_au_size {
-    1, 2, 4, 8, 16, 32, 64: {  } # Do nothing. These are valid values
+    1, 2, 4, 8, 16, 32, 64: {} # Do nothing. These are valid values
     default: {
       fail("${disk_au_size} is an invalid disk_au_size. It needs to be one of these values: 1, 2, 4, 8, 16, 32, 64")
     }
@@ -122,32 +143,32 @@ define oradb::installasm(
   $file_without_ext = regsubst($file, '(.+?)(\.zip*$|$)', '\1')
   #notify {"oradb::installasm file without extension ${$file_without_ext} ":}
 
-  if($cluster_name){ # We've got a RAC cluster. Check the cluster specific parameters
-    if ( $scan_name == undef or !($scan_name =~ String)) {fail('You must specify scan_name if cluster_name is defined') }
-    if ( $scan_port == undef or !($scan_port =~ Stdlib::Port)) {fail('You must specify scan_port if cluster_name is defined') }
-    if ( $cluster_nodes == undef or !($cluster_nodes =~ String)) {fail('You must specify cluster_nodes if cluster_name is defined') }
-    if ( $network_interface_list == undef or !($network_interface_list =~ String)) {fail('You must specify network_interface_list if cluster_name is defined') }
-    if ( $storage_option == undef or !($storage_option =~ String)) {fail('You must specify storage_option if cluster_name is defined') }
-    unless $storage_option in ['ASM_STORAGE','FLEX_ASM_STORAGE','CLIENT_ASM_STORAGE','NEAR_ASM_STORAGE', 'FILE_SYSTEM_STORAGE'] {fail 'storage_option must be either ASM_STORAGE,FLEX_ASM_STORAGE,CLIENT_ASM_STORAGE,NEAR_ASM_STORAGE or FILE_SYSTEM_STORAGE'}
+  if($cluster_name) { # We've got a RAC cluster. Check the cluster specific parameters
+    if ( $scan_name == undef or !($scan_name =~ String)) { fail('You must specify scan_name if cluster_name is defined') }
+    if ( $scan_port == undef or !($scan_port =~ Stdlib::Port)) { fail('You must specify scan_port if cluster_name is defined') }
+    if ( $cluster_nodes == undef or !($cluster_nodes =~ String)) { fail('You must specify cluster_nodes if cluster_name is defined') }
+    if ( $network_interface_list == undef or !($network_interface_list =~ String)) { fail('You must specify network_interface_list if cluster_name is defined') }
+    if ( $storage_option == undef or !($storage_option =~ String)) { fail('You must specify storage_option if cluster_name is defined') }
+    unless $storage_option in ['ASM_STORAGE','FLEX_ASM_STORAGE','CLIENT_ASM_STORAGE','NEAR_ASM_STORAGE', 'FILE_SYSTEM_STORAGE'] { fail 'storage_option must be either ASM_STORAGE,FLEX_ASM_STORAGE,CLIENT_ASM_STORAGE,NEAR_ASM_STORAGE or FILE_SYSTEM_STORAGE' }
   }
 
   $supported_grid_versions = join( lookup('oradb::grid_versions'), '|')
-  if ( $version in $supported_grid_versions == false ){
+  if ( $version in $supported_grid_versions == false ) {
     fail("Unrecognized database grid install version, use ${supported_grid_versions}")
   }
 
   $supported_db_kernels = join( lookup('oradb::kernels'), '|')
-  if ( $::kernel in $supported_db_kernels == false){
+  if ( $facts['kernel'] in $supported_db_kernels == false) {
     fail("Unrecognized operating system, please use it on a ${supported_db_kernels} host")
   }
 
   $supported_grid_types = join( lookup('oradb::grid_type'), '|')
-  if ($grid_type in $supported_grid_types == false ){
+  if ($grid_type in $supported_grid_types == false ) {
     fail("Unrecognized database grid type, please use ${supported_grid_types}")
   }
 
-  if ( $grid_base == undef or !($grid_base =~ String)) {fail('You must specify an grid_base') }
-  if ( $grid_home == undef or !($grid_home =~ String)) {fail('You must specify an grid_home') }
+  if ( $grid_base == undef or !($grid_base =~ String)) { fail('You must specify an grid_base') }
+  if ( $grid_home == undef or !($grid_home =~ String)) { fail('You must specify an grid_home') }
 
   # check if the oracle software already exists
   $found = oradb::oracle_exists( $grid_home )
@@ -158,7 +179,7 @@ define oradb::installasm(
     if ( $found ) {
       $continue = false
     } else {
-      notify {"oradb::installasm ${grid_home} does not exists":}
+      notify { "oradb::installasm ${grid_home} does not exists": }
       $continue = true
     }
   }
@@ -169,7 +190,7 @@ define oradb::installasm(
     $ora_inventory = "${ora_inventory_dir}/oraInventory"
   }
 
-  db_directory_structure{"grid structure ${version}":
+  db_directory_structure { "grid structure ${version}":
     ensure            => present,
     oracle_base_dir   => $grid_base,
     oracle_home_dir   => $grid_home,
@@ -180,7 +201,6 @@ define oradb::installasm(
   }
 
   if ( $continue ) {
-
     $exec_path = lookup('oradb::exec_path')
 
     if ( $zip_extract ) {
@@ -202,9 +222,8 @@ define oradb::installasm(
       }
 
       if $remote_file == true {
-
         file { "${download_dir}/${file1}":
-          ensure  => present,
+          ensure  => file,
           source  => "${puppet_download_mnt_point}/${file1}",
           mode    => '0775',
           owner   => $user,
@@ -215,13 +234,13 @@ define oradb::installasm(
 
         if ( $total_files > 1 ) {
           file { "${download_dir}/${file2}":
-            ensure  => present,
+            ensure  => file,
             source  => "${puppet_download_mnt_point}/${file2}",
             mode    => '0775',
             owner   => $user,
             group   => $group,
             require => File["${download_dir}/${file1}"],
-            before  => Exec["extract ${download_dir}/${file2}"]
+            before  => Exec["extract ${download_dir}/${file2}"],
           }
         }
 
@@ -277,7 +296,7 @@ define oradb::installasm(
           before    => Exec["install oracle grid ${title}"],
         }
         if ( $total_files > 1 ) {
-          exec { "extract ${download_dir}/${file2}":
+          exec { "extract ${download_dir}/${file2}": # lint:ignore:exec_idempotency
             command   => "unzip -o ${source}/${file2} -d ${download_dir}/${file_without_ext}",
             timeout   => 0,
             logoutput => false,
@@ -300,63 +319,61 @@ define oradb::installasm(
       }
     }
 
-
-
-    oradb::utils::dborainst{"grid orainst ${version}":
+    oradb::utils::dborainst { "grid orainst ${version}":
       ora_inventory_dir => $ora_inventory,
       os_group          => $group_install,
     }
 
     if ! defined(File["${download_dir}/grid_install_${version}.rsp"]) {
       file { "${download_dir}/grid_install_${version}.rsp":
-        ensure  => present,
+        ensure  => file,
         content => epp("oradb/grid_install_${version}.rsp.epp",
-                      { 'group_install'                  =>  $group_install,
-                        'oraInventory'                   =>  $ora_inventory,
-                        'grid_base'                      =>  $grid_base,
-                        'grid_home'                      =>  $grid_home,
-                        'group_oper'                     =>  $group_oper,
-                        'group'                          =>  $group,
-                        'group_asm'                      =>  $group_asm,
-                        'scan_name'                      =>  $scan_name,
-                        'scan_port'                      =>  $scan_port,
-                        'oms_port'                       =>  $oms_port,
-                        'grid_type'                      =>  $grid_type,
-                        'cluster_name'                   =>  $cluster_name,
-                        'cluster_nodes'                  =>  $cluster_nodes,
-                        'network_interface_list'         =>  $network_interface_list,
-                        'storage_option'                 =>  $storage_option,
-                        'sys_asm_password'               =>  $sys_asm_password,
-                        'asm_monitor_password'           =>  $asm_monitor_password,
-                        'asm_diskgroup'                  =>  $asm_diskgroup,
-                        'disk_redundancy'                =>  $disk_redundancy,
-                        'disk_au_size'                   =>  $disk_au_size,
-                        'scan_type'                      =>  $scan_type,
-                        'configure_gns'                  =>  $configure_gns,
-                        'auto_configure_vip'             =>  $auto_configure_vip,
-                        'use_ipmi'                       =>  $use_ipmi,
-                        'configure_afd'                  =>  $configure_afd,
-                        'configure_rhps'                 =>  $configure_rhps,
-                        'ignore_down_nodes'              =>  $ignore_down_nodes,
-                        'management_option'              =>  $management_option,
-                        'root_script_config'             =>  $root_script_config,
-                        'root_script_sudo_path'          =>  $root_script_sudo_path,
-                        'root_script_sudo_user'          =>  $root_script_sudo_user,
-                        'execute_root_script'            =>  $execute_root_script,
-                        'disks'                          =>  $disks,
-                        'disks_with_failure_groups'      =>  $disks_with_failure_groups,
-                        'configure_gimr_data'            =>  $configure_gimr_data,
-                        'configure_gimr'                 =>  $configure_gimr,
-                        'gimr_diskgroup'                 =>  $gimr_diskgroup,
-                        'gimr_disk_redundancy'           =>  $gimr_disk_redundancy,
-                        'gimr_disks'                     =>  $gimr_disks,
-                        'gimr_disks_with_failure_groups' =>  $gimr_disks_with_failure_groups,
-                        'disk_discovery_string'          =>  $disk_discovery_string }),
+          { 'group_install'                  => $group_install,
+            'oraInventory'                   => $ora_inventory,
+            'grid_base'                      => $grid_base,
+            'grid_home'                      => $grid_home,
+            'group_oper'                     => $group_oper,
+            'group'                          => $group,
+            'group_asm'                      => $group_asm,
+            'scan_name'                      => $scan_name,
+            'scan_port'                      => $scan_port,
+            'oms_port'                       => $oms_port,
+            'grid_type'                      => $grid_type,
+            'cluster_name'                   => $cluster_name,
+            'cluster_nodes'                  => $cluster_nodes,
+            'network_interface_list'         => $network_interface_list,
+            'storage_option'                 => $storage_option,
+            'sys_asm_password'               => $sys_asm_password,
+            'asm_monitor_password'           => $asm_monitor_password,
+            'asm_diskgroup'                  => $asm_diskgroup,
+            'disk_redundancy'                => $disk_redundancy,
+            'disk_au_size'                   => $disk_au_size,
+            'scan_type'                      => $scan_type,
+            'configure_gns'                  => $configure_gns,
+            'auto_configure_vip'             => $auto_configure_vip,
+            'use_ipmi'                       => $use_ipmi,
+            'configure_afd'                  => $configure_afd,
+            'configure_rhps'                 => $configure_rhps,
+            'ignore_down_nodes'              => $ignore_down_nodes,
+            'management_option'              => $management_option,
+            'root_script_config'             => $root_script_config,
+            'root_script_sudo_path'          => $root_script_sudo_path,
+            'root_script_sudo_user'          => $root_script_sudo_user,
+            'execute_root_script'            => $execute_root_script,
+            'disks'                          => $disks,
+            'disks_with_failure_groups'      => $disks_with_failure_groups,
+            'configure_gimr_data'            => $configure_gimr_data,
+            'configure_gimr'                 => $configure_gimr,
+            'gimr_diskgroup'                 => $gimr_diskgroup,
+            'gimr_disk_redundancy'           => $gimr_disk_redundancy,
+            'gimr_disks'                     => $gimr_disks,
+            'gimr_disks_with_failure_groups' => $gimr_disks_with_failure_groups,
+        'disk_discovery_string'              => $disk_discovery_string }),
         mode    => '0770',
         owner   => $user,
         group   => $group,
         require => [Oradb::Utils::Dborainst["grid orainst ${version}"],
-                    Db_directory_structure["grid structure ${version}"],],
+        Db_directory_structure["grid structure ${version}"],],
       }
     }
 
@@ -366,7 +383,7 @@ define oradb::installasm(
       $command = "/bin/sh -c 'unset DISPLAY;cd ${grid_base};${download_dir}/${file_without_ext}/grid/runInstaller -silent -waitforcompletion -ignoreSysPrereqs -ignorePrereq -responseFile ${download_dir}/grid_install_${version}.rsp'"
     }
 
-    exec { "install oracle grid ${title}":
+    exec { "install oracle grid ${title}": # lint:ignore:exec_idempotency
       command     => $command,
       # creates     => "${grid_home}/bin",
       environment => ["USER=${user}","LOGNAME=${user}"],
@@ -377,19 +394,19 @@ define oradb::installasm(
       group       => $group_install,
       logoutput   => true,
       require     => [Oradb::Utils::Dborainst["grid orainst ${version}"],
-                      File["${download_dir}/grid_install_${version}.rsp"]],
+      File["${download_dir}/grid_install_${version}.rsp"]],
     }
 
     if ( $bash_profile == true ) {
       if ! defined(File["${user_base_dir}/${user}/.bash_profile"]) {
         file { "${user_base_dir}/${user}/.bash_profile":
-          ensure  => present,
+          ensure  => file,
           # content => template('oradb/grid_bash_profile.erb'),
           content => regsubst(epp('oradb/grid_bash_profile.epp',
-                              { 'grid_home' => $grid_home,
-                                'grid_base' => $grid_base,
-                                'grid_type' => $grid_type,
-                                'temp_dir'  => $temp_dir }), '\r\n', "\n", 'EMG'),
+            { 'grid_home' => $grid_home,
+              'grid_base' => $grid_base,
+              'grid_type' => $grid_type,
+          'temp_dir'      => $temp_dir }), '\r\n', "\n", 'EMG'),
           mode    => '0775',
           owner   => $user,
           group   => $group,
@@ -398,8 +415,8 @@ define oradb::installasm(
     }
 
     # Enterprise Linux 7 and greater uses systemd for service control
-    if ($facts['os']['family'] == 'RedHat' and $facts['os']['release']['major'] >= '7'){
-      file {'/etc/systemd/system/oracle-ohasd.service':
+    if ($facts['os']['family'] == 'RedHat' and $facts['os']['release']['major'] >= '7') {
+      file { '/etc/systemd/system/oracle-ohasd.service':
         ensure  => 'file',
         content => epp('oradb/ohas.service.epp'),
         mode    => '0644',
@@ -413,7 +430,7 @@ define oradb::installasm(
       }
     }
 
-    exec { "run root.sh grid script ${title}":
+    exec { "run root.sh grid script ${title}": # lint:ignore:exec_idempotency
       timeout   => 0,
       command   => "${grid_home}/root.sh",
       user      => 'root',
@@ -425,7 +442,7 @@ define oradb::installasm(
     }
 
     if ( $version in ['12.2.0.1','18.0.0.0','19.0.0.0'] and $grid_type != 'CRS_SWONLY' and $config_asm == true ) {
-      exec { "configure asm ${title}":
+      exec { "configure asm ${title}": # lint:ignore:exec_idempotency
         timeout   => 0,
         command   => "${grid_home}/gridSetup.sh -executeConfigTools -silent -responseFile ${download_dir}/grid_install_${version}.rsp",
         user      => $user,
@@ -451,7 +468,7 @@ define oradb::installasm(
     # cleanup
     if ( $zip_extract ) {
       if ($version != '12.2.0.1' and $version != '18.0.0.0' and $version != '19.0.0.0') {
-        exec { "remove oracle asm extract folder ${title}":
+        exec { "remove oracle asm extract folder ${title}": # lint:ignore:exec_idempotency
           command => "rm -rf ${download_dir}/${file_without_ext}",
           user    => 'root',
           group   => 'root',
@@ -460,9 +477,9 @@ define oradb::installasm(
         }
       }
 
-      if ( $remote_file == true ){
+      if ( $remote_file == true ) {
         if ( $total_files > 1 ) {
-          exec { "remove oracle asm file2 ${file2} ${title}":
+          exec { "remove oracle asm file2 ${file2} ${title}": # lint:ignore:exec_idempotency
             command => "rm -rf ${download_dir}/${file2}",
             user    => 'root',
             group   => 'root',
@@ -471,7 +488,7 @@ define oradb::installasm(
           }
         }
 
-        exec { "remove oracle asm file1 ${file1} ${title}":
+        exec { "remove oracle asm file1 ${file1} ${title}": # lint:ignore:exec_idempotency
           command => "rm -rf ${download_dir}/${file1}",
           user    => 'root',
           group   => 'root',
@@ -483,7 +500,7 @@ define oradb::installasm(
 
     if ( $grid_type == 'CRS_SWONLY' ) {
       if ( $stand_alone == true ) {
-        exec { 'Configuring Grid Infrastructure for a Stand-Alone Server':
+        exec { 'Configuring Grid Infrastructure for a Stand-Alone Server': # lint:ignore:exec_idempotency
           command   => "${grid_home}/perl/bin/perl -I${grid_home}/perl/lib -I${grid_home}/crs/install ${grid_home}/crs/install/roothas.pl",
           user      => 'root',
           group     => 'root',
@@ -491,21 +508,21 @@ define oradb::installasm(
           cwd       => $grid_base,
           logoutput => true,
           require   => [Exec["run root.sh grid script ${title}"],
-                        File[$grid_home],],
+          File[$grid_home],],
         }
       }
     } else {
       file { "${download_dir}/cfgrsp.properties":
-        ensure  => present,
-        content => epp('oradb/grid_password.properties.epp', { 'sys_asm_password' => $sys_asm_password } ),
+        ensure  => file,
+        content => epp('oradb/grid_password.properties.epp', { 'sys_asm_password' => $sys_asm_password }),
         mode    => '0600',
         owner   => $user,
         group   => $group,
         require => [Exec["run root.sh grid script ${title}"],
-                    File[$grid_home],],
+        File[$grid_home],],
       }
 
-      exec { "run configToolAllCommands grid tool ${title}":
+      exec { "run configToolAllCommands grid tool ${title}": # lint:ignore:exec_idempotency
         timeout   => 0, # This can sometimes take a long time
         command   => "${grid_home}/cfgtoollogs/configToolAllCommands RESPONSE_FILE=${download_dir}/cfgrsp.properties",
         user      => $user,
@@ -516,11 +533,10 @@ define oradb::installasm(
         logoutput => true,
         returns   => [0,3], # when a scan adress is not defined in the DNS, it fails, buut we can continue
         require   => [File["${download_dir}/cfgrsp.properties"],
-                      Exec["run root.sh grid script ${title}"],
-                      Exec["install oracle grid ${title}"],
-                      ],
+          Exec["run root.sh grid script ${title}"],
+          Exec["install oracle grid ${title}"],
+        ],
       }
     }
-
   }
 }

@@ -21,16 +21,15 @@
 # @param action listener control action
 # @param listener_name the name of the listener
 #
-define oradb::listener( String $oracle_base                               = undef,
-                        String $oracle_home                               = undef,
-                        String $user                                      = lookup('oradb::user'),
-                        String $group                                     = lookup('oradb::group'),
-                        Enum['running', 'start', 'abort', 'stop'] $action = 'start',
-                        String $listener_name                             = 'listener',
-)
-{
-
-  db_listener{ $title:
+define oradb::listener (
+  Optional[String] $oracle_base                               = undef,
+  Optional[String] $oracle_home                               = undef,
+  String $user                                      = lookup('oradb::user'), # lint:ignore:lookup_in_parameter
+  String $group                                     = lookup('oradb::group'), # lint:ignore:lookup_in_parameter
+  Enum['running', 'start', 'abort', 'stop'] $action = 'start',
+  String $listener_name                             = 'listener',
+) {
+  db_listener { $title:
     ensure          => $action,
     oracle_base_dir => $oracle_base,
     oracle_home_dir => $oracle_home,

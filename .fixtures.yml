@@ -2,5 +2,5 @@ fixtures:
   repositories:
     'stdlib':
        repo: 'https://github.com/puppetlabs/puppetlabs-stdlib'
-  symlinks:
-    'oradb': '#{source_dir}'
+    'concat':
+       repo: 'https://github.com/puppetlabs/puppetlabs-concat'

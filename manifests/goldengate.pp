@@ -54,9 +54,6 @@
 # @param database_version for oracle database 11g or 12c only for 12c
 # @param oracle_base oracle base directory only for 12c
 # @param ora_inventory_dir full path to the oracle inventory directory only for 12c
-# @param database_version for oracle database 11g or 12c only for 12c
-# @param oracle_base oracle base directory only for 12c
-# @param ora_inventory_dir full path to the oracle inventory directory only for 12c
 # @param manager_port manager port number
 # @param goldengate_home full path to the goldengate home under oracle base
 # @param user operating system username
@@ -66,31 +63,30 @@
 # @param download_dir location for installation files used by this module
 # @param database_home the oracle database home for connecting goldengat only for 12c
 #
-define oradb::goldengate(
+define oradb::goldengate (
   String $version                                                = '12.2.1',
-  String $file                                                   = undef,
+  Optional[String] $file                                                   = undef,
   Optional[String] $tar_file                                     = undef,     # only for < 12.1.2
   Enum['Oracle'] $database_type                                  = 'Oracle',  # only for > 12.1.2
   Enum['ORA11g', 'ORA12c', 'ORA18c', 'ORA19c'] $database_version = 'ORA11g',  # only for > 12.1.2
   Optional[String] $database_home                                = undef,     # only for > 12.1.2
   Optional[String] $oracle_base                                  = undef,     # only for > 12.1.2
   Optional[Stdlib::Absolutepath] $ora_inventory_dir              = undef,     # only for > 12.1.2
-  String $goldengate_home                                        = undef,
+  Optional[String] $goldengate_home                                        = undef,
   Optional[Integer] $manager_port                                = undef,
   String $user                                                   = 'ggate',
-  String $group                                                  = lookup('oradb::group'),
-  String $group_install                                          = lookup('oradb::group_install'),
-  String $download_dir                                           = lookup('oradb::download_dir'),
-  String $puppet_download_mnt_point                              = lookup('oradb::module_mountpoint'),
-)
-{
+  String $group                                                  = lookup('oradb::group'), # lint:ignore:lookup_in_parameter
+  String $group_install                                          = lookup('oradb::group_install'), # lint:ignore:lookup_in_parameter
+  String $download_dir                                           = lookup('oradb::download_dir'), # lint:ignore:lookup_in_parameter
+  String $puppet_download_mnt_point                              = lookup('oradb::module_mountpoint'), # lint:ignore:lookup_in_parameter
+) {
   $exec_path = lookup('oradb::exec_path')
 
-  if ( $version in ['12.1.2', '12.2.1', '12.3.0', '18.1', '19.1'] ) {
+  if ( $version in ['12.1.2', '12.2.1', '12.3.0', '18.1', '19.1']) {
     # check if the oracle software already exists
-    if ( $database_home == undef or !($database_home =~ String)) {fail('You must specify a database_home') }
-    if ( $oracle_base == undef or !($oracle_base =~ String)) {fail('You must specify an oracle_base') }
-    if ( $manager_port == undef or !($manager_port =~ Stdlib::Port)) {fail('You must specify a manager_port') }
+    if ( $database_home == undef or !($database_home =~ String)) { fail('You must specify a database_home') }
+    if ( $oracle_base == undef or !($oracle_base =~ String)) { fail('You must specify an oracle_base') }
+    if ( $manager_port == undef or !($manager_port =~ Stdlib::Port)) { fail('You must specify a manager_port') }
 
     $found = oradb::oracle_exists( $goldengate_home )
 
@@ -100,7 +96,7 @@ define oradb::goldengate(
       if ( $found ) {
         $continue = false
       } else {
-        notify {"oradb::goldengate ${goldengate_home} does not exists":}
+        notify { "oradb::goldengate ${goldengate_home} does not exists": }
         $continue = true
       }
     }
@@ -108,14 +104,14 @@ define oradb::goldengate(
     $continue = false
   }
 
-  if ( $version in ['12.1.2', '12.2.1', '12.3.0', '18.1', '19.1'] ) {
+  if ( $version in ['12.1.2', '12.2.1', '12.3.0', '18.1', '19.1']) {
     if $ora_inventory_dir == undef {
       $ora_inventory = oradb::cleanpath("${oracle_base}/../oraInventory")
     } else {
       $ora_inventory = "${ora_inventory_dir}/oraInventory"
     }
 
-    db_directory_structure{"oracle goldengate structure ${version}":
+    db_directory_structure { "oracle goldengate structure ${version}":
       ensure            => present,
       oracle_base_dir   => $oracle_base,
       ora_inventory_dir => $ora_inventory,
@@ -127,7 +123,6 @@ define oradb::goldengate(
 
   # only for 12.1.2, 12.2.1, 12.3.0, 18.1, 19.1
   if ( $continue == true ) {
-
     $ggate_install_dir = 'fbo_ggs_Linux_x64_shiphome'
 
     file { "${download_dir}/${file}":
@@ -150,18 +145,18 @@ define oradb::goldengate(
 
     file { "${download_dir}/oggcore.rsp":
       content => epp("oradb/oggcore_${version}.rsp.epp", {
-                      'database_version' => $database_version,
-                      'goldengate_home'  => $goldengate_home,
-                      'database_home'    => $database_home,
-                      'ora_inventory'    => $ora_inventory,
-                      'group_install'    => $group_install,
-                      'manager_port'     => $manager_port }),
+        'database_version' => $database_version,
+        'goldengate_home'  => $goldengate_home,
+        'database_home'    => $database_home,
+        'ora_inventory'    => $ora_inventory,
+        'group_install'    => $group_install,
+      'manager_port'       => $manager_port }),
       owner   => $user,
       group   => $group,
       require => Db_directory_structure["oracle goldengate structure ${version}"],
     }
 
-    oradb::utils::dborainst{"ggate orainst ${version}":
+    oradb::utils::dborainst { "ggate orainst ${version}":
       ora_inventory_dir => $ora_inventory,
       os_group          => $group_install,
     }
@@ -169,8 +164,8 @@ define oradb::goldengate(
     exec { 'install oracle goldengate':
       command   => "/bin/sh -c 'unset DISPLAY;${download_dir}/${ggate_install_dir}/Disk1/runInstaller -silent -waitforcompletion -responseFile ${download_dir}/oggcore.rsp'",
       require   => [File["${download_dir}/oggcore.rsp"],
-                    Oradb::Utils::Dborainst["ggate orainst ${version}"],
-                    Exec['extract gg'],],
+        Oradb::Utils::Dborainst["ggate orainst ${version}"],
+      Exec['extract gg'],],
       creates   => $goldengate_home,
       timeout   => 0,
       path      => $exec_path,
@@ -179,12 +174,10 @@ define oradb::goldengate(
       group     => $group_install,
       returns   => [3,0],
     }
-
   }
 
-  if ( $version != '12.1.2' and $version != '12.2.1' and $version != '12.3.0' and $version != '18.1' and $version != '19.1'){
-
-    if ( $tar_file == undef or !($tar_file =~ String)) {fail("${title} You must specify a tar_file") }
+  if ( $version != '12.1.2' and $version != '12.2.1' and $version != '12.3.0' and $version != '18.1' and $version != '19.1') {
+    if ( $tar_file == undef or !($tar_file =~ String)) { fail("${title} You must specify a tar_file") }
 
     # # check oracle install folder
     # if !defined(File[$download_dir]) {
@@ -203,7 +196,7 @@ define oradb::goldengate(
       group  => $group,
     }
 
-    exec { "extract gg ${title}":
+    exec { "extract gg ${title}": # lint:ignore:exec_idempotency
       command   => "unzip -o ${download_dir}/${file} -d ${download_dir}",
       require   => File["${download_dir}/${file}"],
       creates   => "${download_dir}/${tar_file}",
@@ -223,10 +216,10 @@ define oradb::goldengate(
       group   => $group,
     }
 
-    exec { "extract tar ${title}":
+    exec { "extract tar ${title}": # lint:ignore:exec_idempotency
       command   => "tar -xf ${download_dir}/${tar_file} -C ${goldengate_home}",
       require   => [File[$goldengate_home],
-                    Exec["extract gg ${title}"]],
+      Exec["extract gg ${title}"]],
       creates   => "${goldengate_home}/ggsci",
       timeout   => 0,
       path      => $exec_path,

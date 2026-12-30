@@ -6,15 +6,15 @@
 <title>
   Defined Type: oradb::tnsnames
   
-    &mdash; Documentation by YARD 0.9.16
+    &mdash; Documentation by YARD 0.9.49
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" charset="utf-8" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" charset="utf-8" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
-<script type="text/javascript" charset="utf-8">
+<script type="text/javascript">
   pathId = "puppet_defined_types::oradb::tnsnames";
   relpath = '../';
 </script>
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../puppet_defined_type_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -72,24 +74,20 @@
 <h2>Overview</h2>
 <div class="docstring">
   <div class="discussion">
-    
-<p>tnsnames</p>
-
+    <p>tnsnames</p>
 <p>Configure tnsnames entries</p>
-
   </div>
 </div>
+
 
 
 <div class="tags">
   
   <div class="examples">
-    <p class="tag_title">Examples:</p>
+    <h4 class="tag_title">Examples:</h4>
     
       
-        <p class="example_title"><div class='inline'>
-<p>tnsnames</p>
-</div></p>
+        <h5 class="example_title"><div class='inline'><p>tnsnames</p></div></h5>
       
       <pre class="example code"><code>
 oradb::tnsnames{&#39;orcl&#39;:
@@ -118,16 +116,14 @@ oradb::tnsnames{&#39;test&#39;:
         <span class='name'>oracle_home</span>
       
       
-        <span class='type'>(<tt>String</tt>)</span>
+        <span class='type'>(<tt>Optional[String]</tt>)</span>
       
       
         <em class="default">(defaults to: <tt>undef</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>full path to the Oracle Home directory</p>
-</div>
+        <div class='inline'><p>full path to the Oracle Home directory</p></div>
       
     </li>
   
@@ -139,13 +135,11 @@ oradb::tnsnames{&#39;test&#39;:
         <span class='type'>(<tt>String</tt>)</span>
       
       
-        <em class="default">(defaults to: <tt>lookup(&#39;oradb::user&#39;)</tt>)</em>
+        <em class="default">(defaults to: <tt>$oradb::user</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>operating system user</p>
-</div>
+        <div class='inline'><p>operating system user</p></div>
       
     </li>
   
@@ -157,13 +151,11 @@ oradb::tnsnames{&#39;test&#39;:
         <span class='type'>(<tt>String</tt>)</span>
       
       
-        <em class="default">(defaults to: <tt>lookup(&#39;oradb::group&#39;)</tt>)</em>
+        <em class="default">(defaults to: <tt>$oradb::group</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>the operating group name for using the oracle software</p>
-</div>
+        <div class='inline'><p>the operating group name for using the oracle software</p></div>
       
     </li>
   
@@ -175,13 +167,11 @@ oradb::tnsnames{&#39;test&#39;:
         <span class='type'>(<tt>Hash</tt>)</span>
       
       
-        <em class="default">(defaults to: <tt>{ myserver =&gt; { host =&gt; undef, port =&gt; &#39;1521&#39;, protocol =&gt; &#39;TCP&#39; }}</tt>)</em>
+        <em class="default">(defaults to: <tt>{ myserver =&gt; { host =&gt; undef, port =&gt; &#39;1521&#39;, protocol =&gt; &#39;TCP&#39; } }</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>the tnsnames connection details</p>
-</div>
+        <div class='inline'><p>the tnsnames connection details</p></div>
       
     </li>
   
@@ -197,9 +187,7 @@ oradb::tnsnames{&#39;test&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>configure loadbalance on the tnsnames entries</p>
-</div>
+        <div class='inline'><p>configure loadbalance on the tnsnames entries</p></div>
       
     </li>
   
@@ -215,9 +203,7 @@ oradb::tnsnames{&#39;test&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>configure failover on the tnsnames entries</p>
-</div>
+        <div class='inline'><p>configure failover on the tnsnames entries</p></div>
       
     </li>
   
@@ -233,9 +219,7 @@ oradb::tnsnames{&#39;test&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>the service name of the database</p>
-</div>
+        <div class='inline'><p>the service name of the database</p></div>
       
     </li>
   
@@ -251,9 +235,55 @@ oradb::tnsnames{&#39;test&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>service connection type</p>
-</div>
+        <div class='inline'><p>service connection type</p></div>
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>connect_timeout</span>
+      
+      
+        <span class='type'>(<tt>Optional[Integer]</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>undef</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>the timeout duration in seconds for a client to establish an Oracle Net connection to an Oracle database</p></div>
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>transport_connect_timeout</span>
+      
+      
+        <span class='type'>(<tt>Optional[Integer]</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>undef</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>the transportation timeout duration in seconds for a client to establish an Oracle Net connection to an Oracle Database</p></div>
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>retry_count</span>
+      
+      
+        <span class='type'>(<tt>Optional[Integer]</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>undef</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>The number of times an ADDRESS list is traversed before the connection attempt is terminated. The default value is 0.</p></div>
       
     </li>
   
@@ -269,13 +299,28 @@ oradb::tnsnames{&#39;test&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>type of configuration</p>
-</div>
+        <div class='inline'><p>type of configuration</p></div>
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>order</span>
+      
+      
+        <span class='type'>(<tt>Integer</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>99</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>Override the ordering of a single entry.</p></div>
       
     </li>
   
 </ul>
+
 
 
 </div><div class="method_details_list">
@@ -285,10 +330,6 @@ oradb::tnsnames{&#39;test&#39;:
         <pre class="lines">
 
 
-35
-36
-37
-38
 39
 40
 41
@@ -328,23 +369,33 @@ oradb::tnsnames{&#39;test&#39;:
 75
 76
 77
-78</pre>
+78
+79
+80
+81
+82
+83
+84
+85</pre>
       </td>
       <td>
-        <pre class="code"><span class="info file"># File 'manifests/tnsnames.pp', line 35</span>
+        <pre class="code"><span class="info file"># File 'manifests/tnsnames.pp', line 39</span>
 
-define oradb::tnsnames(
-  String $oracle_home                     = undef,
-  String $user                            = lookup(&#39;oradb::user&#39;),
-  String $group                           = lookup(&#39;oradb::group&#39;),
-  Hash   $server                          = { myserver =&gt; { host =&gt; undef, port =&gt; &#39;1521&#39;, protocol =&gt; &#39;TCP&#39; }},
-  String $loadbalance                     = &#39;ON&#39;,
-  String $failover                        = &#39;ON&#39;,
-  Optional[String] $connect_service_name  = undef,
-  String $connect_server                  = &#39;DEDICATED&#39;,
-  Enum[&#39;tnsnames&#39;,&#39;listener&#39;] $entry_type = &#39;tnsnames&#39;,
-)
-{
+define oradb::tnsnames (
+  Optional[String] $oracle_home                          = undef,
+  String $user                                 = $oradb::user,
+  String $group                                = $oradb::group,
+  Hash   $server                               = { myserver =&gt; { host =&gt; undef, port =&gt; &#39;1521&#39;, protocol =&gt; &#39;TCP&#39; } },
+  String $loadbalance                          = &#39;ON&#39;,
+  String $failover                             = &#39;ON&#39;,
+  Optional[String] $connect_service_name       = undef,
+  String $connect_server                       = &#39;DEDICATED&#39;,
+  Optional[Integer] $connect_timeout           = undef,
+  Optional[Integer] $transport_connect_timeout = undef,
+  Optional[Integer] $retry_count               = undef,
+  Enum[&#39;tnsnames&#39;,&#39;listener&#39;] $entry_type      = &#39;tnsnames&#39;,
+  Integer $order                     = 99,
+) {
   if ! defined(Concat[&quot;${oracle_home}/network/admin/tnsnames.ora&quot;]) {
     concat { &quot;${oracle_home}/network/admin/tnsnames.ora&quot;:
       ensure         =&gt; present,
@@ -352,6 +403,7 @@ define oradb::tnsnames(
       group          =&gt; $group,
       mode           =&gt; &#39;0774&#39;,
       ensure_newline =&gt; true,
+      warn           =&gt; true,
     }
   }
 
@@ -361,20 +413,19 @@ define oradb::tnsnames(
     default    : { fail(&quot;${entry_type} is not a supported entry_type&quot;) }
   }
 
-  $size = keys($server).size
-
-  # puppet epp render tnsnames.epp --values &quot;{size =&gt; 1 ,title =&gt; &#39;a&#39;, server =&gt; { myserver =&gt; { host =&gt; &#39;dbcdb.example.com&#39;,  port =&gt; &#39;1525&#39;, protocol =&gt; &#39;TCP&#39; }} , loadbalance =&gt; &#39;ON&#39;, failover =&gt; &#39;ON&#39; , connect_server =&gt; &#39;aa&#39; , connect_service_name =&gt; &#39;aaa&#39; }&quot;
-  # puppet epp render tnsnames.epp --values &quot;{size =&gt; 2 , title =&gt; &#39;a&#39;, server =&gt; { myserver =&gt; { host =&gt; &#39;dbcdb.example.com&#39;, port =&gt; &#39;1525&#39;, protocol =&gt; &#39;TCP&#39; }, myserver2 =&gt;  { host =&gt; &#39;dbcdb.example.com&#39;, port =&gt; &#39;1526&#39;, protocol =&gt; &#39;TCP&#39; }  } , loadbalance =&gt; &#39;ON&#39;, failover =&gt; &#39;ON&#39; , connect_server =&gt; &#39;aa&#39; , connect_service_name =&gt; &#39;aaa&#39; }&quot;
   concat::fragment { $title:
     target  =&gt; &quot;${oracle_home}/network/admin/tnsnames.ora&quot;,
-    content =&gt; epp($template_path , { &#39;title&#39;                =&gt; $title,
-                                      &#39;server&#39;               =&gt; $server,
-                                      &#39;loadbalance&#39;          =&gt; $loadbalance,
-                                      &#39;failover&#39;             =&gt; $failover,
-                                      &#39;connect_server&#39;       =&gt; $connect_server,
-                                      &#39;connect_service_name&#39; =&gt; $connect_service_name,
-                                      &#39;size&#39;                 =&gt; $size
-                                      }),
+    order   =&gt; $order,
+    content =&gt; epp($template_path , { &#39;title&#39; =&gt; $title,
+      &#39;server&#39;                                =&gt; $server,
+      &#39;loadbalance&#39;                           =&gt; $loadbalance,
+      &#39;failover&#39;                              =&gt; $failover,
+      &#39;connect_server&#39;                        =&gt; $connect_server,
+      &#39;connect_service_name&#39;                  =&gt; $connect_service_name,
+      &#39;connect_timeout&#39;                       =&gt; $connect_timeout,
+      &#39;transport_connect_timeout&#39;             =&gt; $transport_connect_timeout,
+      &#39;retry_count&#39;                           =&gt; $retry_count,
+    }),
   }
 }</pre>
       </td>

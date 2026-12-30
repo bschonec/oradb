@@ -26,24 +26,25 @@
 # @param csi_number oracle support csi number
 # @param support_id oracle support id
 # @param opversion opatch version of current patch
+# @param remote_file
 #
-define oradb::opatchupgrade(
-  String $oracle_home               = undef,
-  String $patch_file                = undef,
+define oradb::opatchupgrade (
+  Optional[String] $oracle_home               = undef,
+  Optional[String] $patch_file                = undef,
   Optional[Integer] $csi_number     = undef,
   Optional[String] $support_id      = undef,
-  String $opversion                 = undef,
-  String $user                      = lookup('oradb::user'),
-  String $group                     = lookup('oradb::group'),
-  String $download_dir              = lookup('oradb::download_dir'),
-  String $puppet_download_mnt_point = lookup('oradb::module_mountpoint'),
+  Optional[String] $opversion                 = undef,
+  String $user                      = lookup('oradb::user'), # lint:ignore:lookup_in_parameter
+  String $group                     = lookup('oradb::group'), # lint:ignore:lookup_in_parameter
+  String $download_dir              = lookup('oradb::download_dir'), # lint:ignore:lookup_in_parameter
+  String $puppet_download_mnt_point = lookup('oradb::module_mountpoint'), # lint:ignore:lookup_in_parameter
   Boolean $remote_file              = true,
-){
+) {
   $exec_path = lookup('oradb::exec_path')
   $patch_dir = "${oracle_home}/OPatch"
 
   $supported_db_kernels = join( lookup('oradb::kernels'), '|')
-  if ( $facts['kernel'] in $supported_db_kernels == false){
+  if ( $facts['kernel'] in $supported_db_kernels == false) {
     fail("Unrecognized operating system, please use it on a ${supported_db_kernels} host")
   }
 
@@ -53,15 +54,15 @@ define oradb::opatchupgrade(
   if $installed_version == $opversion {
     $continue = false
   } else {
-    notify {"oradb::opatchupgrade ${title} ${installed_version} installed - performing upgrade":}
+    notify { "oradb::opatchupgrade ${title} ${installed_version} installed - performing upgrade": }
     $continue = true
   }
 
   if ( $continue ) {
     if $remote_file == true {
       if ! defined(File["${download_dir}/${patch_file}"]) {
-        file {"${download_dir}/${patch_file}":
-          ensure => present,
+        file { "${download_dir}/${patch_file}":
+          ensure => file,
           path   => "${download_dir}/${patch_file}",
           source => "${puppet_download_mnt_point}/${patch_file}",
           mode   => '0775',
@@ -80,7 +81,7 @@ define oradb::opatchupgrade(
         }
 
         if $remote_file == true {
-          exec { "extract opatch ${title} ${patch_file}":
+          exec { "extract opatch ${title} ${patch_file}": # lint:ignore:exec_idempotency
             command   => "unzip -o ${download_dir}/${patch_file} -d ${oracle_home}",
             path      => $exec_path,
             user      => $user,
@@ -89,7 +90,7 @@ define oradb::opatchupgrade(
             require   => [File["${download_dir}/${patch_file}"],File[$patch_dir]],
           }
         } else {
-          exec { "extract opatch ${title} ${patch_file}":
+          exec { "extract opatch ${title} ${patch_file}": # lint:ignore:exec_idempotency
             command   => "unzip -o ${puppet_download_mnt_point}/${patch_file} -d ${oracle_home}",
             path      => $exec_path,
             user      => $user,
@@ -102,7 +103,7 @@ define oradb::opatchupgrade(
         # version lower than, do emocmrsp
         if ( versioncmp($opversion, '12.2.0.1.5') == -1 ) {
           if ( $csi_number != undef and support_id != undef ) {
-            exec { "exec emocmrsp ${title} ${opversion}":
+            exec { "exec emocmrsp ${title} ${opversion}": # lint:ignore:exec_idempotency
               cwd       => $patch_dir,
               command   => "${patch_dir}/ocm/bin/emocmrsp -repeater NONE ${csi_number} ${support_id}",
               path      => $exec_path,
@@ -112,7 +113,6 @@ define oradb::opatchupgrade(
               require   => Exec["extract opatch ${title} ${patch_file}"],
             }
           } else {
-
             if ! defined(Package['expect']) {
               package { 'expect':
                 ensure => present,
@@ -120,22 +120,22 @@ define oradb::opatchupgrade(
             }
 
             file { "${download_dir}/opatch_upgrade_${title}_${opversion}.ksh":
-              ensure  => present,
+              ensure  => file,
               content => epp('oradb/ocm.rsp.epp', { 'patchDir' => $patch_dir }),
               mode    => '0775',
               owner   => $user,
               group   => $group,
             }
 
-            exec { "ksh ${download_dir}/opatch_upgrade_${title}_${opversion}.ksh":
+            exec { "ksh ${download_dir}/opatch_upgrade_${title}_${opversion}.ksh": # lint:ignore:exec_idempotency
               cwd       => $patch_dir,
               path      => $exec_path,
               user      => $user,
               group     => $group,
               logoutput => true,
               require   => [File["${download_dir}/opatch_upgrade_${title}_${opversion}.ksh"],
-                            Exec["extract opatch ${title} ${patch_file}"],
-                            Package['expect'],],
+                Exec["extract opatch ${title} ${patch_file}"],
+              Package['expect'],],
             }
           }
         }

@@ -6,15 +6,15 @@
 <title>
   Defined Type: oradb::net
   
-    &mdash; Documentation by YARD 0.9.16
+    &mdash; Documentation by YARD 0.9.49
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" charset="utf-8" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" charset="utf-8" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
-<script type="text/javascript" charset="utf-8">
+<script type="text/javascript">
   pathId = "puppet_defined_types::oradb::net";
   relpath = '../';
 </script>
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../puppet_defined_type_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -72,24 +74,20 @@
 <h2>Overview</h2>
 <div class="docstring">
   <div class="discussion">
-    
-<p>net</p>
-
+    <p>net</p>
 <p>Configure Oracle Net</p>
-
   </div>
 </div>
+
 
 
 <div class="tags">
   
   <div class="examples">
-    <p class="tag_title">Examples:</p>
+    <h4 class="tag_title">Examples:</h4>
     
       
-        <p class="example_title"><div class='inline'>
-<p>net configuration</p>
-</div></p>
+        <h5 class="example_title"><div class='inline'><p>net configuration</p></div></h5>
       
       <pre class="example code"><code>
 oradb::net{ &#39;config net8&#39;:
@@ -110,16 +108,14 @@ oradb::net{ &#39;config net8&#39;:
         <span class='name'>version</span>
       
       
-        <span class='type'>(<tt>Enum['11.2', '12.1', '12.2']</tt>)</span>
+        <span class='type'>(<tt>Enum['11.2', '12.1', '12.2', '18.3', '19.3']</tt>)</span>
       
       
         <em class="default">(defaults to: <tt>lookup(&#39;oradb::version&#39;)</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>Oracle installation version</p>
-</div>
+        <div class='inline'><p>Oracle installation version</p></div>
       
     </li>
   
@@ -128,16 +124,14 @@ oradb::net{ &#39;config net8&#39;:
         <span class='name'>oracle_home</span>
       
       
-        <span class='type'>(<tt>String</tt>)</span>
+        <span class='type'>(<tt>Optional[String]</tt>)</span>
       
       
         <em class="default">(defaults to: <tt>undef</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>full path to the Oracle Home directory inside Oracle Base</p>
-</div>
+        <div class='inline'><p>full path to the Oracle Home directory inside Oracle Base</p></div>
       
     </li>
   
@@ -153,9 +147,7 @@ oradb::net{ &#39;config net8&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>operating system user</p>
-</div>
+        <div class='inline'><p>operating system user</p></div>
       
     </li>
   
@@ -171,9 +163,7 @@ oradb::net{ &#39;config net8&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>the operating group name for using the oracle software</p>
-</div>
+        <div class='inline'><p>the operating group name for using the oracle software</p></div>
       
     </li>
   
@@ -189,9 +179,7 @@ oradb::net{ &#39;config net8&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>location for installation files used by this module</p>
-</div>
+        <div class='inline'><p>location for installation files used by this module</p></div>
       
     </li>
   
@@ -207,13 +195,12 @@ oradb::net{ &#39;config net8&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>the listener port</p>
-</div>
+        <div class='inline'><p>the listener port</p></div>
       
     </li>
   
 </ul>
+
 
 
 </div><div class="method_details_list">
@@ -256,18 +243,18 @@ oradb::net{ &#39;config net8&#39;:
       <td>
         <pre class="code"><span class="info file"># File 'manifests/net.pp', line 24</span>
 
-define oradb::net(
-  String $oracle_home                   = undef,
-  Enum[&#39;11.2&#39;, &#39;12.1&#39;, &#39;12.2&#39;] $version = lookup(&#39;oradb::version&#39;),
-  String $user                          = lookup(&#39;oradb::user&#39;),
-  String $group                         = lookup(&#39;oradb::group&#39;),
-  String $download_dir                  = lookup(&#39;oradb::download_dir&#39;),
-  Integer $db_port                      = lookup(&#39;oradb::listener_port&#39;),
-){
+define oradb::net (
+  Optional[String] $oracle_home                                   = undef,
+  Enum[&#39;11.2&#39;, &#39;12.1&#39;, &#39;12.2&#39;, &#39;18.3&#39;, &#39;19.3&#39;] $version = lookup(&#39;oradb::version&#39;), # lint:ignore:lookup_in_parameter
+  String $user                                          = lookup(&#39;oradb::user&#39;), # lint:ignore:lookup_in_parameter
+  String $group                                         = lookup(&#39;oradb::group&#39;), # lint:ignore:lookup_in_parameter
+  String $download_dir                                  = lookup(&#39;oradb::download_dir&#39;), # lint:ignore:lookup_in_parameter
+  Integer $db_port                                      = lookup(&#39;oradb::listener_port&#39;), # lint:ignore:lookup_in_parameter
+) {
   $exec_path = lookup(&#39;oradb::exec_path&#39;)
 
   file { &quot;${download_dir}/netca_${version}.rsp&quot;:
-    ensure  =&gt; present,
+    ensure  =&gt; file,
     content =&gt; epp(&quot;oradb/netca_${version}.rsp.epp&quot;, { &#39;db_port&#39; =&gt; $db_port }),
     mode    =&gt; &#39;0775&#39;,
     owner   =&gt; $user,

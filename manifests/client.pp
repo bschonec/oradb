@@ -50,28 +50,28 @@
 # @param log_output log all output
 # @param temp_dir location for temporaray file used by the installer
 # @param image_install unzip client_home.zip and use runInstaller
+# @param install_type
 #
-define oradb::client(
-  Enum['11.2.0.1','11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1','18.0.0.0','19.0.0.0'] $version = undef,
-  String $file                                                          = undef,
-  Stdlib::Absolutepath $oracle_base                                     = undef,
-  Stdlib::Absolutepath $oracle_home                                     = undef,
+define oradb::client (
+  Optional[Enum['11.2.0.1','11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1','18.0.0.0','19.0.0.0']] $version = undef,
+  Optional[String] $file                                                          = undef,
+  Stdlib::Absolutepath $oracle_base                                     = $oradb::oracle_base,
+  Stdlib::Absolutepath $oracle_home                                     = $oradb::oracle_home,
   Optional[Stdlib::Absolutepath] $ora_inventory_dir                     = undef,
-  Integer $db_port                                                      = lookup('oradb::listener_port'),
-  String $user                                                          = lookup('oradb::user'),
-  String $user_base_dir                                                 = lookup('oradb::user_base_dir'),
-  String $group                                                         = lookup('oradb::group'),
-  String $group_install                                                 = lookup('oradb::group_install'),
-  String $download_dir                                                  = lookup('oradb::download_dir'),
+  Integer $db_port                                                      = lookup('oradb::listener_port'), # lint:ignore:lookup_in_parameter
+  String $user                                                          = lookup('oradb::user'), # lint:ignore:lookup_in_parameter
+  String $user_base_dir                                                 = lookup('oradb::user_base_dir'), # lint:ignore:lookup_in_parameter
+  String $group                                                         = lookup('oradb::group'), # lint:ignore:lookup_in_parameter
+  String $group_install                                                 = lookup('oradb::group_install'), # lint:ignore:lookup_in_parameter
+  String $download_dir                                                  = lookup('oradb::download_dir'), # lint:ignore:lookup_in_parameter
   Boolean $bash_profile                                                 = true,
-  String $puppet_download_mnt_point                                     = lookup('oradb::module_mountpoint'),
+  String $puppet_download_mnt_point                                     = lookup('oradb::module_mountpoint'), # lint:ignore:lookup_in_parameter
   Boolean $remote_file                                                  = true,
   Boolean $log_output                                                   = true,
-  String $temp_dir                                                      = lookup('oradb::tmp_dir'),
+  String $temp_dir                                                      = lookup('oradb::tmp_dir'), # lint:ignore:lookup_in_parameter
   Enum['client','client32'] $install_type                               = 'client',
   Boolean $image_install                                                = false,
-)
-{
+) {
   # check if the oracle software already exists
   $found = oradb::oracle_exists( $oracle_home )
 
@@ -81,7 +81,7 @@ define oradb::client(
     if ( $found ) {
       $continue = false
     } else {
-      notify {"oradb::installdb ${oracle_home} does not exists":}
+      notify { "oradb::installdb ${oracle_home} does not exists": }
       $continue = true
     }
   }
@@ -94,7 +94,7 @@ define oradb::client(
 
   if ( $image_install ) {
     # add oracle home for the unzip
-    db_directory_structure{"client structure ${title}":
+    db_directory_structure { "client structure ${title}":
       ensure            => present,
       oracle_base_dir   => $oracle_base,
       oracle_home_dir   => $oracle_home,
@@ -104,7 +104,7 @@ define oradb::client(
       os_group          => $group_install,
     }
   } else {
-    db_directory_structure{"client structure ${title}":
+    db_directory_structure { "client structure ${title}":
       ensure            => present,
       oracle_base_dir   => $oracle_base,
       ora_inventory_dir => $ora_inventory,
@@ -114,18 +114,17 @@ define oradb::client(
     }
   }
 
-  if ( $image_install ) and !( $version in ['18.0.0.0', '19.0.0.0'] ) {
+  if ( $image_install ) and !( $version in ['18.0.0.0', '19.0.0.0']) {
     fail('Image Install not supported on this oracle client version!')
   }
 
   if ( $continue ) {
-
     $exec_path = lookup('oradb::exec_path')
 
     # db file installer zip
     if $remote_file == true {
       file { "${download_dir}/${file}":
-        ensure  => present,
+        ensure  => file,
         source  => "${puppet_download_mnt_point}/${file}",
         before  => Exec["extract ${download_dir}/${file}"],
         mode    => '0775',
@@ -138,8 +137,8 @@ define oradb::client(
       $source = $puppet_download_mnt_point
     }
 
-  if ( $image_install ) {
-      exec { "extract ${download_dir}/${file}":
+    if ( $image_install ) {
+      exec { "extract ${download_dir}/${file}": # lint:ignore:exec_idempotency
         command   => "unzip -o ${source}/${file} -d ${oracle_home}",
         timeout   => 0,
         path      => $exec_path,
@@ -148,8 +147,8 @@ define oradb::client(
         logoutput => false,
         require   => Db_directory_structure["client structure ${title}"],
       }
-  } else {
-      exec { "extract ${download_dir}/${file}":
+    } else {
+      exec { "extract ${download_dir}/${file}": # lint:ignore:exec_idempotency
         command   => "unzip -o ${source}/${file} -d ${download_dir}/client_${version}",
         timeout   => 0,
         path      => $exec_path,
@@ -158,40 +157,39 @@ define oradb::client(
         logoutput => false,
         require   => Db_directory_structure["client structure ${title}"],
       }
-  }
+    }
 
-    oradb::utils::dborainst{"oracle orainst ${title}":
+    oradb::utils::dborainst { "oracle orainst ${title}":
       ora_inventory_dir => $ora_inventory,
       os_group          => $group_install,
     }
 
     if ! defined(File["${download_dir}/db_${install_type}_${version}.rsp"]) {
       file { "${download_dir}/db_${install_type}_${version}.rsp":
-        ensure  => present,
+        ensure  => file,
         content => epp("oradb/db_client_${version}.rsp.epp", {
-                        'group_install' => $group_install,
-                        'oraInventory'  => $ora_inventory,
-                        'oracle_home'   => $oracle_home,
-                        'oracle_base'   => $oracle_base }),
+          'group_install' => $group_install,
+          'oraInventory'  => $ora_inventory,
+          'oracle_home'   => $oracle_home,
+        'oracle_base'     => $oracle_base }),
         mode    => '0775',
         owner   => $user,
         group   => $group,
         require => [Oradb::Utils::Dborainst["oracle orainst ${title}"],
-                    Db_directory_structure["client structure ${title}"],],
+        Db_directory_structure["client structure ${title}"],],
       }
     }
     if ($image_install) {
       $command = "/bin/sh -c 'unset DISPLAY;cd ${oracle_home};./runInstaller -silent -waitforcompletion -force -responseFile ${download_dir}/db_${install_type}_${version}.rsp'"
-
     } else {
       $command = "/bin/sh -c 'unset DISPLAY;${download_dir}/client_${version}/${install_type}/runInstaller -silent -waitforcompletion -ignoreSysPrereqs -ignorePrereq -responseFile ${download_dir}/db_${install_type}_${version}.rsp'"
     }
     # In $download_dir, will Puppet extract the ZIP files or is this a pre-extracted directory structure.
-    exec { "install oracle client ${title}":
+    exec { "install oracle client ${title}": # lint:ignore:exec_idempotency
       command     => $command,
       require     => [Oradb::Utils::Dborainst["oracle orainst ${title}"],
-                      File["${download_dir}/db_${install_type}_${version}.rsp"],
-                      Exec["extract ${download_dir}/${file}"]],
+        File["${download_dir}/db_${install_type}_${version}.rsp"],
+      Exec["extract ${download_dir}/${file}"]],
       #creates     => $oracle_home, # remove creates to support image install.
       timeout     => 0,
       returns     => [6,0],
@@ -202,7 +200,7 @@ define oradb::client(
       environment => "TEMP=${temp_dir}",
     }
 
-    exec { "run root.sh script ${title}":
+    exec { "run root.sh script ${title}": # lint:ignore:exec_idempotency
       command   => "${oracle_home}/root.sh",
       user      => 'root',
       group     => 'root',
@@ -212,7 +210,7 @@ define oradb::client(
     }
 
     file { "${download_dir}/netca_${install_type}_${version}.rsp":
-      ensure  => present,
+      ensure  => file,
       content => epp("oradb/netca_client_${version}.rsp.epp", { 'db_port' => $db_port }),
       require => Exec["run root.sh script ${title}"],
       mode    => '0775',
@@ -220,7 +218,7 @@ define oradb::client(
       group   => $group,
     }
 
-    exec { "install oracle net ${title}":
+    exec { "install oracle net ${title}": # lint:ignore:exec_idempotency
       command   => "${oracle_home}/bin/netca /silent /responsefile ${download_dir}/netca_${install_type}_${version}.rsp",
       require   => [File["${download_dir}/netca_${install_type}_${version}.rsp"],Exec["run root.sh script ${title}"],],
       creates   => "${oracle_home}/network/admin/sqlnet.ora",
@@ -233,11 +231,11 @@ define oradb::client(
     if ( $bash_profile == true ) {
       if ! defined(File["${user_base_dir}/${user}/.bash_profile"]) {
         file { "${user_base_dir}/${user}/.bash_profile":
-          ensure  => present,
+          ensure  => file,
           # content => template('oradb/bash_profile.erb'),
           content => regsubst(epp('oradb/bash_profile.epp', { 'oracle_home' => $oracle_home,
-                                                              'oracle_base' => $oracle_base,
-                                                              'temp_dir'    => $temp_dir }), '\r\n', "\n", 'EMG'),
+            'oracle_base'                                                   => $oracle_base,
+          'temp_dir'                                                        => $temp_dir }), '\r\n', "\n", 'EMG'),
           mode    => '0775',
           owner   => $user,
           group   => $group,
@@ -246,7 +244,7 @@ define oradb::client(
     }
 
     # cleanup
-    exec { "remove oracle client extract folder ${title}":
+    exec { "remove oracle client extract folder ${title}": # lint:ignore:exec_idempotency
       command => "rm -rf ${download_dir}/client_${version}",
       user    => 'root',
       group   => 'root',
@@ -254,8 +252,8 @@ define oradb::client(
       require => Exec["install oracle net ${title}"],
     }
 
-    if ( $remote_file == true ){
-      exec { "remove oracle client file ${file} ${title}":
+    if ( $remote_file == true ) {
+      exec { "remove oracle client file ${file} ${title}": # lint:ignore:exec_idempotency
         command => "rm -rf ${download_dir}/${file}",
         user    => 'root',
         group   => 'root',
@@ -264,6 +262,5 @@ define oradb::client(
         require => Exec["extract ${download_dir}/${file}"],
       }
     }
-
   }
 }

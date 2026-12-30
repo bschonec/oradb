@@ -1,9 +1,13 @@
-Puppet::Type.type(:db_control).provide(:base) do
+# frozen_string_literal: true
 
-  confine :true => false # This is NEVER a valid provider. It is just used as a base class
+# TODO
+Puppet::Type.type(:db_control).provide(:base) do
+  desc 'TODO'
+
+  confine true: false # This is NEVER a valid provider. It is just used as a base class
 
   def self.instances
-    fail 'resource list not supported for db_control type'
+    raise 'resource list not supported for db_control type'
   end
 
   def start
@@ -13,7 +17,7 @@ Puppet::Type.type(:db_control).provide(:base) do
   def stop
     instance_control :stop
   end
-  
+
   def mount
     instance_control :mount
   end
@@ -22,5 +26,4 @@ Puppet::Type.type(:db_control).provide(:base) do
     instance_control :stop
     instance_control :start
   end
-
 end

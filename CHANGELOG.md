@@ -42,7 +42,7 @@
 - added LDAP to netca
 - cleanup on installdb works now for only 1 install binary
 - allow the creation of grid home & base on installasm
-- fix installasm 12.2 issue with CRS_SWONLY 
+- fix installasm 12.2 issue with CRS_SWONLY
 
 
 ## 3.0.10
