@@ -50,31 +50,31 @@ describe 'oradb::installdb', type: :define do
         end
       end
 
-#      context 'with no oradb_inst_loc_data fact' do
-#        it do
-#          is_expected.to contain_db_directory_structure('oracle structure 12.1.0.1_12.1.0.1_Linux-x86-64').with(
-#            {
-#              'ensure' => 'present',
-#              'oracle_base_dir' => '/u01/app/oracle',
-#              'ora_inventory_dir' => '/u01/app/oraInventory',
-#              'os_user' => 'oracle',
-#              'os_group' => 'oinstall',
-#              'download_dir' => '/install',
-#            },
-#          )
-#        end
-#
-#        context 'with oradb_inst_loc_data=/u01/app/oraInventory' do
-#          let(:facts) do
-#            super().merge(
-#              oradb_inst_loc_data: '/u01/app/oraInventory',
-#            )
-#          end
-#
-#          it { is_expected.to contain_db_directory_structure('oracle structure 12.1.0.1_12.1.0.1_Linux-x86-64').with_ora_inventory_dir('/u01/app/oraInventory') }
-#          it { is_expected.to contain_oradb__utils__dborainst('database orainst 12.1.0.1_12.1.0.1_Linux-x86-64').with_ora_inventory_dir('/u01/app/oraInventory') }
-#        end
-#      end
+      #      context 'with no oradb_inst_loc_data fact' do
+      #        it do
+      #          is_expected.to contain_db_directory_structure('oracle structure 12.1.0.1_12.1.0.1_Linux-x86-64').with(
+      #            {
+      #              'ensure' => 'present',
+      #              'oracle_base_dir' => '/u01/app/oracle',
+      #              'ora_inventory_dir' => '/u01/app/oraInventory',
+      #              'os_user' => 'oracle',
+      #              'os_group' => 'oinstall',
+      #              'download_dir' => '/install',
+      #            },
+      #          )
+      #        end
+      #
+      #        context 'with oradb_inst_loc_data=/u01/app/oraInventory' do
+      #          let(:facts) do
+      #            super().merge(
+      #              oradb_inst_loc_data: '/u01/app/oraInventory',
+      #            )
+      #          end
+      #
+      #          it { is_expected.to contain_db_directory_structure('oracle structure 12.1.0.1_12.1.0.1_Linux-x86-64').with_ora_inventory_dir('/u01/app/oraInventory') }
+      #          it { is_expected.to contain_oradb__utils__dborainst('database orainst 12.1.0.1_12.1.0.1_Linux-x86-64').with_ora_inventory_dir('/u01/app/oraInventory') }
+      #        end
+      #      end
 
       # context 'and no oradb_inst_loc_data fact' do
       #  it { is_expected.to contain_db_directory_structure('oracle structure 12.1.0.1_12.1.0.1_Linux-x86-64').with_ora_inventory_dir('/ora/inventory/dir/oraInventory') }
