@@ -26,177 +26,174 @@ describe 'oradb::installdb', type: :define do
       '11.2.0.4',
       '12.1.0.1',
     ]
-    describe "${os} remote" do
-      default_params = {
-        file: 'linuxamd64_12c_database',
-        database_type: 'SE',
-        oracle_base: '/u01/app/oracle',
-        oracle_home: '/u01/app/oracle/product/12.1/db',
-        ora_inventory_dir: '/u01/app',
-        user: 'oracle',
-        group: 'dba',
-        group_install: 'oinstall',
-        group_oper: 'oper',
-        remote_file: true,
-        zip_extract: true,
-        download_dir: '/install',
-        puppet_download_mnt_point: '/software',
-      }
-      let(:params) { default_params }
+    describe "#{os_facts[:os]['name']} remote" do
+      let(:params) do
+        {
+          file: 'linuxamd64_12c_database',
+          database_type: 'SE',
+          oracle_base: '/u01/app/oracle',
+          oracle_home: '/u01/app/oracle/product/12.1/db',
+          ora_inventory_dir: '/u01/app',
+          user: 'oracle',
+          group: 'dba',
+          group_install: 'oinstall',
+          group_oper: 'oper',
+          remote_file: true,
+          zip_extract: true,
+          download_dir: '/install',
+          puppet_download_mnt_point: '/software',
+        }
+      end
 
       # Loop around versions
-      context 'check Oracle version #{ora_version' do
       ora_versions.each do |ora_version|
-        context 'with no oradb_inst_loc_data fact' do
-          let(:title) { "#{ora_version}_Linux-x86-64" }
-          let(:params) do
-            super().merge(
-              version: ora_version.to_s,
-            )
-          end
+        let(:title) { "#{ora_version}_Linux-x86-64" }
+        let(:params) do
+          super().merge(
+            version: ora_version.to_s,
+          )
+        end
+        context "with Oracle #{ora_version}" do
+          context 'with no oradb_inst_loc_data fact' do
+            let(:title) { "#{ora_version}_Linux-x86-64" }
 
-          describe "oradb utils structure using version:#{ora_version}." do
-            it do
-              is_expected.to contain_db_directory_structure("oracle structure #{ora_version}_#{ora_version}_Linux-x86-64").with(
-                {
-                  'ensure' => 'present',
-                  'oracle_base_dir' => '/u01/app/oracle',
-                  'ora_inventory_dir' => '/u01/app/oraInventory',
-                  'os_user' => 'oracle',
-                  'os_group' => 'oinstall',
-                  'download_dir' => '/install',
-                },
-              )
+            describe "oradb utils structure using version:#{ora_version}." do
+              it do
+                is_expected.to contain_db_directory_structure("oracle structure #{ora_version}_#{ora_version}_Linux-x86-64").with(
+                  {
+                    'ensure' => 'present',
+                    'oracle_base_dir' => '/u01/app/oracle',
+                    'ora_inventory_dir' => '/u01/app/oraInventory',
+                    'os_user' => 'oracle',
+                    'os_group' => 'oinstall',
+                    'download_dir' => '/install',
+                  },
+                )
+              end
+            end
+
+            describe "oradb orainst using version:#{ora_version}" do
+              it do
+                is_expected.to contain_oradb__utils__dborainst("database orainst #{ora_version}_#{ora_version}_Linux-x86-64").with(
+                  {
+                    'ora_inventory_dir' => '/u01/app/oraInventory',
+                    'os_group' => 'oinstall',
+                  },
+                )
+              end
             end
           end
 
-          describe "oradb orainst using version:#{ora_version}" do
-            it do
-              is_expected.to contain_oradb__utils__dborainst("database orainst #{ora_version}_#{ora_version}_Linux-x86-64").with(
-                {
-                  'ora_inventory_dir' => '/u01/app/oraInventory',
-                  'os_group' => 'oinstall',
-                },
+          context "with oradb_inst_loc_data=/u01/app/oraInventoryusing version:#{ora_version}." do
+            let(:facts) do
+              super().merge(
+                oradb_inst_loc_data: '/u01/app/oraInventory',
               )
             end
+
+            it { is_expected.to contain_db_directory_structure("oracle structure #{ora_version}_#{ora_version}_Linux-x86-64").with_ora_inventory_dir('/u01/app/oraInventory') }
+            it { is_expected.to contain_oradb__utils__dborainst("database orainst #{ora_version}_#{ora_version}_Linux-x86-64").with_ora_inventory_dir('/u01/app/oraInventory') }
           end
+          # end of context loop for version
         end
 
-      context "with oradb_inst_loc_data=/u01/app/oraInventoryusing version:#{ora_version}." do
-          let(:title) { "#{ora_version}_Linux-x86-64" }
-        let(:facts) do
-          super().merge(
-            oradb_inst_loc_data: '/u01/app/oraInventory',
-          )
-        end
+        context 'with ora_inventory_dir parameter provided' do
           let(:params) do
             super().merge(
-              version: ora_version.to_s,
+              ora_inventory_dir: '/ora/inventory/dir',
             )
           end
 
-        it { is_expected.to contain_db_directory_structure("oracle structure #{ora_version}_#{ora_version}_Linux-x86-64").with_ora_inventory_dir('/u01/app/oraInventory') }
-        it { is_expected.to contain_oradb__utils__dborainst("database orainst #{ora_version}_#{ora_version}_Linux-x86-64").with_ora_inventory_dir('/u01/app/oraInventory') }
-      end
+          context 'and no oradb_inst_loc_data fact' do
+            it { is_expected.to contain_db_directory_structure("oracle structure #{ora_version}_#{ora_version}_Linux-x86-64").with_ora_inventory_dir('/ora/inventory/dir/oraInventory') }
+            it { is_expected.to contain_oradb__utils__dborainst("database orainst #{ora_version}_#{ora_version}_Linux-x86-64").with_ora_inventory_dir('/ora/inventory/dir/oraInventory') }
+          end
 
-    # end of loop/each
-      end
-    end
-      context 'with ora_inventory_dir parameter provided' do
-        let(:params) do
-          super().merge(
-            ora_inventory_dir: '/ora/inventory/dir',
-          )
+          context 'and oradb_inst_loc_data fact' do
+            # Even with the fact present, the provided ora_inventory_dir is used instead
+            let(:facts) do
+              super().merge(
+                oradb_inst_loc_data: '/u01/app/oraInventory',
+              )
+            end
+
+            it { is_expected.to contain_db_directory_structure("oracle structure #{ora_version}_#{ora_version}_Linux-x86-64").with_ora_inventory_dir('/ora/inventory/dir/oraInventory') }
+            it { is_expected.to contain_oradb__utils__dborainst("database orainst #{ora_version}_#{ora_version}_Linux-x86-64").with_ora_inventory_dir('/ora/inventory/dir/oraInventory') }
+          end
         end
 
-        context 'and no oradb_inst_loc_data fact' do
-          it { is_expected.to contain_db_directory_structure("oracle structure #{ora_version}_#{ora_version}_Linux-x86-64").with_ora_inventory_dir('/ora/inventory/dir/oraInventory') }
-          it { is_expected.to contain_oradb__utils__dborainst("database orainst #{ora_version}_#{ora_version}_Linux-x86-64").with_ora_inventory_dir('/ora/inventory/dir/oraInventory') }
-        end
-
-        context 'and oradb_inst_loc_data fact' do
-          # Even with the fact present, the provided ora_inventory_dir is used instead
-          let(:facts) do
+        context 'with invalid ora_inventory_dir parameter' do
+          let(:params) do
             super().merge(
-              oradb_inst_loc_data: '/u01/app/oraInventory',
+              ora_inventory_dir: 'not_an_absolute_path',
             )
           end
 
-          it { is_expected.to contain_db_directory_structure('oracle structure 12.1.0.1_12.1.0.1_Linux-x86-64').with_ora_inventory_dir('/ora/inventory/dir/oraInventory') }
-          it { is_expected.to contain_oradb__utils__dborainst('database orainst 12.1.0.1_12.1.0.1_Linux-x86-64').with_ora_inventory_dir('/ora/inventory/dir/oraInventory') }
-        end
-      end
-
-      context 'with invalid ora_inventory_dir parameter' do
-        let(:params) do
-          super().merge(
-            ora_inventory_dir: 'not_an_absolute_path',
-          )
+          it 'raises an error' do
+            expect { expect(subject).to contain_db_directory_structure("oracle structure #{ora_version}_#{ora_version}_Linux-x86-64") }.to raise_error Puppet::PreformattedError,
+                                                                                                                                                       %r{got String}
+          end
         end
 
-        it 'raises an error' do
-          expect { expect(subject).to contain_db_directory_structure('oracle structure 12.1.0.1_12.1.0.1_Linux-x86-64') }.to raise_error Puppet::PreformattedError,
-                                                                                                                                         %r{got String}
-        end
-      end
+        context 'with oracle base = /oracle' do
+          let(:params) do
+            super().merge(
+              oracle_base: '/oracle',
+            )
+          end
 
-      context 'with oracle base = /oracle' do
-        let(:params) do
-          super().merge(
-            oracle_base: '/oracle',
-          )
+          it { is_expected.to contain_db_directory_structure("oracle structure #{ora_version}_#{ora_version}_Linux-x86-64").with_ora_inventory_dir('/u01/app/oraInventory') }
         end
 
-        it { is_expected.to contain_db_directory_structure('oracle structure 12.1.0.1_12.1.0.1_Linux-x86-64').with_ora_inventory_dir('/u01/app/oraInventory') }
-      end
-
-      describe 'oradb response file' do
-        it do
-          is_expected.to contain_file('/install/db_install_12.1.0.1_12.1.0.1_Linux-x86-64.rsp').that_requires('Oradb::Utils::Dborainst[database orainst 12.1.0.1_12.1.0.1_Linux-x86-64]')
+        describe 'oradb response file' do
+          it do
+            is_expected.to contain_file("/install/db_install_#{ora_version}_#{ora_version}_Linux-x86-64.rsp").that_requires("Oradb::Utils::Dborainst[database orainst #{ora_version}_#{ora_version}_Linux-x86-64]")
+          end
         end
-      end
 
-      describe 'oradb file1' do
-        it {
-          is_expected.to contain_file('/install/linuxamd64_12c_database_1of2.zip').with({
-                                                                                          'source' => '/software/linuxamd64_12c_database_1of2.zip',
-                                                                                        }).that_comes_before('Exec[extract /install/linuxamd64_12c_database_1of2.zip]').that_requires('Db_directory_structure[oracle structure 12.1.0.1_12.1.0.1_Linux-x86-64]')
-        }
-      end
-
-      describe 'oradb extract file1' do
-        it {
-          is_expected.to contain_exec('extract /install/linuxamd64_12c_database_1of2.zip').with({
-                                                                                                  'command' => 'unzip -o /install/linuxamd64_12c_database_1of2.zip -d /install/linuxamd64_12c_database',
-                                                                                                }).that_requires('Db_directory_structure[oracle structure 12.1.0.1_12.1.0.1_Linux-x86-64]')
-        }
-      end
-
-      describe 'oradb file2' do
-        it do
-          is_expected.to contain_file('/install/linuxamd64_12c_database_2of2.zip').with({
-                                                                                          'source' => '/software/linuxamd64_12c_database_2of2.zip',
-                                                                                        }).that_comes_before('Exec[extract /install/linuxamd64_12c_database_2of2.zip]').that_requires('File[/install/linuxamd64_12c_database_1of2.zip]')
+        describe 'oradb file1' do
+          it {
+            is_expected.to contain_file('/install/linuxamd64_12c_database_1of2.zip').with({
+                                                                                            'source' => '/software/linuxamd64_12c_database_1of2.zip',
+                                                                                          }).that_comes_before('Exec[extract /install/linuxamd64_12c_database_1of2.zip]').that_requires("Db_directory_structure[oracle structure #{ora_version}_#{ora_version}_Linux-x86-64]")
+          }
         end
-      end
 
-      describe 'oradb extract file2' do
-        it {
-          is_expected.to contain_exec('extract /install/linuxamd64_12c_database_2of2.zip').with({
-                                                                                                  'command' => 'unzip -o /install/linuxamd64_12c_database_2of2.zip -d /install/linuxamd64_12c_database',
-                                                                                                }).that_requires('Exec[extract /install/linuxamd64_12c_database_1of2.zip]')
-        }
-      end
+        describe 'oradb extract file1' do
+          it {
+            is_expected.to contain_exec('extract /install/linuxamd64_12c_database_1of2.zip').with({
+                                                                                                    'command' => 'unzip -o /install/linuxamd64_12c_database_1of2.zip -d /install/linuxamd64_12c_database',
+                                                                                                  }).that_requires("Db_directory_structure[oracle structure #{ora_version}_#{ora_version}_Linux-x86-64]")
+          }
+        end
 
-      describe 'oradb install database' do
-        it {
-          is_expected.to contain_exec('install oracle database 12.1.0.1_Linux-x86-64').with({
-                                                                                              'command' => "/bin/sh -c 'unset DISPLAY;/install/linuxamd64_12c_database/database/runInstaller -silent -waitforcompletion -ignoreSysPrereqs -ignorePrereq -responseFile /install/db_install_12.1.0.1_12.1.0.1_Linux-x86-64.rsp'",
-                                                                                              'group' => 'oinstall',
-                                                                                            }).that_requires('Oradb::Utils::Dborainst[database orainst 12.1.0.1_12.1.0.1_Linux-x86-64]').that_requires('File[/install/db_install_12.1.0.1_12.1.0.1_Linux-x86-64.rsp]')
-        }
-      end
+        describe 'oradb file2' do
+          it do
+            is_expected.to contain_file('/install/linuxamd64_12c_database_2of2.zip').with({
+                                                                                            'source' => '/software/linuxamd64_12c_database_2of2.zip',
+                                                                                          }).that_comes_before('Exec[extract /install/linuxamd64_12c_database_2of2.zip]').that_requires('File[/install/linuxamd64_12c_database_1of2.zip]')
+          end
+        end
 
+        describe 'oradb extract file2' do
+          it {
+            is_expected.to contain_exec('extract /install/linuxamd64_12c_database_2of2.zip').with({
+                                                                                                    'command' => 'unzip -o /install/linuxamd64_12c_database_2of2.zip -d /install/linuxamd64_12c_database',
+                                                                                                  }).that_requires('Exec[extract /install/linuxamd64_12c_database_1of2.zip]')
+          }
+        end
+
+        describe 'oradb install database' do
+          it {
+            is_expected.to contain_exec('install oracle database 12.1.0.1_Linux-x86-64').with({
+                                                                                                'command' => "/bin/sh -c 'unset DISPLAY;/install/linuxamd64_12c_database/database/runInstaller -silent -waitforcompletion -ignoreSysPrereqs -ignorePrereq -responseFile /install/db_install_#{ora_version}_#{ora_version}_Linux-x86-64.rsp'",
+                                                                                                'group' => 'oinstall',
+                                                                                              }).that_requires("Oradb::Utils::Dborainst[database orainst #{ora_version}_#{ora_version}_Linux-x86-64]").that_requires("File[/install/db_install_#{ora_version}_#{ora_version}_Linux-x86-64.rsp]")
+          }
+        end
+
+        # end of loop/each
+      end
       describe 'oracle home' do
         it do
           is_expected.to contain_file('/u01/app/oracle/product/12.1/db').with({
