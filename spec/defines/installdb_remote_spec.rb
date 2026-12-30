@@ -79,6 +79,7 @@ describe 'oradb::installdb', type: :define do
         it { is_expected.to contain_db_directory_structure('oracle structure 12.1.0.1_12.1.0.1_Linux-x86-64').with_ora_inventory_dir('/u01/app/oraInventory') }
         it { is_expected.to contain_oradb__utils__dborainst('database orainst 12.1.0.1_12.1.0.1_Linux-x86-64').with_ora_inventory_dir('/u01/app/oraInventory') }
       end
+      end
 
       # context 'and no oradb_inst_loc_data fact' do
       #  it { is_expected.to contain_db_directory_structure('oracle structure 12.1.0.1_12.1.0.1_Linux-x86-64').with_ora_inventory_dir('/ora/inventory/dir/oraInventory') }
