@@ -33,7 +33,7 @@ oradb::database_versions:
 - '18.3'
 - '19.3'
 oradb::default::password: Welcome01
-oradb::download_dir: "/var/tmp/install"
+# BTS oradb::download_dir: "/var/tmp/install"
 oradb::em_versions_three_files:
 - 12.1.0.4
 - 12.1.0.5
@@ -100,16 +100,16 @@ oradb::kernels:
 - Linux
 - SunOS
 oradb::listener_port: 1521
-oradb::module_mountpoint: oradb/
+#oradb::module_mountpoint: oradb/
 oradb::net_versions:
 - '11.2'
 - '12.1'
 - '12.2'
 - '18.3'
 - '19.3'
-oradb::tmp_dir: "/tmp"
+oradb::tmp_dir: "/tmp/asdf/asdf/asd"
 oradb::user: oracle
-oradb::version: '12.1'
+oradb::version: '12.1.0.1'
 
 # check on all supported database versions
 oradb::versions:

@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>
   File: README
-
-    &mdash; Documentation by YARD 0.9.16
-
+  
+    &mdash; Documentation by YARD 0.9.49
+  
 </title>
 
-  <link rel="stylesheet" href="css/style.css" type="text/css" charset="utf-8" />
+  <link rel="stylesheet" href="css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="css/common.css" type="text/css" charset="utf-8" />
+  <link rel="stylesheet" href="css/common.css" type="text/css">
 
-<script type="text/javascript" charset="utf-8">
+<script type="text/javascript">
   pathId = "";
   relpath = '';
 </script>
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="puppet_class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -35,14 +37,14 @@
     <div id="main" tabindex="-1">
       <div id="header">
         <div id="menu">
-
-    <a href="_index.html">Index</a> &raquo;
+  
+    <a href="_index.html">Index</a> &raquo; 
     <span class="title">File: README</span>
-
+  
 </div>
 
         <div id="search">
-
+  
     <a class="full_list_link" id="puppet_class_list_link"
         href="puppet_class_list.html">
 
@@ -52,196 +54,124 @@
           <rect x="0" y="20" width="24" height="4" rx="1" ry="1"></rect>
         </svg>
     </a>
-
+  
 </div>
         <div class="clear"></div>
       </div>
 
-      <div id="content"><div id='filecontents'>
-<h1 id="label-Oracle+Database+puppet+module">Oracle Database puppet module</h1>
-
-<p><a href="https://travis-ci.org/biemond/biemond-oradb"><img
-src="https://travis-ci.org/biemond/biemond-oradb.svg?branch=master"></a>
-<img src="https://img.shields.io/puppetforge/v/biemond/oradb.svg"> <img
-src="https://img.shields.io/puppetforge/f/biemond/oradb.svg"> <img
-src="http://img.shields.io/puppetforge/dt/biemond/oradb.svg"> <a
-href="https://coveralls.io/github/biemond/biemond-oradb?branch=master"><img
-src="https://coveralls.io/repos/biemond/biemond-oradb/badge.svg?branch=master&service=github"></a></p>
-
-<p>Only for Puppet &gt;= 4.3 and uses the latest puppet 4 features like -
-Strong data typing - Internal hiera module data - uses Facts array - epp
-templating instead of erb</p>
-
+      <div id="content"><div id='filecontents'><h1 id="Oracle_Database_puppet_module">Oracle Database puppet module</h1>
+<p><a href="https://travis-ci.org/biemond/biemond-oradb"><img src="https://travis-ci.org/biemond/biemond-oradb.svg?branch=master" alt="Build Status" /></a> <img src="https://img.shields.io/puppetforge/v/biemond/oradb.svg" alt="Puppet Forge Version" /> <img src="https://img.shields.io/puppetforge/f/biemond/oradb.svg" alt="Puppet Forge Score" /> <img src="http://img.shields.io/puppetforge/dt/biemond/oradb.svg" alt="Puppet Forge Downloads" /> <a href="https://coveralls.io/github/biemond/biemond-oradb?branch=master"><img src="https://coveralls.io/repos/biemond/biemond-oradb/badge.svg?branch=master&amp;service=github" alt="Coverage Status" /></a></p>
+<p>Only for Puppet &gt;= 4.3 and uses the latest puppet 4 features like</p>
+<ul>
+<li>Strong data typing</li>
+<li>Internal hiera module data</li>
+<li>uses Facts array</li>
+<li>epp templating instead of erb</li>
+</ul>
 <p>For Puppet 3, 4 you have to use the latest 2.x version of this oradb module</p>
-
-<p>source code is located at <a
-href="https://github.com/biemond/biemond-oradb/tree/puppet4_3_data">puppet4_3_data
-branch</a></p>
-
-<p>created by Edwin Biemond <a
-href="http://biemond.blogspot.com">biemond.blogspot.com</a> <a
-href="https://github.com/biemond/puppet">Github homepage</a></p>
-
-<p>If you need support, checkout the <a
-href="https://www.enterprisemodules.com/shop/products/puppet-ora_install-module">ora_install</a>
-from <a href="https://www.enterprisemodules.com/">Enterprise Modules</a></p>
-
-<p><a href="https://www.enterprisemodules.com"><img
-src="https://www.enterprisemodules.com/images/puppet-logo.png"></a></p>
-
-<p>With version &gt;= 2.0.0 all manifest parameters are in lowercase and in
-snakestyle instead of camelcase</p>
-
-<p>Dependency with - puppetlabs/concat &gt;= 1.0.0 - puppetlabs/stdlib &gt;=
-4.0.0</p>
-
-<p>Should work on Docker, for Solaris and on all Linux version like RedHat,
-CentOS, Ubuntu, Debian, Suse SLES or OracleLinux - CentOS 7.3 vagrant box
-with Oracle Database 12.2.0.1 with pluggable databases <a
-href="https://github.com/biemond/biemond-oradb-vagrant-12.2-CDB-puppet4_3">12c
-pluggable db puppet 4 vagrant box</a> - Docker image of Oracle Database
-12.1 SE <a href="https://github.com/biemond/docker-database-puppet">Docker
-Oracle Database 12.1.0.1</a> - CentOS 7.2 vagrant box with Oracle Database
-12.1 and Enterprise Manager 13.2.0.0 <a
-href="https://github.com/biemond/biemond-em-13.2-puppet4_3">Enterprise
-puppet 4 vagrant box</a> - CentOS 6.7 vagrant box with Oracle Database 12.1
-and Enterprise Manager 12.1.0.5 <a
-href="https://github.com/biemond/biemond-em-12c-puppet4_3">Enterprise
-puppet 4 vagrant box</a> - CentOS 7.3 vagrant box with Oracle Database
-12.2.0.1 on NFS ASM <a
-href="https://github.com/biemond/biemond-oradb-vagrant-12.2-ASM-puppet4_3">ASM
-puppet 4 vagrant box</a> - CentOS 7.2 vagrant box with Oracle Database
-12.1.0.2 on NFS ASM <a
-href="https://github.com/biemond/biemond-oradb-vagrant-12.1-ASM-puppet4_3">ASM
-puppet 4 vagrant box</a> - CentOS 6.6 vagrant box with Oracle Database
-11.2.0.4 on NFS ASM <a
-href="https://github.com/biemond/biemond-oradb-vagrant-11.2-ASM-puppet4_3">ASM
-puppet 4 vagrant box</a> - CentOS 6.6 vagrant box with Oracle Database
-12.1.0.2 with pluggable databases <a
-href="https://github.com/biemond/biemond-oradb-vagrant-12.1-CDB-puppet4_3">12c
-pluggable db puppet 4 vagrant box</a> - CentOS 6.5 vagrant box with Oracle
-Database 11.2.0.4 and GoldenGate 12.1.2 <a
-href="https://github.com/biemond/vagrant-wls12.1.2-coherence-goldengate">coherence
-goldengate vagrant box</a></p>
-
-<p>Should work for Puppet &gt;= 4.0</p>
-
-<h2 id="label-Oracle+Database+Features">Oracle Database Features</h2>
-<ul><li>
-<p>Oracle Grid 11.2.0.4, 12.1.0.1, 12.1.0.2, 12.2.0.1 Linux / Solaris
-installation</p>
-</li><li>
-<p>Oracle Database 12.1.0.1, 12.1.0.2, 12.2.0.1 Linux / Solaris installation</p>
-</li><li>
-<p>Oracle Database 11.2.0.1, 11.2.0.3, 11.2.0.4 Linux / Solaris installation</p>
-</li><li>
-<p>Oracle Database Instance 11.2, 12.1 &amp; 12.2 with pluggable database or
-provide your own db template</p>
-</li><li>
-<p>Oracle Database Client 12.2.0.1, 12.1.0.1, 12.1.0.2, 11.2.0.4, 11.2.0.1
-Linux / Solaris installation</p>
-</li><li>
-<p>Oracle Database Net configuration</p>
-</li><li>
-<p>Oracle Database Listener</p>
-</li><li>
-<p>Tnsnames entry</p>
-</li><li>
-<p>Listener entry in tnsnames.ora</p>
-</li><li>
-<p>Oracle ASM</p>
-</li><li>
-<p>Oracle RAC</p>
-</li><li>
-<p>OPatch upgrade</p>
-</li><li>
-<p>Apply OPatch also for clusterware</p>
-</li><li>
-<p>Create database instances, also based on your own template or seeded
-template</p>
-</li><li>
-<p>Stop/Start database instances with db_control puppet resource type</p>
-</li></ul>
-
-<h2 id="label-Enterprise+Manager">Enterprise Manager</h2>
-<ul><li>
-<p>Enterprise Manager Server 13.2.0.0, 12.1.0.4, 12.1.0.5, 13 &amp; 12c cloud
-installation / configuration</p>
-</li><li>
-<p>Agent installation via AgentPull.sh &amp; AgentDeploy.sh</p>
-</li></ul>
-
-<h2 id="label-GoldenGate">GoldenGate</h2>
-<ul><li>
-<p>GoldenGate 12.3.0, 12.2.1, 12.1.2, 11.2.1</p>
-</li></ul>
-
-<h2 id="label-Repository+Creation+Utility+-28RCU-29">Repository Creation Utility (RCU)</h2>
-<ul><li>
-<p>Installs RCU repositoy for Oracle SOA Suite / Webcenter ( 11.1.1.6.0 and
-11.1.1.7.0 ) / Oracle Identity Management ( 11.1.2.1 )</p>
-</li></ul>
-
-<h2 id="label-Oracle+RAC">Oracle RAC</h2>
-
-<p>In combination with the <a
-href="https://forge.puppetlabs.com/hajee/ora_rac">ora_rac</a> module of
-Bert Hajee (<a
-href="https://forge.puppetlabs.com/hajee/ora_rac">forge.puppetlabs.com/hajee/ora_rac</a>)</p>
-
-<h2 id="label-Oracle+Database+resource+types">Oracle Database resource types</h2>
-<ul><li>
-<p>db_control, start stop or a restart a database instance also used by
-dbactions manifest.pp</p>
-</li><li>
-<p>db_opatch, used by the opatch.pp manifest</p>
-</li><li>
-<p>db_rcu, used by the rcu.pp manifest</p>
-</li><li>
-<p>db_listener, start stop or a restart the oracle listener ( supports
-refreshonly )</p>
-</li></ul>
-
-<p>In combination with the <a
-href="http://forge.puppetlabs.com/hajee/oracle">oracle</a> module of Bert
-Hajee (<a
-href="http://forge.puppetlabs.com/hajee/oracle">forge.puppetlabs.com/hajee/oracle</a>)
-you can also create - create a tablespace - create a user with the required
-grants and quota&#39;s - create one or more roles - create one or more
-services - change a database init parameter (Memory or SPFILE)</p>
-
-<p>Some manifests like installdb.pp, opatch.pp or rcusoa.pp supports an
-alternative mountpoint for the big oracle files. When not provided it uses
-the files location of the oradb puppet module else you can use
-$puppet_download_mnt_point =&gt; “/mnt” or “oradb/” or “xxxx/”</p>
-
-<h2 id="label-Oracle+Big+files+and+alternate+download+location">Oracle Big files and alternate download location</h2>
-
-<p>Some manifests like oradb:installdb, opatch or rcu supports an alternative
-mountpoint for the big oracle setup/install files. When not provided it
-uses the files folder located in the orawls puppet module else you can use
-$source =&gt; - “/mnt” - “/vagrant” - “oradb/” (default)</p>
-
-<p>when the files are also locally accessible then you can also set
-$remote_file =&gt; false this will not move the files to the download
-folder, just extract or install</p>
-
-<h2 id="label-Virtualbox+5+-26+BCA+Operation+failed">Virtualbox 5 &amp; BCA Operation failed</h2>
-
+<p>source code is located at <a href="https://github.com/biemond/biemond-oradb/tree/puppet4_3_data">puppet4_3_data branch</a></p>
+<p>created by Edwin Biemond
+<a href="http://biemond.blogspot.com">biemond.blogspot.com</a>
+<a href="https://github.com/biemond/puppet">Github homepage</a></p>
+<p>If you need support, checkout the <a href="https://www.enterprisemodules.com/shop/products/puppet-ora_install-module">ora_install</a> from <a href="https://www.enterprisemodules.com/">Enterprise Modules</a></p>
+<p><a href="https://www.enterprisemodules.com"><img src="https://www.enterprisemodules.com/images/puppet-logo.png" alt="Enterprise Modules" /></a></p>
+<p>With version &gt;= 2.0.0  all manifest parameters are in lowercase and in snakestyle instead of camelcase</p>
+<p>Dependency with</p>
+<ul>
+<li>puppetlabs/concat &gt;= 1.0.0</li>
+<li>puppetlabs/stdlib &gt;= 4.0.0</li>
+</ul>
+<p>Should work on Docker, for Solaris and on all Linux version like RedHat, CentOS, Ubuntu, Debian, Suse SLES or OracleLinux</p>
+<ul>
+<li>CentOS 7.3 vagrant box with Oracle Database 19.0.0.0 with pluggable databases <a href="biemond-oradb-vagrant-19.3-CDB-puppet4_3">19.3 pluggable db puppet 4 vagrant box</a></li>
+<li>CentOS 7.3 vagrant box with Oracle Database 19.0.0.0 on NFS ASM <a href="https://github.com/biemond/biemond-oradb-vagrant-19.3-ASM-puppet4_3">ASM puppet 4 vagrant box</a></li>
+<li>CentOS 7.3 vagrant box with Oracle Database 18.0.0.0 with pluggable databases <a href="biemond-oradb-vagrant-18.3-CDB-puppet4_3">18.3 pluggable db puppet 4 vagrant box</a></li>
+<li>CentOS 7.3 vagrant box with Oracle Database 18.0.0.0 on NFS ASM <a href="https://github.com/biemond/biemond-oradb-vagrant-18.3-ASM-puppet4_3">ASM puppet 4 vagrant box</a></li>
+<li>CentOS 7.3 vagrant box with Oracle Database 12.2.0.1 with pluggable databases <a href="https://github.com/biemond/biemond-oradb-vagrant-12.2-CDB-puppet4_3">12c pluggable db puppet 4 vagrant box</a></li>
+<li>Docker image of Oracle Database 12.1 SE <a href="https://github.com/biemond/docker-database-puppet">Docker Oracle Database 12.1.0.1</a></li>
+<li>CentOS 7.2 vagrant box with Oracle Database 12.1 and Enterprise Manager 13.2.0.0 <a href="https://github.com/biemond/biemond-em-13.2-puppet4_3">Enterprise puppet 4 vagrant box</a></li>
+<li>CentOS 6.7 vagrant box with Oracle Database 12.1 and Enterprise Manager 12.1.0.5 <a href="https://github.com/biemond/biemond-em-12c-puppet4_3">Enterprise puppet 4 vagrant box</a></li>
+<li>CentOS 7.3 vagrant box with Oracle Database 18.0.0.0 (18.3) on NFS ASM <a href="https://github.com/biemond/biemond-oradb-vagrant-18.3-ASM-puppet4_3">ASM puppet 4 vagrant box</a></li>
+<li>CentOS 7.3 vagrant box with Oracle Database 12.2.0.1 on NFS ASM <a href="https://github.com/biemond/biemond-oradb-vagrant-12.2-ASM-puppet4_3">ASM puppet 4 vagrant box</a></li>
+<li>CentOS 7.2 vagrant box with Oracle Database 12.1.0.2 on NFS ASM <a href="https://github.com/biemond/biemond-oradb-vagrant-12.1-ASM-puppet4_3">ASM puppet 4 vagrant box</a></li>
+<li>CentOS 6.6 vagrant box with Oracle Database 11.2.0.4 on NFS ASM <a href="https://github.com/biemond/biemond-oradb-vagrant-11.2-ASM-puppet4_3">ASM puppet 4 vagrant box</a></li>
+<li>CentOS 6.6 vagrant box with Oracle Database 12.1.0.2 with pluggable databases <a href="https://github.com/biemond/biemond-oradb-vagrant-12.1-CDB-puppet4_3">12c pluggable db puppet 4 vagrant box</a></li>
+<li>CentOS 6.5 vagrant box with Oracle Database 11.2.0.4 and GoldenGate 12.1.2 <a href="https://github.com/biemond/vagrant-wls12.1.2-coherence-goldengate">coherence goldengate vagrant box</a></li>
+</ul>
+<p>Should work for Puppet &gt;=  4.0</p>
+<h2 id="Oracle_Database_Features">Oracle Database Features</h2>
+<ul>
+<li>Oracle Grid 11.2.0.4, 12.1.0.1, 12.1.0.2, 12.2.0.1, 18.0.0.0, 19.0.0.0 Linux / Solaris installation</li>
+<li>Oracle Database 12.1.0.1, 12.1.0.2, 12.2.0.1, 18.0.0.0, 19.0.0.0  Linux / Solaris installation</li>
+<li>Oracle Database 11.2.0.1, 11.2.0.3, 11.2.0.4 Linux / Solaris installation</li>
+<li>Oracle Database Instance 11.2, 12.1, 12.2, 18.3, 19.3 with pluggable database or provide your own db template</li>
+<li>Oracle Database Client 19.0.0.0, 18.0.0.0, 12.2.0.1, 12.1.0.1, 12.1.0.2, 11.2.0.4, 11.2.0.1 Linux / Solaris installation</li>
+<li>Oracle Database Net configuration</li>
+<li>Oracle Database Listener</li>
+<li>Tnsnames entry</li>
+<li>Listener entry in tnsnames.ora</li>
+<li>Oracle ASM</li>
+<li>Oracle RAC</li>
+<li>OPatch upgrade</li>
+<li>Apply OPatch also for clusterware</li>
+<li>Create database instances, also based on your own template or seeded template</li>
+<li>Stop/Start database instances with db_control puppet resource type</li>
+</ul>
+<h2 id="Enterprise_Manager">Enterprise Manager</h2>
+<ul>
+<li>Enterprise Manager Server 13.2.0.0, 12.1.0.4, 12.1.0.5, 13 &amp; 12c cloud installation / configuration</li>
+<li>Agent installation via AgentPull.sh &amp; AgentDeploy.sh</li>
+</ul>
+<h2 id="GoldenGate">GoldenGate</h2>
+<ul>
+<li>GoldenGate 12.3.0, 12.2.1, 12.1.2, 11.2.1</li>
+</ul>
+<h2 id="Repository_Creation_Utility__RCU_">Repository Creation Utility (RCU)</h2>
+<ul>
+<li>Installs RCU repositoy for Oracle SOA Suite / Webcenter ( 11.1.1.6.0 and 11.1.1.7.0 ) / Oracle Identity Management ( 11.1.2.1 )</li>
+</ul>
+<h2 id="Oracle_RAC">Oracle RAC</h2>
+<p>In combination with the <a href="https://forge.puppetlabs.com/hajee/ora_rac">ora_rac</a> module of Bert Hajee (<a href="https://forge.puppetlabs.com/hajee/ora_rac">https://forge.puppetlabs.com/hajee/ora_rac</a>)</p>
+<h2 id="Oracle_Database_resource_types">Oracle Database resource types</h2>
+<ul>
+<li>db_control, start stop or a restart a database instance also used by dbactions manifest.pp</li>
+<li>db_opatch, used by the opatch.pp manifest</li>
+<li>db_rcu, used by the rcu.pp manifest</li>
+<li>db_listener, start stop or a restart the oracle listener ( supports refreshonly )</li>
+</ul>
+<p>In combination with the <a href="http://forge.puppetlabs.com/hajee/oracle">oracle</a> module of Bert Hajee (<a href="http://forge.puppetlabs.com/hajee/oracle">http://forge.puppetlabs.com/hajee/oracle</a>) you can also create</p>
+<ul>
+<li>create a tablespace</li>
+<li>create a user with the required grants and quota's</li>
+<li>create one or more roles</li>
+<li>create one or more services</li>
+<li>change a database init parameter (Memory or SPFILE)</li>
+</ul>
+<p>Some manifests like installdb.pp, opatch.pp or rcusoa.pp supports an alternative mountpoint for the big oracle files.
+When not provided it uses the files location of the oradb puppet module
+else you can use $puppet_download_mnt_point =&gt; &quot;/mnt&quot; or &quot;oradb/&quot; or &quot;xxxx/&quot;</p>
+<h2 id="Oracle_Big_files_and_alternate_download_location">Oracle Big files and alternate download location</h2>
+<p>Some manifests like oradb:installdb, opatch or rcu supports an alternative mountpoint for the big oracle setup/install files.
+When not provided it uses the files folder located in the orawls puppet module
+else you can use $source =&gt;</p>
+<ul>
+<li>&quot;/mnt&quot;</li>
+<li>&quot;/vagrant&quot;</li>
+<li>&quot;oradb/&quot; (default)</li>
+</ul>
+<p>when the files are also locally accessible then you can also set $remote_file =&gt; false this will not move the files to the download folder, just extract or install</p>
+<h2 id="Virtualbox_5___BCA_Operation_failed">Virtualbox 5 &amp; BCA Operation failed</h2>
 <p>You can get this 12c error BCA Operation failed when you use Virtualbox 5</p>
-
-<p>There is an issue related with this - <a
-href="https://forums.virtualbox.org/viewtopic.php?f=8&t=76375">forums.virtualbox.org/viewtopic.php?f=8&t=76375</a></p>
-
-<p>The workaround seems to be here - <a
-href="https://www.virtualbox.org/ticket/14427">www.virtualbox.org/ticket/14427</a></p>
-
-<p>But for the purposes of doing an automatic installation is not a good
-workaround, so I would suggest is someone faces the same problem just
-downgrade to virtualbox 4 the last release until that ticket is closed</p>
-
-<h2 id="label-Installation-2C+Disk+or+memory+issues">Installation, Disk or memory issues</h2>
-
+<p>There is an issue related with this</p>
+<ul>
+<li><a href="https://forums.virtualbox.org/viewtopic.php?f=8&amp;amp;t=76375">https://forums.virtualbox.org/viewtopic.php?f=8&amp;amp;t=76375</a></li>
+</ul>
+<p>The workaround seems to be here</p>
+<ul>
+<li><a href="https://www.virtualbox.org/ticket/14427">https://www.virtualbox.org/ticket/14427</a></li>
+</ul>
+<p>But for the purposes of doing an automatic installation is not a good workaround, so I would suggest is someone faces the same problem just downgrade to virtualbox 4 the last release until that ticket is closed</p>
+<h2 id="Installation__Disk_or_memory_issues">Installation, Disk or memory issues</h2>
 <pre class="code ruby"><code class="ruby"># hiera
 hosts:
   &#39;emdb.example.com&#39;:
@@ -274,19 +204,14 @@ mount { &#39;/dev/shm&#39;:
   device      =&gt; &#39;tmpfs&#39;,
   fstype      =&gt; &#39;tmpfs&#39;,
   options     =&gt; &#39;size=3500m&#39;,
-}</code></pre>
-
-<p>see this chapter “Linux kernel, ulimits and required packages” for more
-important information</p>
-
-<h2 id="label-Linux+kernel-2C+ulimits+and+required+packages">Linux kernel, ulimits and required packages</h2>
-
+}
+</code></pre>
+<p>see this chapter &quot;Linux kernel, ulimits and required packages&quot; for more important information</p>
+<h2 id="Linux_kernel__ulimits_and_required_packages">Linux kernel, ulimits and required packages</h2>
 <p>install the following module to set the database kernel parameters
 <em>puppet module install fiddyspence-sysctl</em></p>
-
 <p>install the following module to set the database user limits parameters
 <em>puppet module install erwbgy-limits</em></p>
-
 <pre class="code ruby"><code class="ruby">   $all_groups = [&#39;oinstall&#39;,&#39;dba&#39; ,&#39;oper&#39;]
 
    group { $all_groups :
@@ -341,10 +266,9 @@ important information</p>
 
    package { $install:
      ensure  =&gt; present,
-   }</code></pre>
-
-<h2 id="label-Database+install">Database install</h2>
-
+   }
+</code></pre>
+<h2 id="Database_install">Database install</h2>
 <pre class="code ruby"><code class="ruby">$puppet_download_mnt_point = &quot;oradb/&quot;
 
 oradb::installdb{ &#39;12.2.0.1_Linux-x86-64&#39;:
@@ -377,11 +301,9 @@ oradb::installdb{ &#39;12.1.0.2_Linux-x86-64&#39;:
   download_dir              =&gt; &#39;/data/install&#39;,
   zip_extract               =&gt; true,
   puppet_download_mnt_point =&gt; $puppet_download_mnt_point,
-}</code></pre>
-
-<p>or with zip_extract ( does not download or extract , software is in
-/install/linuxamd64_12c_database )</p>
-
+}
+</code></pre>
+<p>or with zip_extract ( does not download or extract , software is in /install/linuxamd64_12c_database )</p>
 <pre class="code ruby"><code class="ruby">oradb::installdb{ &#39;12.1.0.1_Linux-x86-64&#39;:
   version                 =&gt; &#39;12.1.0.1&#39;,
   file                    =&gt; &#39;linuxamd64_12c_database&#39;,
@@ -395,10 +317,9 @@ oradb::installdb{ &#39;12.1.0.2_Linux-x86-64&#39;:
   group_oper              =&gt; &#39;oper&#39;,
   download_dir            =&gt; &#39;/install&#39;,
   zip_extract             =&gt; false,
-}</code></pre>
-
+}
+</code></pre>
 <p>or</p>
-
 <pre class="code ruby"><code class="ruby">oradb::installdb{ &#39;112040_Linux-x86-64&#39;:
   version                   =&gt; &#39;11.2.0.4&#39;,
   file                      =&gt; &#39;p13390677_112040_Linux-x86-64&#39;,
@@ -414,10 +335,9 @@ oradb::installdb{ &#39;12.1.0.2_Linux-x86-64&#39;:
   download_dir              =&gt; &#39;/install&#39;,
   zip_extract               =&gt; true,
   puppet_download_mnt_point =&gt; $puppet_download_mnt_point,
-}</code></pre>
-
+}
+</code></pre>
 <p>or</p>
-
 <pre class="code ruby"><code class="ruby">oradb::installdb{ &#39;112030_Linux-x86-64&#39;:
   version                   =&gt; &#39;11.2.0.3&#39;,
   file                      =&gt; &#39;p10404530_112030_Linux-x86-64&#39;,
@@ -431,10 +351,9 @@ oradb::installdb{ &#39;12.1.0.2_Linux-x86-64&#39;:
   download_dir              =&gt; &#39;/install&#39;,
   zip_extract               =&gt; true,
   puppet_download_mnt_point =&gt; $puppet_download_mnt_point,
-}</code></pre>
-
+}
+</code></pre>
 <p>or</p>
-
 <pre class="code ruby"><code class="ruby">oradb::installdb{ &#39;112010_Linux-x86-64&#39;:
   version       =&gt; &#39;11.2.0.1&#39;,
   file          =&gt; &#39;linux.x64_11gR2_database&#39;,
@@ -447,16 +366,11 @@ oradb::installdb{ &#39;12.1.0.2_Linux-x86-64&#39;:
   group_oper    =&gt; &#39;oper&#39;,
   download_dir  =&gt; &#39;/install&#39;,
   zip_extract   =&gt; true,
- }</code></pre>
-
-<h2 id="label-Patching">Patching</h2>
-
-<h3 id="label-Opatchupgrade">Opatchupgrade</h3>
-
-<p>For opatchupgrade you need to provide the Oracle support csi_number and
-supportId and need to be online. Or leave them empty but it needs the
-Expect rpm to emulate OCM</p>
-
+ }
+</code></pre>
+<h2 id="Patching">Patching</h2>
+<h3 id="Opatchupgrade">Opatchupgrade</h3>
+<p>For opatchupgrade you need to provide the Oracle support csi_number and supportId and need to be online. Or leave them empty but it needs the Expect rpm to emulate OCM</p>
 <pre class="code ruby"><code class="ruby"># use this on a Grid or Database home
 oradb::opatchupgrade{&#39;112000_opatch_upgrade&#39;:
   oracle_home               =&gt; &#39;/oracle/product/11.2/db&#39;,
@@ -484,10 +398,9 @@ oradb::opatchupgrade{&#39;122000_opatch_upgrade_db&#39;:
   download_dir              =&gt; lookup(&#39;oracle_download_dir&#39;),
   puppet_download_mnt_point =&gt; lookup(&#39;oracle_source&#39;),
   require                   =&gt; Oradb::Installdb[&#39;db_linux-x64&#39;],
-}</code></pre>
-
-<h3 id="label-Opatch">Opatch</h3>
-
+}
+</code></pre>
+<h3 id="Opatch">Opatch</h3>
 <pre class="code ruby"><code class="ruby"># october 2014 11.2.0.4.4 patch
 oradb::opatch{&#39;19121551_db_patch&#39;:
   ensure                    =&gt; &#39;present&#39;,
@@ -500,13 +413,10 @@ oradb::opatch{&#39;19121551_db_patch&#39;:
   ocmrf                     =&gt; true,
   require                   =&gt; Oradb::Opatchupgrade[&#39;112000_opatch_upgrade_db&#39;],
   puppet_download_mnt_point =&gt; lookup(&#39;oracle_source&#39;),
-}</code></pre>
-
-<h3 id="label-Clusterware+aka+opatch+auto">Clusterware aka opatch auto</h3>
-
-<p>to use the new opatchauto utility(12.1) instead of opatch auto(11.2) use
-this parameter use_opatchauto_utility =&gt; true</p>
-
+}
+</code></pre>
+<h3 id="Clusterware_aka_opatch_auto">Clusterware aka opatch auto</h3>
+<p>to use the new opatchauto utility(12.1) instead of opatch auto(11.2) use this parameter use_opatchauto_utility =&gt; true</p>
 <pre class="code ruby"><code class="ruby">oradb::opatch{&#39;21523260_grid_patch&#39;:
   ensure                    =&gt; &#39;present&#39;,
   oracle_product_home       =&gt; lookup(&#39;grid_home_dir&#39;),
@@ -521,10 +431,9 @@ this parameter use_opatchauto_utility =&gt; true</p>
   ocmrf                     =&gt; true,
   puppet_download_mnt_point =&gt; lookup(&#39;oracle_source&#39;),
   require                   =&gt; Oradb::Opatchupgrade[&#39;121000_opatch_upgrade_asm&#39;],
-}</code></pre>
-
-<h3 id="label-The+old+way+-2811g-29">The old way (11g)</h3>
-
+}
+</code></pre>
+<h3 id="The_old_way__11g_">The old way (11g)</h3>
 <pre class="code ruby"><code class="ruby">oradb::opatch{&#39;18706472_grid_patch&#39;:
   ensure                    =&gt; &#39;present&#39;,
   oracle_product_home       =&gt; lookup(&#39;grid_home_dir&#39;),
@@ -592,10 +501,9 @@ oradb::opatch{&#39;19791420_db_patch&#39;:
   ocmrf                     =&gt; true,
   require                   =&gt; Oradb::Opatch[&#39;19121551_db_patch&#39;],
   puppet_download_mnt_point =&gt; lookup(&#39;oracle_source&#39;),
-}</code></pre>
-
-<h2 id="label-Oracle+net">Oracle net</h2>
-
+}
+</code></pre>
+<h2 id="Oracle_net">Oracle net</h2>
 <pre class="code ruby"><code class="ruby">oradb::net{ &#39;config net8&#39;:
   oracle_home   =&gt; &#39;/oracle/product/11.2/db&#39;,
   version       =&gt; &#39;11.2&#39; or &quot;12.1&quot;,
@@ -604,10 +512,9 @@ oradb::opatch{&#39;19791420_db_patch&#39;:
   download_dir  =&gt; &#39;/install&#39;,
   db_port       =&gt; &#39;1521&#39;, #optional
   require       =&gt; Oradb::Opatch[&#39;14727310_db_patch&#39;],
-}</code></pre>
-
-<h2 id="label-Listener">Listener</h2>
-
+}
+</code></pre>
+<h2 id="Listener">Listener</h2>
 <pre class="code ruby"><code class="ruby">db_listener{ &#39;startlistener&#39;:
   ensure          =&gt; &#39;running&#39;,  # running|start|abort|stop
   oracle_base_dir =&gt; &#39;/oracle&#39;,
@@ -635,10 +542,9 @@ oradb::listener{&#39;start listener&#39;:
   user          =&gt; &#39;oracle&#39;,
   group         =&gt; &#39;dba&#39;,
   listener_name =&gt; &#39;listener&#39; # which is the default and optional
-}</code></pre>
-
-<h2 id="label-Database+instance">Database instance</h2>
-
+}
+</code></pre>
+<h2 id="Database_instance">Database instance</h2>
 <pre class="code ruby"><code class="ruby">oradb::database{ &#39;testDb_Create&#39;:
   oracle_base               =&gt; &#39;/oracle&#39;,
   oracle_home               =&gt; &#39;/oracle/product/11.2/db&#39;,
@@ -665,30 +571,20 @@ oradb::listener{&#39;start listener&#39;:
   database_type             =&gt; &quot;MULTIPURPOSE&quot;,
   em_configuration          =&gt; &quot;NONE&quot;,
   require                   =&gt; Oradb::Listener[&#39;start listener&#39;],
-}</code></pre>
-
-<h3 id="label-template+-28not+seeded-29">template (not seeded)</h3>
-
+}
+</code></pre>
+<h3 id="template__not_seeded_">template (not seeded)</h3>
 <p>based on your own dbt template ( not seeded )</p>
-
-<p>The template must be have the following extension dbt.erb like
-dbtemplate_12.1.dbt.erb, use puppet_download_mnt_point parameter for the
-template location or add your template to the template dir of the oradb
-module - Click here for an <a
-href="https://github.com/biemond/biemond-oradb/blob/puppet4_3_data/templates/dbtemplate_12.2.dbt.erb">12.2
-db instance template example</a> - Click here for an [12.1 db instance
-template example](<a
-href="https://github.com/biemond/biemond-oradb/blob">github.com/biemond/biemond-oradb/blob</a>/
-puppet4_3_data/templates/dbtemplate_12.1.dbt.erb) - Click here for an <a
-href="https://github.com/biemond/biemond-oradb/blob/puppet4_3_data/templates/dbtemplate_12.1_vars.dbt.erb">12.1
-db instance variables template example</a> - Click here for an <a
-href="https://github.com/biemond/biemond-oradb/blob/puppet4_3_data/templates/dbtemplate_12.1_asm.dbt.erb">12.1
-db asm instance template example</a> - Click here for an <a
-href="https://github.com/biemond/biemond-oradb/blob/puppet4_3_data/templates/dbtemplate_11gR2_asm.dbt.erb">11.2
-db asm instance template example</a></p>
-
+<p>The template must be have the following extension dbt.erb like dbtemplate_12.1.dbt.erb, use puppet_download_mnt_point parameter for the template location or add your template to the template dir of the oradb module</p>
+<ul>
+<li>Click here for an <a href="https://github.com/biemond/biemond-oradb/blob/puppet4_3_data/templates/dbtemplate_12.2.dbt.erb">12.2 db instance template example</a></li>
+<li>Click here for an [12.1 db instance template example](<a href="https://github.com/biemond/biemond-oradb/blob/">https://github.com/biemond/biemond-oradb/blob/</a>
+puppet4_3_data/templates/dbtemplate_12.1.dbt.erb)</li>
+<li>Click here for an <a href="https://github.com/biemond/biemond-oradb/blob/puppet4_3_data/templates/dbtemplate_12.1_vars.dbt.erb">12.1 db instance variables template example</a></li>
+<li>Click here for an <a href="https://github.com/biemond/biemond-oradb/blob/puppet4_3_data/templates/dbtemplate_12.1_asm.dbt.erb">12.1 db asm instance template example</a></li>
+<li>Click here for an <a href="https://github.com/biemond/biemond-oradb/blob/puppet4_3_data/templates/dbtemplate_11gR2_asm.dbt.erb">11.2 db asm instance template example</a></li>
+</ul>
 <p>with a template of the oradb module</p>
-
 <pre class="code ruby"><code class="ruby">oradb::database{ &#39;testDb_Create&#39;:
   oracle_base               =&gt; &#39;/oracle&#39;,
   oracle_home               =&gt; &#39;/oracle/product/12.1/db&#39;,
@@ -711,22 +607,16 @@ db asm instance template example</a></p>
   memory_percentage         =&gt; 40,
   memory_total              =&gt; 800,
   require                   =&gt; Oradb::Listener[&#39;start listener&#39;],
-}</code></pre>
-
+}
+</code></pre>
 <p>or your own template on your own location</p>
-
 <pre class="code ruby"><code class="ruby">  template                   =&gt; &#39;my_dbtemplate_11gR2_asm&#39;,
-  puppet_download_mnt_point  =&gt; &#39;/vagrant&#39;, # &#39;oradb&#39; etc</code></pre>
-
-<h3 id="label-seeded+template">seeded template</h3>
-
+  puppet_download_mnt_point  =&gt; &#39;/vagrant&#39;, # &#39;oradb&#39; etc
+</code></pre>
+<h3 id="seeded_template">seeded template</h3>
 <p>based on a seeded dbc template</p>
-
 <p>use existing or copy all files to $ORACLE_HOME/assistants/dbca/templates</p>
-
-<p>The template must be have the following extension dbc like
-General_Purpose.dbc</p>
-
+<p>The template must be have the following extension dbc like General_Purpose.dbc</p>
 <pre class="code ruby"><code class="ruby">oradb::database{ &#39;testDb_Create&#39;:
   oracle_base               =&gt; &#39;/oracle&#39;,
   oracle_home               =&gt; &#39;/oracle/product/12.1/db&#39;,
@@ -748,10 +638,9 @@ General_Purpose.dbc</p>
   memory_percentage         =&gt; 40,
   memory_total              =&gt; 800,
   require                   =&gt; Oradb::Listener[&#39;start listener&#39;],
-}</code></pre>
-
-<h3 id="label-12c+container+and+pluggable+databases">12c container and pluggable databases</h3>
-
+}
+</code></pre>
+<h3 id="12c_container_and_pluggable_databases">12c container and pluggable databases</h3>
 <pre class="code ruby"><code class="ruby">oradb::database{ &#39;oraDb&#39;:
   oracle_base               =&gt; &#39;/oracle&#39;,
   oracle_home               =&gt; &#39;/oracle/product/12.1/db&#39;,
@@ -805,10 +694,9 @@ oradb::database_pluggable{&#39;pdb1&#39;:
   pdb_name                 =&gt; &#39;pdb1&#39;,
   pdb_datafile_destination =&gt; &quot;/oracle/oradata/orcl/pdb1&quot;,
   log_output               =&gt; true,
-}</code></pre>
-
-<h3 id="label-12c+ASM">12c ASM</h3>
-
+}
+</code></pre>
+<h3 id="12c_ASM">12c ASM</h3>
 <pre class="code ruby"><code class="ruby">oradb::database{ &#39;oraDb&#39;:
   oracle_base               =&gt; lookup(&#39;oracle_base_dir&#39;),
   oracle_home               =&gt; lookup(&#39;oracle_home_dir&#39;),
@@ -838,10 +726,9 @@ oradb::database_pluggable{&#39;pdb1&#39;:
   recovery_area_destination =&gt; &#39;+RECO&#39;,
   puppet_download_mnt_point =&gt; &#39;oradb/&#39;,
   require                   =&gt;  Ora_asm_diskgroup[&#39;RECO@+ASM&#39;],
-}</code></pre>
-
+}
+</code></pre>
 <p>or delete a database</p>
-
 <pre class="code ruby"><code class="ruby">oradb::database{ &#39;testDb_Delete&#39;:
   oracle_base             =&gt; &#39;/oracle&#39;,
   oracle_home             =&gt; &#39;/oracle/product/11.2/db&#39;,
@@ -852,10 +739,9 @@ oradb::database_pluggable{&#39;pdb1&#39;:
   db_name                 =&gt; &#39;test&#39;,
   sys_password            =&gt; &#39;Welcome01&#39;,
   require                 =&gt; Oradb::Dbactions[&#39;start testDb&#39;],
-}</code></pre>
-
-<h2 id="label-Database+instance+actions">Database instance actions</h2>
-
+}
+</code></pre>
+<h2 id="Database_instance_actions">Database instance actions</h2>
 <pre class="code ruby"><code class="ruby">db_control{&#39;emrepos start&#39;:
   ensure                  =&gt; &#39;running&#39;, #running|start|abort|stop
   instance_name           =&gt; &#39;test&#39;,
@@ -935,10 +821,9 @@ oradb::autostartdatabase{ &#39;autostart oracle&#39;:
   db_name                 =&gt; &#39;test&#39;,
   service_name            =&gt; &#39;dbora&#39;,
   require                 =&gt; Oradb::Dbactions[&#39;start testDb&#39;],
-}</code></pre>
-
-<h2 id="label-Tnsnames">Tnsnames</h2>
-
+}
+</code></pre>
+<h2 id="Tnsnames">Tnsnames</h2>
 <pre class="code ruby"><code class="ruby">oradb::tnsnames{&#39;orcl&#39;:
   oracle_home          =&gt; &#39;/oracle/product/11.2/db&#39;,
   user                 =&gt; &#39;oracle&#39;,
@@ -965,10 +850,9 @@ oradb::tnsnames{&#39;testlistener&#39;:
   group              =&gt; &#39;dba&#39;,
   server             =&gt; { myserver =&gt; { host =&gt; &#39;soadb.example.nl&#39;, port =&gt; &#39;1521&#39;, protocol =&gt; &#39;TCP&#39; }},
   require            =&gt; Oradb::Dbactions[&#39;start oraDb&#39;],
-}</code></pre>
-
-<h2 id="label-Grid+install+with+ASM">Grid install with ASM</h2>
-
+}
+</code></pre>
+<h2 id="Grid_install_with_ASM">Grid install with ASM</h2>
 <pre class="code ruby"><code class="ruby">  $all_groups = [&#39;oinstall&#39;,&#39;dba&#39; ,&#39;oper&#39;,&#39;asmdba&#39;,&#39;asmadmin&#39;,&#39;asmoper&#39;]
 
   group { $all_groups :
@@ -1328,10 +1212,9 @@ oradb::tnsnames{&#39;testlistener&#39;:
     recovery_area_destination =&gt; &#39;+RECO&#39;,
     puppet_download_mnt_point =&gt; &#39;oradb/&#39;,
     require                   =&gt;  Ora_asm_diskgroup[&#39;RECO@+ASM&#39;],
-  }</code></pre>
-
-<h2 id="label-Oracle+Database+Client">Oracle Database Client</h2>
-
+  }
+</code></pre>
+<h2 id="Oracle_Database_Client">Oracle Database Client</h2>
 <pre class="code ruby"><code class="ruby">oradb::client{ &#39;12.2.0.1_Linux-x86-64&#39;:
   version                   =&gt; &#39;12.2.0.1&#39;,
   file                      =&gt; &#39;V839967-01.zip&#39;,
@@ -1340,10 +1223,9 @@ oradb::tnsnames{&#39;testlistener&#39;:
   remote_file               =&gt; false,
   log_output                =&gt; true,
   puppet_download_mnt_point =&gt; lookup(&#39;oracle_source&#39;),
-}</code></pre>
-
+}
+</code></pre>
 <p>or</p>
-
 <pre class="code ruby"><code class="ruby">oradb::client{ &#39;12.1.0.1_Linux-x86-64&#39;:
   version                   =&gt; &#39;12.1.0.1&#39;,
   file                      =&gt; &#39;linuxamd64_12c_client.zip&#39;,
@@ -1357,10 +1239,9 @@ oradb::tnsnames{&#39;testlistener&#39;:
   remote_file               =&gt; true,
   puppet_download_mnt_point =&gt; &quot;oradb/&quot;,
   logoutput                 =&gt; true,
-}</code></pre>
-
+}
+</code></pre>
 <p>or</p>
-
 <pre class="code ruby"><code class="ruby">oradb::client{ &#39;11.2.0.1_Linux-x86-64&#39;:
   version                   =&gt; &#39;11.2.0.1&#39;,
   file                      =&gt; &#39;linux.x64_11gR2_client.zip&#39;,
@@ -1374,10 +1255,9 @@ oradb::tnsnames{&#39;testlistener&#39;:
   remote_file               =&gt; false,
   puppet_download_mnt_point =&gt; &quot;/software&quot;,
   logoutput                 =&gt; true,
-}</code></pre>
-
-<h2 id="label-Enterprise+Manager">Enterprise Manager</h2>
-
+}
+</code></pre>
+<h2 id="Enterprise_Manager">Enterprise Manager</h2>
 <pre class="code ruby"><code class="ruby">oradb::installem{ &#39;em12104&#39;:
   version                     =&gt; &#39;12.1.0.4&#39;,
   file                        =&gt; &#39;em12104_linux64&#39;,
@@ -1489,10 +1369,9 @@ oradb::installem_agent{ &#39;em12104_agent2&#39;:
   group                       =&gt; &#39;dba&#39;,
   download_dir                =&gt; &#39;/var/tmp/install&#39;,
   log_output                  =&gt; true,
-}</code></pre>
-
-<h2 id="label-Oracle+GoldenGate+12.1.2+and+11.2.1">Oracle GoldenGate 12.1.2 and 11.2.1</h2>
-
+}
+</code></pre>
+<h2 id="Oracle_GoldenGate_12_1_2_and_11_2_1">Oracle GoldenGate 12.1.2 and 11.2.1</h2>
 <pre class="code ruby"><code class="ruby">  $groups = [&#39;oinstall&#39;,&#39;dba&#39;]
 
   group { $groups :
@@ -1561,16 +1440,17 @@ oradb::installem_agent{ &#39;em12104_agent2&#39;:
     download_dir              =&gt; &#39;/install&#39;,
     puppet_download_mnt_point =&gt; lookup(&#39;oracle_source&#39;),
     require                   =&gt; File[&quot;/oracle/product/11.2.1&quot;],
-  }</code></pre>
-
-<h2 id="label-Oracle+SOA+Suite+Repository+Creation+Utility+-28RCU-29">Oracle SOA Suite Repository Creation Utility (RCU)</h2>
-
-<p>product = - soasuite - webcenter - all</p>
-
+  }
+</code></pre>
+<h2 id="Oracle_SOA_Suite_Repository_Creation_Utility__RCU_">Oracle SOA Suite Repository Creation Utility (RCU)</h2>
+<p>product =</p>
+<ul>
+<li>soasuite</li>
+<li>webcenter</li>
+<li>all</li>
+</ul>
 <p>RCU examples</p>
-
 <p>soa suite repository</p>
-
 <pre class="code ruby"><code class="ruby">oradb::rcu{&#39;DEV_PS6&#39;:
   rcu_file       =&gt; &#39;ofm_rcu_linux_11.1.1.7.0_32_disk1_1of1.zip&#39;,
   product        =&gt; &#39;soasuite&#39;,
@@ -1585,10 +1465,9 @@ oradb::installem_agent{ &#39;em12104_agent2&#39;:
   sys_password   =&gt; &#39;Welcome01&#39;,
   schema_prefix  =&gt; &#39;DEV&#39;,
   repos_password =&gt; &#39;Welcome02&#39;,
-}</code></pre>
-
+}
+</code></pre>
 <p>webcenter repository with a fixed temp tablespace</p>
-
 <pre class="code ruby"><code class="ruby">oradb::rcu{&#39;DEV2_PS6&#39;:
   rcu_file          =&gt; &#39;ofm_rcu_linux_11.1.1.7.0_32_disk1_1of1.zip&#39;,
   product           =&gt; &#39;webcenter&#39;,
@@ -1604,10 +1483,9 @@ oradb::installem_agent{ &#39;em12104_agent2&#39;:
   schema_prefix     =&gt; &#39;DEV&#39;,
   temp_tablespace   =&gt; &#39;TEMP&#39;,
   repos_password    =&gt; &#39;Welcome02&#39;,
-}</code></pre>
-
+}
+</code></pre>
 <p>delete a repository</p>
-
 <pre class="code ruby"><code class="ruby">oradb::rcu{&#39;Delete_DEV3_PS5&#39;:
   rcu_file          =&gt; &#39;ofm_rcu_linux_11.1.1.6.0_disk1_1of1.zip&#39;,
   product           =&gt; &#39;soasuite&#39;,
@@ -1622,10 +1500,9 @@ oradb::installem_agent{ &#39;em12104_agent2&#39;:
   sys_password      =&gt; &#39;Welcome01&#39;,
   schema_prefix     =&gt; &#39;DEV3&#39;,
   repos_password    =&gt; &#39;Welcome02&#39;,
-}</code></pre>
-
+}
+</code></pre>
 <p>OIM, OAM repository, OIM needs an Oracle Enterprise Edition database</p>
-
 <pre class="code ruby"><code class="ruby">oradb::rcu{&#39;DEV_1112&#39;:
   rcu_file                  =&gt; &#39;V37476-01.zip&#39;,
   product                   =&gt; &#39;oim&#39;,
@@ -1643,10 +1520,9 @@ oradb::installem_agent{ &#39;em12104_agent2&#39;:
   puppet_download_mnt_point =&gt; $puppet_download_mnt_point,
   logoutput                 =&gt; true,
   require                   =&gt; Oradb::Dbactions[&#39;start oimDb&#39;],
- }</code></pre>
-
-<h2 id="label-Solaris+10+kernel-2C+ulimits+and+required+packages">Solaris 10 kernel, ulimits and required packages</h2>
-
+ }
+</code></pre>
+<h2 id="Solaris_10_kernel__ulimits_and_required_packages">Solaris 10 kernel, ulimits and required packages</h2>
 <pre class="code ruby"><code class="ruby">exec { &quot;create /cdrom/unnamed_cdrom&quot;:
   command =&gt; &quot;/usr/bin/mkdir -p /cdrom/unnamed_cdrom&quot;,
   creates =&gt; &quot;/cdrom/unnamed_cdrom&quot;,
@@ -1803,10 +1679,9 @@ exec { &quot;ulimit -H&quot;:
   command =&gt; &quot;ulimit -H -n 65536&quot;,
   require =&gt; Exec[&quot;ulimit -S&quot;],
   path    =&gt; $execPath,
-}</code></pre>
-
-<h2 id="label-Solaris+11+kernel-2C+ulimits+and+required+packages">Solaris 11 kernel, ulimits and required packages</h2>
-
+}
+</code></pre>
+<h2 id="Solaris_11_kernel__ulimits_and_required_packages">Solaris 11 kernel, ulimits and required packages</h2>
 <pre class="code ruby"><code class="ruby">package { [&#39;shell/ksh&#39;, &#39;developer/assembler&#39;]:
   ensure =&gt; present,
 }
@@ -1912,8 +1787,7 @@ exec { &quot;ulimit -S&quot;:
 exec { &quot;ulimit -H&quot;:
   command =&gt; &quot;ulimit -H -n 65536&quot;,
   path    =&gt; $execPath,
-}</code></pre>
-</div></div>
+}</code></pre></div></div>
 
       <div id="footer">
      Generated by <a href="http://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>.

@@ -6,15 +6,15 @@
 <title>
   Defined Type: oradb::installem
   
-    &mdash; Documentation by YARD 0.9.16
+    &mdash; Documentation by YARD 0.9.49
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" charset="utf-8" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" charset="utf-8" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
-<script type="text/javascript" charset="utf-8">
+<script type="text/javascript">
   pathId = "puppet_defined_types::oradb::installem";
   relpath = '../';
 </script>
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../puppet_defined_type_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -72,24 +74,20 @@
 <h2>Overview</h2>
 <div class="docstring">
   <div class="discussion">
-    
-<p>installem</p>
-
+    <p>installem</p>
 <p>install enterprise manager</p>
-
   </div>
 </div>
+
 
 
 <div class="tags">
   
   <div class="examples">
-    <p class="tag_title">Examples:</p>
+    <h4 class="tag_title">Examples:</h4>
     
       
-        <p class="example_title"><div class='inline'>
-<p>install EM</p>
-</div></p>
+        <h5 class="example_title"><div class='inline'><p>install EM</p></div></h5>
       
       <pre class="example code"><code>
 oradb::installem{ &#39;em12104&#39;:
@@ -133,9 +131,7 @@ oradb::installem{ &#39;em12104&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>Oracle installation version</p>
-</div>
+        <div class='inline'><p>Oracle installation version</p></div>
       
     </li>
   
@@ -144,58 +140,20 @@ oradb::installem{ &#39;em12104&#39;:
         <span class='name'>file</span>
       
       
-        <span class='type'>(<tt>String</tt>)</span>
+        <span class='type'>(<tt>Optional[Strin]</tt>)</span>
       
       
         <em class="default">(defaults to: <tt>undef</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>filename of the installation software</p>
-</div>
+        <div class='inline'><p>filename of the installation software</p></div>
       
     </li>
   
     <li>
       
         <span class='name'>oracle_base_dir</span>
-      
-      
-        <span class='type'>(<tt>String</tt>)</span>
-      
-      
-        <em class="default">(defaults to: <tt>undef</tt>)</em>
-      
-      
-        &mdash;
-        <div class='inline'>
-<p>full path to the Oracle Base directory</p>
-</div>
-      
-    </li>
-  
-    <li>
-      
-        <span class='name'>oracle_home_dir</span>
-      
-      
-        <span class='type'>(<tt>String</tt>)</span>
-      
-      
-        <em class="default">(defaults to: <tt>undef</tt>)</em>
-      
-      
-        &mdash;
-        <div class='inline'>
-<p>full path to the Oracle Home directory inside Oracle Base</p>
-</div>
-      
-    </li>
-  
-    <li>
-      
-        <span class='name'>ora_inventory_dir</span>
       
       
         <span class='type'>(<tt>Optional[String]</tt>)</span>
@@ -205,9 +163,39 @@ oradb::installem{ &#39;em12104&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>full path to the Oracle Inventory location directory</p>
-</div>
+        <div class='inline'><p>full path to the Oracle Base directory</p></div>
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>oracle_home_dir</span>
+      
+      
+        <span class='type'>(<tt>Optional[String]</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>undef</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>full path to the Oracle Home directory inside Oracle Base</p></div>
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>ora_inventory_dir</span>
+      
+      
+        <span class='type'>(<tt>Optional[Stdlib::Absolutepath]</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>undef</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>full path to the Oracle Inventory location directory</p></div>
       
     </li>
   
@@ -223,9 +211,7 @@ oradb::installem{ &#39;em12104&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>operating system user</p>
-</div>
+        <div class='inline'><p>operating system user</p></div>
       
     </li>
   
@@ -241,9 +227,7 @@ oradb::installem{ &#39;em12104&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>the operating group name for using the oracle software</p>
-</div>
+        <div class='inline'><p>the operating group name for using the oracle software</p></div>
       
     </li>
   
@@ -259,9 +243,7 @@ oradb::installem{ &#39;em12104&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>location for installation files used by this module</p>
-</div>
+        <div class='inline'><p>location for installation files used by this module</p></div>
       
     </li>
   
@@ -277,9 +259,7 @@ oradb::installem{ &#39;em12104&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>the location where the installation software is available</p>
-</div>
+        <div class='inline'><p>the location where the installation software is available</p></div>
       
     </li>
   
@@ -295,9 +275,7 @@ oradb::installem{ &#39;em12104&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>the installation is remote accessiable or not</p>
-</div>
+        <div class='inline'><p>the installation is remote accessiable or not</p></div>
       
     </li>
   
@@ -313,9 +291,7 @@ oradb::installem{ &#39;em12104&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>log all output</p>
-</div>
+        <div class='inline'><p>log all output</p></div>
       
     </li>
   
@@ -376,7 +352,7 @@ oradb::installem{ &#39;em12104&#39;:
         <span class='name'>database_hostname</span>
       
       
-        <span class='type'>(<tt>String</tt>)</span>
+        <span class='type'>(<tt>Optional[String]</tt>)</span>
       
       
         <em class="default">(defaults to: <tt>undef</tt>)</em>
@@ -402,7 +378,7 @@ oradb::installem{ &#39;em12104&#39;:
         <span class='name'>database_service_sid_name</span>
       
       
-        <span class='type'>(<tt>String</tt>)</span>
+        <span class='type'>(<tt>Optional[String]</tt>)</span>
       
       
         <em class="default">(defaults to: <tt>undef</tt>)</em>
@@ -415,7 +391,7 @@ oradb::installem{ &#39;em12104&#39;:
         <span class='name'>database_sys_password</span>
       
       
-        <span class='type'>(<tt>String</tt>)</span>
+        <span class='type'>(<tt>Optional[String]</tt>)</span>
       
       
         <em class="default">(defaults to: <tt>undef</tt>)</em>
@@ -428,7 +404,7 @@ oradb::installem{ &#39;em12104&#39;:
         <span class='name'>sysman_password</span>
       
       
-        <span class='type'>(<tt>String</tt>)</span>
+        <span class='type'>(<tt>Optional[String]</tt>)</span>
       
       
         <em class="default">(defaults to: <tt>undef</tt>)</em>
@@ -634,6 +610,7 @@ oradb::installem{ &#39;em12104&#39;:
 </ul>
 
 
+
 </div><div class="method_details_list">
   <table class="source_code">
     <tr>
@@ -641,7 +618,6 @@ oradb::installem{ &#39;em12104&#39;:
         <pre class="lines">
 
 
-68
 69
 70
 71
@@ -1016,39 +992,33 @@ oradb::installem{ &#39;em12104&#39;:
 440
 441
 442
-443
-444
-445
-446
-447
-448
-449</pre>
+443</pre>
       </td>
       <td>
-        <pre class="code"><span class="info file"># File 'manifests/installem.pp', line 68</span>
+        <pre class="code"><span class="info file"># File 'manifests/installem.pp', line 69</span>
 
-define oradb::installem(
+define oradb::installem (
   Enum[&#39;12.1.0.4&#39;, &#39;12.1.0.5&#39;, &#39;13.2.0.0&#39;] $version = &#39;12.1.0.5&#39;,
-  String $file                                      = undef,
-  Optional[String] $ora_inventory_dir               = undef,
-  String $oracle_base_dir                           = undef,
-  String $oracle_home_dir                           = undef,
+  Optional[Strin] $file                                      = undef,
+  Optional[Stdlib::Absolutepath] $ora_inventory_dir = undef,
+  Optional[String] $oracle_base_dir                           = undef,
+  Optional[String] $oracle_home_dir                           = undef,
   Optional[String] $agent_base_dir                  = undef,
   Optional[String] $software_library_dir            = undef,
   String $weblogic_user                             = &#39;weblogic&#39;,
   Optional[String] $weblogic_password               = undef,
-  String $database_hostname                         = undef,
+  Optional[String] $database_hostname                         = undef,
   Integer $database_listener_port                   = 1521,
-  String $database_service_sid_name                 = undef,
-  String $database_sys_password                     = undef,
-  String $sysman_password                           = undef,
+  Optional[String] $database_service_sid_name                 = undef,
+  Optional[String] $database_sys_password                     = undef,
+  Optional[String] $sysman_password                           = undef,
   Optional[String] $agent_registration_password     = undef,
   Enum[&#39;SMALL&#39;, &#39;MEDIUM&#39;, &#39;LARGE&#39;] $deployment_size = &#39;SMALL&#39;,
-  String $user                                      = lookup(&#39;oradb::user&#39;),
-  String $group                                     = lookup(&#39;oradb::group_install&#39;),
-  String $download_dir                              = lookup(&#39;oradb::download_dir&#39;),
+  String $user                                      = lookup(&#39;oradb::user&#39;), # lint:ignore:lookup_in_parameter
+  String $group                                     = lookup(&#39;oradb::group_install&#39;), # lint:ignore:lookup_in_parameter
+  String $download_dir                              = lookup(&#39;oradb::download_dir&#39;), # lint:ignore:lookup_in_parameter
   Boolean $zip_extract                              = true,
-  String $puppet_download_mnt_point                 = lookup(&#39;oradb::module_mountpoint&#39;),
+  String $puppet_download_mnt_point                 = lookup(&#39;oradb::module_mountpoint&#39;), # lint:ignore:lookup_in_parameter
   Boolean $remote_file                              = true,
   Boolean $log_output                               = false,
   Integer $admin_server_https_port                  = 7101,
@@ -1062,12 +1032,10 @@ define oradb::installem(
   Integer $bi_publisher_https_port                  = 9801,
   Integer $nodemanager_https_port                   = 7401,
   Integer $agent_port                               = 3872,
-  String $temp_dir                                  = lookup(&#39;oradb::tmp_dir&#39;),# /tmp temporary directory for files extractions
-)
-{
-
+  String $temp_dir                                  = lookup(&#39;oradb::tmp_dir&#39;), # lint:ignore:lookup_in_parameter
+) {
   $supported_db_kernels = join( lookup(&#39;oradb::kernels&#39;), &#39;|&#39;)
-  if ( $::kernel in $supported_db_kernels == false){
+  if ( $facts[&#39;kernel&#39;] in $supported_db_kernels == false) {
     fail(&quot;Unrecognized operating system, please use it on a ${supported_db_kernels} host&quot;)
   }
 
@@ -1080,7 +1048,7 @@ define oradb::installem(
     if ( $found ) {
       $continue = false
     } else {
-      notify {&quot;oradb::installem ${oracle_home_dir} does not exists&quot;:}
+      notify { &quot;oradb::installem ${oracle_home_dir} does not exists&quot;: }
       $continue = true
     }
   }
@@ -1088,11 +1056,10 @@ define oradb::installem(
   if $ora_inventory_dir == undef {
     $ora_inventory = oradb::cleanpath(&quot;${oracle_base_dir}/../oraInventory&quot;)
   } else {
-    validate_absolute_path($ora_inventory_dir)
     $ora_inventory = &quot;${ora_inventory_dir}/oraInventory&quot;
   }
 
-  db_directory_structure{&quot;oracle em structure ${version}&quot;:
+  db_directory_structure { &quot;oracle em structure ${version}&quot;:
     ensure            =&gt; present,
     oracle_base_dir   =&gt; $oracle_base_dir,
     ora_inventory_dir =&gt; $ora_inventory,
@@ -1102,7 +1069,6 @@ define oradb::installem(
   }
 
   if ( $continue ) {
-
     $exec_path = lookup(&#39;oradb::exec_path&#39;)
 
     if $puppet_download_mnt_point == undef {
@@ -1118,7 +1084,6 @@ define oradb::installem(
 
       $total_files = 3
       $oracle_instance_home_dir = &quot;${oracle_home_dir}/db&quot;
-
     } elsif ($version in [&#39;13.2.0.0&#39;]) {
       $file1 = &quot;${file}.bin&quot;
       $file2 = &quot;${file}-2.zip&quot;
@@ -1133,9 +1098,8 @@ define oradb::installem(
     }
 
     if $remote_file == true {
-
       file { &quot;${download_dir}/${file1}&quot;:
-        ensure  =&gt; present,
+        ensure  =&gt; file,
         source  =&gt; &quot;${mount_point}/${file1}&quot;,
         mode    =&gt; &#39;0775&#39;,
         owner   =&gt; $user,
@@ -1145,60 +1109,60 @@ define oradb::installem(
       }
       # db file 2 installer zip
       file { &quot;${download_dir}/${file2}&quot;:
-        ensure  =&gt; present,
+        ensure  =&gt; file,
         source  =&gt; &quot;${mount_point}/${file2}&quot;,
         mode    =&gt; &#39;0775&#39;,
         owner   =&gt; $user,
         group   =&gt; $group,
         require =&gt; File[&quot;${download_dir}/${file1}&quot;],
-        before  =&gt; Exec[&quot;extract ${download_dir}/${file2}&quot;]
+        before  =&gt; Exec[&quot;extract ${download_dir}/${file2}&quot;],
       }
       # db file 3 installer zip
       file { &quot;${download_dir}/${file3}&quot;:
-        ensure  =&gt; present,
+        ensure  =&gt; file,
         source  =&gt; &quot;${mount_point}/${file3}&quot;,
         mode    =&gt; &#39;0775&#39;,
         owner   =&gt; $user,
         group   =&gt; $group,
         require =&gt; File[&quot;${download_dir}/${file2}&quot;],
-        before  =&gt; Exec[&quot;extract ${download_dir}/${file3}&quot;]
+        before  =&gt; Exec[&quot;extract ${download_dir}/${file3}&quot;],
       }
 
       if ( $total_files == 7 ) {
         file { &quot;${download_dir}/${file4}&quot;:
-          ensure  =&gt; present,
+          ensure  =&gt; file,
           source  =&gt; &quot;${mount_point}/${file4}&quot;,
           mode    =&gt; &#39;0775&#39;,
           owner   =&gt; $user,
           group   =&gt; $group,
-          require =&gt; File[&quot;${download_dir}/${file3}&quot;]
+          require =&gt; File[&quot;${download_dir}/${file3}&quot;],
         }
         # db file 5 installer zip
         file { &quot;${download_dir}/${file5}&quot;:
-          ensure  =&gt; present,
+          ensure  =&gt; file,
           source  =&gt; &quot;${mount_point}/${file5}&quot;,
           mode    =&gt; &#39;0775&#39;,
           owner   =&gt; $user,
           group   =&gt; $group,
-          require =&gt; File[&quot;${download_dir}/${file4}&quot;]
+          require =&gt; File[&quot;${download_dir}/${file4}&quot;],
         }
         # db file 6 installer zip
         file { &quot;${download_dir}/${file6}&quot;:
-          ensure  =&gt; present,
+          ensure  =&gt; file,
           source  =&gt; &quot;${mount_point}/${file6}&quot;,
           mode    =&gt; &#39;0775&#39;,
           owner   =&gt; $user,
           group   =&gt; $group,
-          require =&gt; File[&quot;${download_dir}/${file5}&quot;]
+          require =&gt; File[&quot;${download_dir}/${file5}&quot;],
         }
         # db file 7 installer zip
         file { &quot;${download_dir}/${file7}&quot;:
-          ensure  =&gt; present,
+          ensure  =&gt; file,
           source  =&gt; &quot;${mount_point}/${file7}&quot;,
           mode    =&gt; &#39;0775&#39;,
           owner   =&gt; $user,
           group   =&gt; $group,
-          require =&gt; File[&quot;${download_dir}/${file6}&quot;]
+          require =&gt; File[&quot;${download_dir}/${file6}&quot;],
         }
       }
       $source = $download_dir
@@ -1209,8 +1173,8 @@ define oradb::installem(
     if ( $zip_extract ) {
       # In $download_dir, will Puppet extract the ZIP files or is this a pre-extracted directory structure.
 
-      if ( $version in [&#39;12.1.0.4&#39;, &#39;12.1.0.5&#39;] ) {
-        exec { &quot;extract ${download_dir}/${file1}&quot;:
+      if ( $version in [&#39;12.1.0.4&#39;, &#39;12.1.0.5&#39;]) {
+        exec { &quot;extract ${download_dir}/${file1}&quot;: # lint:ignore:exec_idempotency
           command   =&gt; &quot;unzip -o ${source}/${file1} -d ${download_dir}/${file}&quot;,
           timeout   =&gt; 0,
           logoutput =&gt; false,
@@ -1220,7 +1184,7 @@ define oradb::installem(
           require   =&gt; Db_directory_structure[&quot;oracle em structure ${version}&quot;],
           before    =&gt; Exec[&quot;install oracle em ${title}&quot;],
         }
-        exec { &quot;extract ${download_dir}/${file2}&quot;:
+        exec { &quot;extract ${download_dir}/${file2}&quot;: # lint:ignore:exec_idempotency
           command   =&gt; &quot;unzip -o ${source}/${file2} -d ${download_dir}/${file}&quot;,
           timeout   =&gt; 0,
           logoutput =&gt; false,
@@ -1230,7 +1194,7 @@ define oradb::installem(
           require   =&gt; Exec[&quot;extract ${download_dir}/${file1}&quot;],
           before    =&gt; Exec[&quot;install oracle em ${title}&quot;],
         }
-        exec { &quot;extract ${download_dir}/${file3}&quot;:
+        exec { &quot;extract ${download_dir}/${file3}&quot;: # lint:ignore:exec_idempotency
           command   =&gt; &quot;unzip -o ${source}/${file3} -d ${download_dir}/${file}&quot;,
           timeout   =&gt; 0,
           logoutput =&gt; false,
@@ -1243,59 +1207,59 @@ define oradb::installem(
       }
     }
 
-    oradb::utils::dborainst{&quot;em orainst ${version}&quot;:
+    oradb::utils::dborainst { &quot;em orainst ${version}&quot;:
       ora_inventory_dir =&gt; $ora_inventory,
       os_group          =&gt; $group,
     }
 
     if ! defined(File[&quot;${download_dir}/em_install_${version}.rsp&quot;]) {
       file { &quot;${download_dir}/em_install_${version}.rsp&quot;:
-        ensure  =&gt; present,
+        ensure  =&gt; file,
         content =&gt; epp(&quot;oradb/em_install_${version}.rsp.epp&quot;,
-                      { &#39;group_install&#39;               =&gt; $group,
-                        &#39;oraInventory&#39;                =&gt; $ora_inventory,
-                        &#39;agent_base_dir&#39;              =&gt; $agent_base_dir,
-                        &#39;oracle_home_dir&#39;             =&gt; $oracle_home_dir,
-                        &#39;weblogic_user&#39;               =&gt; $weblogic_user,
-                        &#39;weblogic_password&#39;           =&gt; $weblogic_password,
-                        &#39;database_hostname&#39;           =&gt; $database_hostname,
-                        &#39;database_listener_port&#39;      =&gt; $database_listener_port,
-                        &#39;database_service_sid_name&#39;   =&gt; $database_service_sid_name,
-                        &#39;database_sys_password&#39;       =&gt; $database_sys_password,
-                        &#39;sysman_password&#39;             =&gt; $sysman_password,
-                        &#39;software_library_dir&#39;        =&gt; $software_library_dir,
-                        &#39;deployment_size&#39;             =&gt; $deployment_size,
-                        &#39;agent_registration_password&#39; =&gt; $agent_registration_password,
-                        &#39;download_dir&#39;                =&gt; $download_dir,
-                        &#39;version&#39;                     =&gt; $version,
-                        &#39;oracle_instance_home_dir&#39;    =&gt; $oracle_instance_home_dir }),
+          { &#39;group_install&#39;               =&gt; $group,
+            &#39;oraInventory&#39;                =&gt; $ora_inventory,
+            &#39;agent_base_dir&#39;              =&gt; $agent_base_dir,
+            &#39;oracle_home_dir&#39;             =&gt; $oracle_home_dir,
+            &#39;weblogic_user&#39;               =&gt; $weblogic_user,
+            &#39;weblogic_password&#39;           =&gt; $weblogic_password,
+            &#39;database_hostname&#39;           =&gt; $database_hostname,
+            &#39;database_listener_port&#39;      =&gt; $database_listener_port,
+            &#39;database_service_sid_name&#39;   =&gt; $database_service_sid_name,
+            &#39;database_sys_password&#39;       =&gt; $database_sys_password,
+            &#39;sysman_password&#39;             =&gt; $sysman_password,
+            &#39;software_library_dir&#39;        =&gt; $software_library_dir,
+            &#39;deployment_size&#39;             =&gt; $deployment_size,
+            &#39;agent_registration_password&#39; =&gt; $agent_registration_password,
+            &#39;download_dir&#39;                =&gt; $download_dir,
+            &#39;version&#39;                     =&gt; $version,
+        &#39;oracle_instance_home_dir&#39;        =&gt; $oracle_instance_home_dir }),
         mode    =&gt; &#39;0775&#39;,
         owner   =&gt; $user,
         group   =&gt; $group,
         require =&gt; [Oradb::Utils::Dborainst[&quot;em orainst ${version}&quot;],
-                    Db_directory_structure[&quot;oracle em structure ${version}&quot;],],
+        Db_directory_structure[&quot;oracle em structure ${version}&quot;],],
       }
     }
     if ! defined(File[&quot;${download_dir}/em_install_static_${version}.ini&quot;]) {
       file { &quot;${download_dir}/em_install_static_${version}.ini&quot;:
-        ensure  =&gt; present,
+        ensure  =&gt; file,
         content =&gt; epp(&quot;oradb/em_install_static_${version}.ini.epp&quot;,
-                      { &#39;admin_server_https_port&#39;       =&gt; $admin_server_https_port,
-                        &#39;managed_server_http_port&#39;      =&gt; $managed_server_http_port,
-                        &#39;managed_server_https_port&#39;     =&gt; $managed_server_https_port,
-                        &#39;em_upload_http_port&#39;           =&gt; $em_upload_http_port,
-                        &#39;em_upload_https_port&#39;          =&gt; $em_upload_https_port,
-                        &#39;em_central_console_http_port&#39;  =&gt; $em_central_console_http_port,
-                        &#39;em_central_console_https_port&#39; =&gt; $em_central_console_https_port,
-                        &#39;bi_publisher_http_port&#39;        =&gt; $bi_publisher_http_port,
-                        &#39;bi_publisher_https_port&#39;       =&gt; $bi_publisher_https_port,
-                        &#39;nodemanager_https_port&#39;        =&gt; $nodemanager_https_port,
-                        &#39;agent_port&#39;                    =&gt; $agent_port }),
+          { &#39;admin_server_https_port&#39;       =&gt; $admin_server_https_port,
+            &#39;managed_server_http_port&#39;      =&gt; $managed_server_http_port,
+            &#39;managed_server_https_port&#39;     =&gt; $managed_server_https_port,
+            &#39;em_upload_http_port&#39;           =&gt; $em_upload_http_port,
+            &#39;em_upload_https_port&#39;          =&gt; $em_upload_https_port,
+            &#39;em_central_console_http_port&#39;  =&gt; $em_central_console_http_port,
+            &#39;em_central_console_https_port&#39; =&gt; $em_central_console_https_port,
+            &#39;bi_publisher_http_port&#39;        =&gt; $bi_publisher_http_port,
+            &#39;bi_publisher_https_port&#39;       =&gt; $bi_publisher_https_port,
+            &#39;nodemanager_https_port&#39;        =&gt; $nodemanager_https_port,
+        &#39;agent_port&#39;                        =&gt; $agent_port }),
         mode    =&gt; &#39;0775&#39;,
         owner   =&gt; $user,
         group   =&gt; $group,
         require =&gt; [Oradb::Utils::Dborainst[&quot;em orainst ${version}&quot;],
-                    Db_directory_structure[&quot;oracle em structure ${version}&quot;],],
+        Db_directory_structure[&quot;oracle em structure ${version}&quot;],],
       }
     }
 
@@ -1305,7 +1269,7 @@ define oradb::installem(
       $command = &quot;/bin/su - ${user} -c &#39;unset DISPLAY;${source}/${file1} -J-Djava.io.tmpdir=${temp_dir} -silent -waitforcompletion -ignoreSysPrereqs -ignorePrereq -responseFile ${download_dir}/em_install_${version}.rsp&#39;&quot;
     }
 
-    exec { &quot;install oracle em ${title}&quot;:
+    exec { &quot;install oracle em ${title}&quot;: # lint:ignore:exec_idempotency
       command   =&gt; $command,
       creates   =&gt; $oracle_home_dir,
       timeout   =&gt; 0,
@@ -1314,12 +1278,12 @@ define oradb::installem(
       cwd       =&gt; $oracle_base_dir,
       logoutput =&gt; true,
       require   =&gt; [Oradb::Utils::Dborainst[&quot;em orainst ${version}&quot;],
-                    File[&quot;${download_dir}/em_install_${version}.rsp&quot;],
-                    File[&quot;${download_dir}/em_install_static_${version}.ini&quot;],],
+        File[&quot;${download_dir}/em_install_${version}.rsp&quot;],
+      File[&quot;${download_dir}/em_install_static_${version}.ini&quot;],],
     }
 
     if ( $version in [&#39;12.1.0.4&#39;, &#39;12.1.0.5&#39;]) {
-      exec { &quot;run root.sh script ${title}&quot;:
+      exec { &quot;run root.sh script ${title}&quot;: # lint:ignore:exec_idempotency
         command   =&gt; &quot;${oracle_home_dir}/oms/allroot.sh&quot;,
         user      =&gt; &#39;root&#39;,
         group     =&gt; &#39;root&#39;,
@@ -1328,7 +1292,6 @@ define oradb::installem(
         logoutput =&gt; $log_output,
         require   =&gt; Exec[&quot;install oracle em ${title}&quot;],
       }
-
 
       file { $oracle_home_dir:
         ensure  =&gt; directory,
@@ -1344,7 +1307,7 @@ define oradb::installem(
     # cleanup
     if ( $zip_extract ) {
       if ( $version in [&#39;12.1.0.4&#39;, &#39;12.1.0.5&#39;]) {
-        exec { &quot;remove oracle em extract folder ${title}&quot;:
+        exec { &quot;remove oracle em extract folder ${title}&quot;: # lint:ignore:exec_idempotency
           command =&gt; &quot;rm -rf ${download_dir}/${file}&quot;,
           user    =&gt; &#39;root&#39;,
           group   =&gt; &#39;root&#39;,
@@ -1353,22 +1316,22 @@ define oradb::installem(
         }
       }
 
-      if ( $remote_file == true ){
-        exec { &quot;remove oracle em file1 ${file1} ${title}&quot;:
+      if ( $remote_file == true ) {
+        exec { &quot;remove oracle em file1 ${file1} ${title}&quot;: # lint:ignore:exec_idempotency
           command =&gt; &quot;rm -rf ${download_dir}/${file1}&quot;,
           user    =&gt; &#39;root&#39;,
           group   =&gt; &#39;root&#39;,
           path    =&gt; $exec_path,
           require =&gt; Exec[&quot;install oracle em ${title}&quot;],
         }
-        exec { &quot;remove oracle em file2 ${file2} ${title}&quot;:
+        exec { &quot;remove oracle em file2 ${file2} ${title}&quot;: # lint:ignore:exec_idempotency
           command =&gt; &quot;rm -rf ${download_dir}/${file2}&quot;,
           user    =&gt; &#39;root&#39;,
           group   =&gt; &#39;root&#39;,
           path    =&gt; $exec_path,
           require =&gt; Exec[&quot;install oracle em ${title}&quot;],
         }
-        exec { &quot;remove oracle em file3 ${file3} ${title}&quot;:
+        exec { &quot;remove oracle em file3 ${file3} ${title}&quot;: # lint:ignore:exec_idempotency
           command =&gt; &quot;rm -rf ${download_dir}/${file3}&quot;,
           user    =&gt; &#39;root&#39;,
           group   =&gt; &#39;root&#39;,
@@ -1376,28 +1339,28 @@ define oradb::installem(
           require =&gt; Exec[&quot;install oracle em ${title}&quot;],
         }
         if ( $total_files == 7 ) {
-          exec { &quot;remove oracle em file4 ${file4} ${title}&quot;:
+          exec { &quot;remove oracle em file4 ${file4} ${title}&quot;: # lint:ignore:exec_idempotency
             command =&gt; &quot;rm -rf ${download_dir}/${file4}&quot;,
             user    =&gt; &#39;root&#39;,
             group   =&gt; &#39;root&#39;,
             path    =&gt; $exec_path,
             require =&gt; Exec[&quot;install oracle em ${title}&quot;],
           }
-          exec { &quot;remove oracle em file5 ${file5} ${title}&quot;:
+          exec { &quot;remove oracle em file5 ${file5} ${title}&quot;: # lint:ignore:exec_idempotency
             command =&gt; &quot;rm -rf ${download_dir}/${file5}&quot;,
             user    =&gt; &#39;root&#39;,
             group   =&gt; &#39;root&#39;,
             path    =&gt; $exec_path,
             require =&gt; Exec[&quot;install oracle em ${title}&quot;],
           }
-          exec { &quot;remove oracle em file6 ${file6} ${title}&quot;:
+          exec { &quot;remove oracle em file6 ${file6} ${title}&quot;: # lint:ignore:exec_idempotency
             command =&gt; &quot;rm -rf ${download_dir}/${file6}&quot;,
             user    =&gt; &#39;root&#39;,
             group   =&gt; &#39;root&#39;,
             path    =&gt; $exec_path,
             require =&gt; Exec[&quot;install oracle em ${title}&quot;],
           }
-          exec { &quot;remove oracle em file7 ${file7} ${title}&quot;:
+          exec { &quot;remove oracle em file7 ${file7} ${title}&quot;: # lint:ignore:exec_idempotency
             command =&gt; &quot;rm -rf ${download_dir}/${file7}&quot;,
             user    =&gt; &#39;root&#39;,
             group   =&gt; &#39;root&#39;,
