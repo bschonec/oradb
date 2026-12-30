@@ -6,19 +6,24 @@
 
 ### Classes
 
-* [`oradb`](#oradb)
+* [`oradb`](#oradb): manage oradb base
 
 ## Classes
 
 ### <a name="oradb"></a>`oradb`
 
-The oradb class.
+manage oradb base
 
 #### Parameters
 
 The following parameters are available in the `oradb` class:
 
+* [`oracle_base`](#-oradb--oracle_base)
+* [`oracle_home`](#-oradb--oracle_home)
 * [`version`](#-oradb--version)
+* [`database_type`](#-oradb--database_type)
+* [`group_backup`](#-oradb--group_backup)
+* [`group_dg`](#-oradb--group_dg)
 * [`group_km`](#-oradb--group_km)
 * [`group_rac`](#-oradb--group_rac)
 * [`temp_dir`](#-oradb--temp_dir)
@@ -29,99 +34,6 @@ The following parameters are available in the `oradb` class:
 * [`group_oper`](#-oradb--group_oper)
 * [`user`](#-oradb--user)
 * [`module_mountpoint`](#-oradb--module_mountpoint)
-* [`oracle_base`](#-oradb--oracle_base)
-* [`oracle_home`](#-oradb--oracle_home)
-* [`database_type`](#-oradb--database_type)
-* [`group_backup`](#-oradb--group_backup)
-* [`group_dg`](#-oradb--group_dg)
-
-##### <a name="-oradb--version"></a>`version`
-
-Data type: `Enum['11.2.0.1','11.2.0.3','11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1', '18.0.0.0', '19.0.0.0']`
-
-TODO
-
-Default value: `'19.0.0.0'`
-
-##### <a name="-oradb--group_km"></a>`group_km`
-
-Data type: `String`
-
-TODO
-
-Default value: `'dba'`
-
-##### <a name="-oradb--group_rac"></a>`group_rac`
-
-Data type: `String`
-
-TODO
-
-Default value: `'dba'`
-
-##### <a name="-oradb--temp_dir"></a>`temp_dir`
-
-Data type: `Stdlib::Absolutepath`
-
-TODO
-
-Default value: `'/tmp'`
-
-##### <a name="-oradb--download_dir"></a>`download_dir`
-
-Data type: `Stdlib::Absolutepath`
-
-TODO
-
-Default value: `'/var/tmp/install'`
-
-##### <a name="-oradb--user_base_dir"></a>`user_base_dir`
-
-Data type: `Stdlib::Absolutepath`
-
-TODO
-
-Default value: `'/home'`
-
-##### <a name="-oradb--group"></a>`group`
-
-Data type: `String`
-
-TODO
-
-Default value: `'dba'`
-
-##### <a name="-oradb--group_install"></a>`group_install`
-
-Data type: `String`
-
-TODO
-
-Default value: `'oinstall'`
-
-##### <a name="-oradb--group_oper"></a>`group_oper`
-
-Data type: `String`
-
-TODO
-
-Default value: `'oper'`
-
-##### <a name="-oradb--user"></a>`user`
-
-Data type: `String`
-
-TODO
-
-Default value: `'oracle'`
-
-##### <a name="-oradb--module_mountpoint"></a>`module_mountpoint`
-
-Data type: `String`
-
-TODO
-
-Default value: `'/fee/baz/oradb/'`
 
 ##### <a name="-oradb--oracle_base"></a>`oracle_base`
 
@@ -138,6 +50,14 @@ Data type: `Stdlib::Absolutepath`
 
 
 Default value: `'/app/oracle/product/11.2/db'`
+
+##### <a name="-oradb--version"></a>`version`
+
+Data type: `Enum['11.2.0.1','11.2.0.3','11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1', '18.0.0.0', '19.0.0.0']`
+
+
+
+Default value: `'19.0.0.0'`
 
 ##### <a name="-oradb--database_type"></a>`database_type`
 
@@ -162,4 +82,84 @@ Data type: `String`
 
 
 Default value: `'dba'`
+
+##### <a name="-oradb--group_km"></a>`group_km`
+
+Data type: `String`
+
+
+
+Default value: `'dba'`
+
+##### <a name="-oradb--group_rac"></a>`group_rac`
+
+Data type: `String`
+
+
+
+Default value: `'dba'`
+
+##### <a name="-oradb--temp_dir"></a>`temp_dir`
+
+Data type: `Stdlib::Absolutepath`
+
+
+
+Default value: `'/tmp'`
+
+##### <a name="-oradb--download_dir"></a>`download_dir`
+
+Data type: `Stdlib::Absolutepath`
+
+
+
+Default value: `'/var/tmp/install'`
+
+##### <a name="-oradb--user_base_dir"></a>`user_base_dir`
+
+Data type: `Stdlib::Absolutepath`
+
+
+
+Default value: `'/home'`
+
+##### <a name="-oradb--group"></a>`group`
+
+Data type: `String`
+
+
+
+Default value: `'dba'`
+
+##### <a name="-oradb--group_install"></a>`group_install`
+
+Data type: `String`
+
+
+
+Default value: `'oinstall'`
+
+##### <a name="-oradb--group_oper"></a>`group_oper`
+
+Data type: `String`
+
+
+
+Default value: `'oper'`
+
+##### <a name="-oradb--user"></a>`user`
+
+Data type: `String`
+
+
+
+Default value: `'oracle'`
+
+##### <a name="-oradb--module_mountpoint"></a>`module_mountpoint`
+
+Data type: `String`
+
+
+
+Default value: `'/fee/baz/oradb/'`
 
