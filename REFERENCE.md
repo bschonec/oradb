@@ -4002,7 +4002,7 @@ Checks whether an Oracle patch is already installed.
 
 #### Examples
 
-##### 
+#####
 
 ```puppet
 oradb::is_oracle_patch_installed('/opt/oracle/db/', '1111') => true
@@ -4016,7 +4016,7 @@ Returns: `Boolean` Whether the patch is installed.
 
 ##### Examples
 
-###### 
+######
 
 ```puppet
 oradb::is_oracle_patch_installed('/opt/oracle/db/', '1111') => true
@@ -4042,7 +4042,7 @@ Determines the OPatch version of an Oracle home.
 
 #### Examples
 
-##### 
+#####
 
 ```puppet
 oradb::opatch_version('/opt/oracle/db') => '11.1'
@@ -4056,7 +4056,7 @@ Returns: `String` OPatch version or NotFound.
 
 ##### Examples
 
-###### 
+######
 
 ```puppet
 oradb::opatch_version('/opt/oracle/db') => '11.1'
@@ -4101,4 +4101,3 @@ oradb::oracle_exists('/opt/oracle/db') => true
 Data type: `String`
 
 the full path to the oracle home directory
-
