@@ -1,14 +1,6 @@
-# @summary oradb base
+# @summary manage oradb base
 # oradb does something
-#
-# @description
-# A description of what this class does
-#
-# @example
-#   include oradb
 
-# @param oracle_base TODO
-# @param oracle_home TODO
 # @param version TODO
 # @param database_type TODO
 # @param group_backup TODO

@@ -18,8 +18,6 @@ The oradb class.
 
 The following parameters are available in the `oradb` class:
 
-* [`oracle_base`](#-oradb--oracle_base)
-* [`oracle_home`](#-oradb--oracle_home)
 * [`version`](#-oradb--version)
 * [`database_type`](#-oradb--database_type)
 * [`group_backup`](#-oradb--group_backup)
@@ -34,22 +32,8 @@ The following parameters are available in the `oradb` class:
 * [`group_oper`](#-oradb--group_oper)
 * [`user`](#-oradb--user)
 * [`module_mountpoint`](#-oradb--module_mountpoint)
-
-##### <a name="-oradb--oracle_base"></a>`oracle_base`
-
-Data type: `Stdlib::Absolutepath`
-
-TODO
-
-Default value: `'/app/oracle'`
-
-##### <a name="-oradb--oracle_home"></a>`oracle_home`
-
-Data type: `Stdlib::Absolutepath`
-
-TODO
-
-Default value: `'/app/oracle/product/11.2/db'`
+* [`oracle_base`](#-oradb--oracle_base)
+* [`oracle_home`](#-oradb--oracle_home)
 
 ##### <a name="-oradb--version"></a>`version`
 
@@ -162,4 +146,20 @@ Data type: `String`
 TODO
 
 Default value: `'/fee/baz/oradb/'`
+
+##### <a name="-oradb--oracle_base"></a>`oracle_base`
+
+Data type: `Stdlib::Absolutepath`
+
+
+
+Default value: `'/app/oracle'`
+
+##### <a name="-oradb--oracle_home"></a>`oracle_home`
+
+Data type: `Stdlib::Absolutepath`
+
+
+
+Default value: `'/app/oracle/product/11.2/db'`
 
