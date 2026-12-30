@@ -12,7 +12,7 @@
 # @param  group_backup
 # @param  group_dg
 # @param group_km
-# @param grpup_rac
+# @param group_rac
 # @param  temp_dir
 # @param download_dir
 # @param user_base_dir
@@ -21,7 +21,6 @@
 # @param group_oper
 # @param user
 # @param module_mountpoint
-
 class oradb (
   Stdlib::Absolutepath $oracle_base                                     = '/app/oracle',
   Stdlib::Absolutepath $oracle_home                                     = '/app/oracle/product/11.2/db',
