@@ -1,6 +1,7 @@
-#
+# @summary oradb base
 # oradb does something
 #
+# @description
 # A description of what this class does
 #
 # @example
