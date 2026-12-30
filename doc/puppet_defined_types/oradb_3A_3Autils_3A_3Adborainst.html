@@ -6,15 +6,15 @@
 <title>
   Defined Type: oradb::utils::dborainst
   
-    &mdash; Documentation by YARD 0.9.16
+    &mdash; Documentation by YARD 0.9.49
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" charset="utf-8" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" charset="utf-8" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
-<script type="text/javascript" charset="utf-8">
+<script type="text/javascript">
   pathId = "puppet_defined_types::oradb::utils::dborainst";
   relpath = '../';
 </script>
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../puppet_defined_type_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -72,24 +74,20 @@
 <h2>Overview</h2>
 <div class="docstring">
   <div class="discussion">
-    
-<p>utils::dborainst</p>
-
+    <p>utils::dborainst</p>
 <p>creates oraInst.loc for oracle products</p>
-
   </div>
 </div>
+
 
 
 <div class="tags">
   
   <div class="examples">
-    <p class="tag_title">Examples:</p>
+    <h4 class="tag_title">Examples:</h4>
     
       
-        <p class="example_title"><div class='inline'>
-<p>dborainst call</p>
-</div></p>
+        <h5 class="example_title"><div class='inline'><p>dborainst call</p></div></h5>
       
       <pre class="example code"><code>oradb::utils::dborainst{&#39;myOraInst&#39;:
   ora_inventory_dir =&gt; &#39;/opt/oracle&#39;,
@@ -105,16 +103,14 @@
         <span class='name'>ora_inventory_dir</span>
       
       
-        <span class='type'>(<tt>String</tt>)</span>
+        <span class='type'>(<tt>Optional[String]</tt>)</span>
       
       
         <em class="default">(defaults to: <tt>undef</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>full path to the ora inventory directory</p>
-</div>
+        <div class='inline'><p>full path to the ora inventory directory</p></div>
       
     </li>
   
@@ -130,13 +126,12 @@
       
       
         &mdash;
-        <div class='inline'>
-<p>groupb</p>
-</div>
+        <div class='inline'><p>groupb</p></div>
       
     </li>
   
 </ul>
+
 
 
 </div><div class="method_details_list">
@@ -170,19 +165,17 @@
 36
 37
 38
-39
-40</pre>
+39</pre>
       </td>
       <td>
         <pre class="code"><span class="info file"># File 'manifests/utils/dborainst.pp', line 15</span>
 
-define oradb::utils::dborainst
-(
-  String $ora_inventory_dir = undef,
-  String $os_group          = lookup(&#39;oradb::group&#39;),
-){
+define oradb::utils::dborainst (
+  Optional[String] $ora_inventory_dir = undef,
+  String $os_group          = lookup(&#39;oradb::group&#39;), # lint:ignore:lookup_in_parameter
+) {
   $ora_inst_path = lookup(&#39;oradb::orainst_dir&#39;)
-  if ( $facts[&#39;kernel&#39;] == &#39;SunOS&#39;){
+  if ( $facts[&#39;kernel&#39;] == &#39;SunOS&#39;) {
     if !defined(File[$ora_inst_path]) {
       file { $ora_inst_path:
         ensure =&gt; directory,
@@ -194,10 +187,10 @@ define oradb::utils::dborainst
 
   if !defined(File[&quot;${ora_inst_path}/oraInst.loc&quot;]) {
     file { &quot;${ora_inst_path}/oraInst.loc&quot;:
-      ensure  =&gt; present,
+      ensure  =&gt; file,
       content =&gt; epp(&#39;oradb/oraInst.loc.epp&#39;, {
-                      &#39;ora_inventory_dir&#39; =&gt; $ora_inventory_dir,
-                      &#39;os_group&#39;          =&gt; $os_group }),
+        &#39;ora_inventory_dir&#39; =&gt; $ora_inventory_dir,
+      &#39;os_group&#39;            =&gt; $os_group }),
       mode    =&gt; &#39;0644&#39;,
     }
   }

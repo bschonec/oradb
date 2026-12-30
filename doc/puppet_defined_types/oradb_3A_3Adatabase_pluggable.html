@@ -6,15 +6,15 @@
 <title>
   Defined Type: oradb::database_pluggable
   
-    &mdash; Documentation by YARD 0.9.16
+    &mdash; Documentation by YARD 0.9.49
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" charset="utf-8" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" charset="utf-8" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
-<script type="text/javascript" charset="utf-8">
+<script type="text/javascript">
   pathId = "puppet_defined_types::oradb::database_pluggable";
   relpath = '../';
 </script>
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../puppet_defined_type_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -72,24 +74,20 @@
 <h2>Overview</h2>
 <div class="docstring">
   <div class="discussion">
-    
-<p>database_pluggable</p>
-
+    <p>database_pluggable</p>
 <p>add or delete a pluggable database to a container database</p>
-
   </div>
 </div>
+
 
 
 <div class="tags">
   
   <div class="examples">
-    <p class="tag_title">Examples:</p>
+    <h4 class="tag_title">Examples:</h4>
     
       
-        <p class="example_title"><div class='inline'>
-<p>pluggable database</p>
-</div></p>
+        <h5 class="example_title"><div class='inline'><p>pluggable database</p></div></h5>
       
       <pre class="example code"><code>
 oradb::database_pluggable{&#39;pdb1&#39;:
@@ -116,16 +114,14 @@ oradb::database_pluggable{&#39;pdb1&#39;:
         <span class='name'>version</span>
       
       
-        <span class='type'>(<tt>Enum['12.1', '12.2']</tt>)</span>
+        <span class='type'>(<tt>Enum['12.1', '12.2', '18.3', '19.3']</tt>)</span>
       
       
         <em class="default">(defaults to: <tt>lookup(&#39;oradb::version&#39;)</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>Oracle installation version</p>
-</div>
+        <div class='inline'><p>Oracle installation version</p></div>
       
     </li>
   
@@ -134,16 +130,12 @@ oradb::database_pluggable{&#39;pdb1&#39;:
         <span class='name'>oracle_home_dir</span>
       
       
-        <span class='type'>(<tt>String</tt>)</span>
+        <span class='type'>(<tt>Stdlib::Absolutepath</tt>)</span>
       
-      
-        <em class="default">(defaults to: <tt>undef</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>full path to the Oracle Home directory inside Oracle Base</p>
-</div>
+        <div class='inline'><p>full path to the Oracle Home directory inside Oracle Base</p></div>
       
     </li>
   
@@ -155,13 +147,11 @@ oradb::database_pluggable{&#39;pdb1&#39;:
         <span class='type'>(<tt>String</tt>)</span>
       
       
-        <em class="default">(defaults to: <tt>lookup(&#39;oradb::user&#39;)</tt>)</em>
+        <em class="default">(defaults to: <tt>&#39;oracle&#39;</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>operating system user</p>
-</div>
+        <div class='inline'><p>operating system user</p></div>
       
     </li>
   
@@ -173,13 +163,11 @@ oradb::database_pluggable{&#39;pdb1&#39;:
         <span class='type'>(<tt>String</tt>)</span>
       
       
-        <em class="default">(defaults to: <tt>lookup(&#39;oradb::group&#39;)</tt>)</em>
+        <em class="default">(defaults to: <tt>&#39;dba&#39;</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>the operating group name for using the oracle software</p>
-</div>
+        <div class='inline'><p>the operating group name for using the oracle software</p></div>
       
     </li>
   
@@ -195,9 +183,7 @@ oradb::database_pluggable{&#39;pdb1&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>log all output</p>
-</div>
+        <div class='inline'><p>log all output</p></div>
       
     </li>
   
@@ -213,9 +199,7 @@ oradb::database_pluggable{&#39;pdb1&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>add or delete the pluggable container</p>
-</div>
+        <div class='inline'><p>add or delete the pluggable container</p></div>
       
     </li>
   
@@ -227,13 +211,11 @@ oradb::database_pluggable{&#39;pdb1&#39;:
         <span class='type'>(<tt>String</tt>)</span>
       
       
-        <em class="default">(defaults to: <tt>undef</tt>)</em>
+        <em class="default">(defaults to: <tt>&#39;orcl&#39;</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>the source container database</p>
-</div>
+        <div class='inline'><p>the source container database</p></div>
       
     </li>
   
@@ -245,13 +227,11 @@ oradb::database_pluggable{&#39;pdb1&#39;:
         <span class='type'>(<tt>String</tt>)</span>
       
       
-        <em class="default">(defaults to: <tt>undef</tt>)</em>
+        <em class="default">(defaults to: <tt>&#39;pdb1&#39;</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>the pluggable DB name</p>
-</div>
+        <div class='inline'><p>the pluggable DB name</p></div>
       
     </li>
   
@@ -260,16 +240,14 @@ oradb::database_pluggable{&#39;pdb1&#39;:
         <span class='name'>pdb_datafile_destination</span>
       
       
-        <span class='type'>(<tt>String</tt>)</span>
+        <span class='type'>(<tt>Optional[String]</tt>)</span>
       
       
         <em class="default">(defaults to: <tt>undef</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>the pluggable DB datafile location</p>
-</div>
+        <div class='inline'><p>the pluggable DB datafile location</p></div>
       
     </li>
   
@@ -285,9 +263,7 @@ oradb::database_pluggable{&#39;pdb1&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>the pluggable DB admin username</p>
-</div>
+        <div class='inline'><p>the pluggable DB admin username</p></div>
       
     </li>
   
@@ -296,16 +272,14 @@ oradb::database_pluggable{&#39;pdb1&#39;:
         <span class='name'>pdb_admin_password</span>
       
       
-        <span class='type'>(<tt>String</tt>)</span>
+        <span class='type'>(<tt>Optional[String]</tt>)</span>
       
       
         <em class="default">(defaults to: <tt>undef</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>the pluggable DB admin password</p>
-</div>
+        <div class='inline'><p>the pluggable DB admin password</p></div>
       
     </li>
   
@@ -321,9 +295,7 @@ oradb::database_pluggable{&#39;pdb1&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>create user tablespace for the pluggable DB</p>
-</div>
+        <div class='inline'><p>create user tablespace for the pluggable DB</p></div>
       
     </li>
   
@@ -332,7 +304,7 @@ oradb::database_pluggable{&#39;pdb1&#39;:
         <span class='name'>oracle_base</span>
       
       
-        <span class='type'>(<tt>String</tt>)</span>
+        <span class='type'>(<tt>Optional[String]</tt>)</span>
       
       
         <em class="default">(defaults to: <tt>undef</tt>)</em>
@@ -343,6 +315,7 @@ oradb::database_pluggable{&#39;pdb1&#39;:
 </ul>
 
 
+
 </div><div class="method_details_list">
   <table class="source_code">
     <tr>
@@ -350,7 +323,6 @@ oradb::database_pluggable{&#39;pdb1&#39;:
         <pre class="lines">
 
 
-36
 37
 38
 39
@@ -395,26 +367,27 @@ oradb::database_pluggable{&#39;pdb1&#39;:
 78
 79
 80
-81</pre>
+81
+82</pre>
       </td>
       <td>
-        <pre class="code"><span class="info file"># File 'manifests/database_pluggable.pp', line 36</span>
+        <pre class="code"><span class="info file"># File 'manifests/database_pluggable.pp', line 37</span>
 
-define oradb::database_pluggable(
-  Enum[&#39;present&#39;, &#39;absent&#39;] $ensure = &#39;present&#39;,
-  Enum[&#39;12.1&#39;, &#39;12.2&#39;] $version     = lookup(&#39;oradb::version&#39;),
-  String $oracle_base               = undef,
-  String $oracle_home_dir           = undef,
-  String $user                      = lookup(&#39;oradb::user&#39;),
-  String $group                     = lookup(&#39;oradb::group&#39;),
-  String $source_db                 = undef,
-  String $pdb_name                  = undef,
-  String $pdb_datafile_destination  = undef,
-  String $pdb_admin_username        = &#39;pdb_adm&#39;,
-  String $pdb_admin_password        = undef,
-  Boolean $create_user_tablespace   = true,
-  Boolean $log_output               = false,
-){
+define oradb::database_pluggable (
+  Stdlib::Absolutepath $oracle_home_dir,
+  String $source_db = &#39;orcl&#39;,
+  String $pdb_name = &#39;pdb1&#39;,
+  Enum[&#39;present&#39;, &#39;absent&#39;] $ensure             = &#39;present&#39;,
+  Enum[&#39;12.1&#39;, &#39;12.2&#39;, &#39;18.3&#39;, &#39;19.3&#39;] $version = lookup(&#39;oradb::version&#39;), # lint:ignore:lookup_in_parameter
+  String $pdb_admin_username                    = &#39;pdb_adm&#39;,
+  Boolean $create_user_tablespace               = true,
+  Boolean $log_output                           = false,
+  Optional[String] $oracle_base                           = undef,
+  String $user                                  = &#39;oracle&#39;,
+  String $group                                 = &#39;dba&#39;,
+  Optional[String] $pdb_datafile_destination              = undef,
+  Optional[String] $pdb_admin_password                    = undef,
+) {
   $exec_path = lookup(&#39;oradb::exec_path&#39;)
 
   if ( $ensure == &#39;present&#39;) {
@@ -429,6 +402,7 @@ define oradb::database_pluggable(
       group     =&gt; $group,
       creates   =&gt; &quot;${oracle_base}/cfgtoollogs/dbca/${source_db}/${pdb_name}/postPDBCreation.log&quot;,
       logoutput =&gt; $log_output,
+      returns   =&gt; [6,0],
     }
   } else {
     $command = &quot;${oracle_home_dir}/bin/dbca -silent -deletePluggableDatabase -sourceDB ${source_db} -pdbName ${pdb_name}&quot;
@@ -443,7 +417,6 @@ define oradb::database_pluggable(
       onlyif    =&gt; &quot;test ! -f ${oracle_base}/cfgtoollogs/dbca/${source_db}/${pdb_name}/deletePDB.log&quot;,
       logoutput =&gt; $log_output,
     }
-
   }
 }</pre>
       </td>

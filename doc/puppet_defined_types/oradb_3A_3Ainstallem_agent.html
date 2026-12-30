@@ -6,15 +6,15 @@
 <title>
   Defined Type: oradb::installem_agent
   
-    &mdash; Documentation by YARD 0.9.16
+    &mdash; Documentation by YARD 0.9.49
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" charset="utf-8" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" charset="utf-8" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
-<script type="text/javascript" charset="utf-8">
+<script type="text/javascript">
   pathId = "puppet_defined_types::oradb::installem_agent";
   relpath = '../';
 </script>
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../puppet_defined_type_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -72,24 +74,20 @@
 <h2>Overview</h2>
 <div class="docstring">
   <div class="discussion">
-    
-<p>installem_agent</p>
-
+    <p>installem_agent</p>
 <p>install the enterprise manager agent</p>
-
   </div>
 </div>
+
 
 
 <div class="tags">
   
   <div class="examples">
-    <p class="tag_title">Examples:</p>
+    <h4 class="tag_title">Examples:</h4>
     
       
-        <p class="example_title"><div class='inline'>
-<p>em agent install</p>
-</div></p>
+        <h5 class="example_title"><div class='inline'><p>em agent install</p></div></h5>
       
       <pre class="example code"><code>
 oradb::installem_agent{ &#39;em12104_agent&#39;:
@@ -140,16 +138,14 @@ oradb::installem_agent{ &#39;em12104_agent2&#39;:
         <span class='name'>version</span>
       
       
-        <span class='type'>(<tt>Enum['12.1.0.4', '12.1.0.5', '13.2.0.0']</tt>)</span>
+        <span class='type'>(<tt>Enum['12.1.0.3', '12.1.0.4', '12.1.0.5', '13.2.0.0', '13.3.0.0', '13.4.0.0']</tt>)</span>
       
       
         <em class="default">(defaults to: <tt>&#39;12.1.0.5&#39;</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>Oracle installation EM version</p>
-</div>
+        <div class='inline'><p>Oracle installation EM version</p></div>
       
     </li>
   
@@ -158,7 +154,7 @@ oradb::installem_agent{ &#39;em12104_agent2&#39;:
         <span class='name'>install_type</span>
       
       
-        <span class='type'>(<tt>Enum['agentPull', 'agentDeploy']</tt>)</span>
+        <span class='type'>(<tt>Optional[Enum['agentPull', 'agentDeploy']]</tt>)</span>
       
       
         <em class="default">(defaults to: <tt>undef</tt>)</em>
@@ -171,16 +167,14 @@ oradb::installem_agent{ &#39;em12104_agent2&#39;:
         <span class='name'>oracle_base_dir</span>
       
       
-        <span class='type'>(<tt>String</tt>)</span>
+        <span class='type'>(<tt>Optional[Stdlib::Absolutepath]</tt>)</span>
       
       
         <em class="default">(defaults to: <tt>undef</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>full path to the Oracle Base directory</p>
-</div>
+        <div class='inline'><p>full path to the Oracle Base directory</p></div>
       
     </li>
   
@@ -189,16 +183,14 @@ oradb::installem_agent{ &#39;em12104_agent2&#39;:
         <span class='name'>agent_base_dir</span>
       
       
-        <span class='type'>(<tt>String</tt>)</span>
+        <span class='type'>(<tt>Optional[Stdlib::Absolutepath]</tt>)</span>
       
       
         <em class="default">(defaults to: <tt>undef</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>full path to the Oracle Agent Home directory inside Oracle Base</p>
-</div>
+        <div class='inline'><p>full path to the Oracle Agent Home directory inside Oracle Base</p></div>
       
     </li>
   
@@ -207,16 +199,14 @@ oradb::installem_agent{ &#39;em12104_agent2&#39;:
         <span class='name'>ora_inventory_dir</span>
       
       
-        <span class='type'>(<tt>Optional[String]</tt>)</span>
+        <span class='type'>(<tt>Optional[Stdlib::Absolutepath]</tt>)</span>
       
       
         <em class="default">(defaults to: <tt>undef</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>full path to the Oracle Inventory location directory</p>
-</div>
+        <div class='inline'><p>full path to the Oracle Inventory location directory</p></div>
       
     </li>
   
@@ -232,9 +222,7 @@ oradb::installem_agent{ &#39;em12104_agent2&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>operating system user</p>
-</div>
+        <div class='inline'><p>operating system user</p></div>
       
     </li>
   
@@ -250,10 +238,7 @@ oradb::installem_agent{ &#39;em12104_agent2&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>the operating group name for using the oracle software# @param
-group_install the operating group name for the installed software</p>
-</div>
+        <div class='inline'><p>the operating group name for using the oracle software# @param group_install the operating group name for the installed software</p></div>
       
     </li>
   
@@ -269,9 +254,7 @@ group_install the operating group name for the installed software</p>
       
       
         &mdash;
-        <div class='inline'>
-<p>location for installation files used by this module</p>
-</div>
+        <div class='inline'><p>location for installation files used by this module</p></div>
       
     </li>
   
@@ -287,9 +270,7 @@ group_install the operating group name for the installed software</p>
       
       
         &mdash;
-        <div class='inline'>
-<p>log all output</p>
-</div>
+        <div class='inline'><p>log all output</p></div>
       
     </li>
   
@@ -305,9 +286,7 @@ group_install the operating group name for the installed software</p>
       
       
         &mdash;
-        <div class='inline'>
-<p>EM agent version</p>
-</div>
+        <div class='inline'><p>EM agent version</p></div>
       
     </li>
   
@@ -323,9 +302,7 @@ group_install the operating group name for the installed software</p>
       
       
         &mdash;
-        <div class='inline'>
-<p>EM agent OS install</p>
-</div>
+        <div class='inline'><p>EM agent OS install</p></div>
       
     </li>
   
@@ -334,16 +311,14 @@ group_install the operating group name for the installed software</p>
         <span class='name'>source</span>
       
       
-        <span class='type'>(<tt>String</tt>)</span>
+        <span class='type'>(<tt>Optional[String]</tt>)</span>
       
       
         <em class="default">(defaults to: <tt>undef</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>url or local install file</p>
-</div>
+        <div class='inline'><p>url or local install file</p></div>
       
     </li>
   
@@ -352,16 +327,14 @@ group_install the operating group name for the installed software</p>
         <span class='name'>agent_instance_home_dir</span>
       
       
-        <span class='type'>(<tt>String</tt>)</span>
+        <span class='type'>(<tt>Optional[String]</tt>)</span>
       
       
         <em class="default">(defaults to: <tt>undef</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>oracle em agent home</p>
-</div>
+        <div class='inline'><p>oracle em agent home</p></div>
       
     </li>
   
@@ -370,16 +343,14 @@ group_install the operating group name for the installed software</p>
         <span class='name'>agent_registration_password</span>
       
       
-        <span class='type'>(<tt>String</tt>)</span>
+        <span class='type'>(<tt>Optional[String]</tt>)</span>
       
       
         <em class="default">(defaults to: <tt>undef</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>em registration password</p>
-</div>
+        <div class='inline'><p>em registration password</p></div>
       
     </li>
   
@@ -395,9 +366,7 @@ group_install the operating group name for the installed software</p>
       
       
         &mdash;
-        <div class='inline'>
-<p>agent listen port</p>
-</div>
+        <div class='inline'><p>agent listen port</p></div>
       
     </li>
   
@@ -413,9 +382,7 @@ group_install the operating group name for the installed software</p>
       
       
         &mdash;
-        <div class='inline'>
-<p>sysman username</p>
-</div>
+        <div class='inline'><p>sysman username</p></div>
       
     </li>
   
@@ -431,9 +398,7 @@ group_install the operating group name for the installed software</p>
       
       
         &mdash;
-        <div class='inline'>
-<p>sysman user password</p>
-</div>
+        <div class='inline'><p>sysman user password</p></div>
       
     </li>
   
@@ -442,16 +407,14 @@ group_install the operating group name for the installed software</p>
         <span class='name'>oms_host</span>
       
       
-        <span class='type'>(<tt>String</tt>)</span>
+        <span class='type'>(<tt>Optional[String]</tt>)</span>
       
       
         <em class="default">(defaults to: <tt>undef</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>oms host</p>
-</div>
+        <div class='inline'><p>oms host</p></div>
       
     </li>
   
@@ -460,16 +423,14 @@ group_install the operating group name for the installed software</p>
         <span class='name'>oms_port</span>
       
       
-        <span class='type'>(<tt>Integer</tt>)</span>
+        <span class='type'>(<tt>Optional[Integer]</tt>)</span>
       
       
         <em class="default">(defaults to: <tt>undef</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>oms port number</p>
-</div>
+        <div class='inline'><p>oms port number</p></div>
       
     </li>
   
@@ -478,16 +439,14 @@ group_install the operating group name for the installed software</p>
         <span class='name'>em_upload_port</span>
       
       
-        <span class='type'>(<tt>Integer</tt>)</span>
+        <span class='type'>(<tt>Optional[Integer]</tt>)</span>
       
       
         <em class="default">(defaults to: <tt>undef</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>em upload port</p>
-</div>
+        <div class='inline'><p>em upload port</p></div>
       
     </li>
   
@@ -499,13 +458,11 @@ group_install the operating group name for the installed software</p>
         <span class='type'>(<tt>String</tt>)</span>
       
       
-        <em class="default">(defaults to: <tt>lookup(&#39;oradb::oracle_hostname&#39;,{default_value =&gt; $::fqdn})</tt>)</em>
+        <em class="default">(defaults to: <tt>lookup(&#39;oradb::oracle_hostname&#39;, { default_value =&gt; $facts[&#39;networking&#39;][&#39;fqdn&#39;] })</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>the FQDN hostname to install the agent on</p>
-</div>
+        <div class='inline'><p>the FQDN hostname to install the agent on</p></div>
       
     </li>
   
@@ -521,13 +478,28 @@ group_install the operating group name for the installed software</p>
       
       
         &mdash;
-        <div class='inline'>
-<p>download curl package</p>
-</div>
+        <div class='inline'><p>download curl package</p></div>
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>ignore_sys_prerequisite</span>
+      
+      
+        <span class='type'>(<tt>Boolean</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>false</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>skip operating system verification steps prior to installation</p></div>
       
     </li>
   
 </ul>
+
 
 
 </div><div class="method_details_list">
@@ -537,7 +509,6 @@ group_install the operating group name for the installed software</p>
         <pre class="lines">
 
 
-70
 71
 72
 73
@@ -748,41 +719,37 @@ group_install the operating group name for the installed software</p>
 278
 279
 280
-281
-282
-283</pre>
+281</pre>
       </td>
       <td>
-        <pre class="code"><span class="info file"># File 'manifests/installem_agent.pp', line 70</span>
+        <pre class="code"><span class="info file"># File 'manifests/installem_agent.pp', line 71</span>
 
-define oradb::installem_agent(
-  Enum[&#39;12.1.0.4&#39;, &#39;12.1.0.5&#39;, &#39;13.2.0.0&#39;] $version  = &#39;12.1.0.5&#39;,
-  Enum[&#39;agentPull&#39;, &#39;agentDeploy&#39;] $install_type     = undef,
+define oradb::installem_agent (
+  Enum[&#39;12.1.0.3&#39;, &#39;12.1.0.4&#39;, &#39;12.1.0.5&#39;, &#39;13.2.0.0&#39;, &#39;13.3.0.0&#39;, &#39;13.4.0.0&#39;] $version  = &#39;12.1.0.5&#39;,
+  Optional[Enum[&#39;agentPull&#39;, &#39;agentDeploy&#39;]] $install_type     = undef,
   String $install_version                            = &#39;12.1.0.5.0&#39;,
   String $install_platform                           = &#39;Linux x86-64&#39;,
-  String $source                                     = undef, # &#39;https://&lt;OMS_HOST&gt;:&lt;OMS_PORT&gt;/em/install/getAgentImage&#39;|&#39;/tmp/12.1.0.4.0_AgentCore_226_Linux_x64.zip&#39;
-  Optional[String] $ora_inventory_dir                = undef,
-  String $oracle_base_dir                            = undef,
-  String $agent_base_dir                             = undef,
-  String $agent_instance_home_dir                    = undef,
-  String $agent_registration_password                = undef,
+  Optional[String] $source                           = undef, # &#39;https://&lt;OMS_HOST&gt;:&lt;OMS_PORT&gt;/em/install/getAgentImage&#39;|&#39;/tmp/12.1.0.4.0_AgentCore_226_Linux_x64.zip&#39;
+  Optional[Stdlib::Absolutepath] $ora_inventory_dir  = undef,
+  Optional[Stdlib::Absolutepath] $oracle_base_dir              = undef,
+  Optional[Stdlib::Absolutepath] $agent_base_dir               = undef,
+  Optional[String] $agent_instance_home_dir                    = undef,
+  Optional[String] $agent_registration_password                = undef,
   Integer $agent_port                                = 1830,
   String $sysman_user                                = &#39;sysman&#39;,
   Optional[String] $sysman_password                  = undef,
-  String $oms_host                                   = undef, # &#39;emapp.example.com&#39;
-  Integer $oms_port                                  = undef, # 7802
-  Integer $em_upload_port                            = undef, # 14511
-  String $user                                       = lookup(&#39;oradb::user&#39;),
-  String $group                                      = lookup(&#39;oradb::group_install&#39;),
-  String $download_dir                               = lookup(&#39;oradb::download_dir&#39;),
+  Optional[String] $oms_host                                   = undef, # &#39;emapp.example.com&#39;
+  Optional[Integer] $oms_port                                  = undef, # 7802
+  Optional[Integer] $em_upload_port                            = undef, # 14511
+  String $user                                       = lookup(&#39;oradb::user&#39;), # lint:ignore:lookup_in_parameter
+  String $group                                      = lookup(&#39;oradb::group_install&#39;), # lint:ignore:lookup_in_parameter
+  String $download_dir                               = lookup(&#39;oradb::download_dir&#39;), # lint:ignore:lookup_in_parameter
   Boolean $log_output                                = false,
-  String $oracle_hostname                            = lookup(&#39;oradb::oracle_hostname&#39;,{default_value =&gt; $::fqdn}),
+  Boolean $ignore_sys_prerequisite                   = false,
+  String $oracle_hostname                            = lookup(&#39;oradb::oracle_hostname&#39;, { default_value =&gt; $facts[&#39;networking&#39;][&#39;fqdn&#39;] }), # lint:ignore:lookup_in_parameter
   Boolean $manage_curl                               = true,
-)
-{
-
+) {
   # check if the oracle software already exists
-  validate_absolute_path( $agent_base_dir )
   $found = oradb::oracle_exists( $agent_base_dir )
 
   if $found == undef {
@@ -791,21 +758,19 @@ define oradb::installem_agent(
     if ( $found ) {
       $continue = false
     } else {
-      notify {&quot;oradb::installem_agent ${agent_base_dir} does not exists&quot;:}
+      notify { &quot;oradb::installem_agent ${agent_base_dir} does not exists&quot;: }
       $continue = true
     }
   }
 
-  validate_absolute_path($oracle_base_dir)
   if $ora_inventory_dir == undef {
     $ora_inventory = oradb::cleanpath(&quot;${oracle_base_dir}/../oraInventory&quot;)
   } else {
-    validate_absolute_path($ora_inventory_dir)
     $ora_inventory = &quot;${ora_inventory_dir}/oraInventory&quot;
   }
 
   # setup oracle base with the right permissions
-  db_directory_structure{&quot;oracle em agent structure ${version}&quot;:
+  db_directory_structure { &quot;oracle em agent structure ${version}&quot;:
     ensure            =&gt; present,
     oracle_base_dir   =&gt; $oracle_base_dir,
     ora_inventory_dir =&gt; $ora_inventory,
@@ -815,26 +780,30 @@ define oradb::installem_agent(
   }
 
   if ( $continue ) {
-
     $exec_path = lookup(&#39;oradb::exec_path&#39;)
 
     # check oraInst
-    oradb::utils::dborainst{&quot;em agent orainst ${version}&quot;:
+    oradb::utils::dborainst { &quot;em agent orainst ${version}&quot;:
       ora_inventory_dir =&gt; $ora_inventory,
       os_group          =&gt; $group,
     }
 
-    if ( $source == undef or is_string($source) == false) {fail(&#39;You must specify source&#39;) }
-    if ( $agent_base_dir == undef or is_string($agent_base_dir) == false) {fail(&#39;You must specify agent_base_dir&#39;) }
-    if ( $oracle_base_dir == undef or is_string($oracle_base_dir) == false) {fail(&#39;You must specify oracle_base_dir&#39;) }
-    if ( $agent_registration_password == undef or is_string($agent_registration_password) == false) {fail(&#39;You must specify agent_registration_password&#39;) }
-    if ( $em_upload_port == undef or is_numeric($em_upload_port) == false) {fail(&#39;You must specify em_upload_port&#39;) }
+    if ( $source == undef or !($source =~ String)) { fail(&#39;You must specify source&#39;) }
+    if ( $agent_base_dir == undef or !($agent_base_dir =~ String)) { fail(&#39;You must specify agent_base_dir&#39;) }
+    if ( $oracle_base_dir == undef or !($oracle_base_dir =~ String)) { fail(&#39;You must specify oracle_base_dir&#39;) }
+    if ( $agent_registration_password == undef or !($agent_registration_password =~ String)) { fail(&#39;You must specify agent_registration_password&#39;) }
+    if ( $em_upload_port == undef or !($em_upload_port =~ Stdlib::Port)) { fail(&#39;You must specify em_upload_port&#39;) }
+
+    if ( $ignore_sys_prerequisite ) {
+      $param_ignore_prereq=&#39;-ignorePrereqs&#39;
+    } else {
+      $param_ignore_prereq=&#39;&#39;
+    }
 
     # chmod +x /tmp/AgentPull.sh
     if ( $install_type  == &#39;agentPull&#39;) {
-
-      if ( $sysman_user == undef or is_string($sysman_user) == false) {fail(&#39;You must specify sysman_user&#39;) }
-      if ( $sysman_password == undef or is_string($sysman_password) == false) {fail(&#39;You must specify sysman_password&#39;) }
+      if ( $sysman_user == undef or !($sysman_user =~ String)) { fail(&#39;You must specify sysman_user&#39;) }
+      if ( $sysman_password == undef or !($sysman_password =~ String)) { fail(&#39;You must specify sysman_password&#39;) }
 
       if $manage_curl and !defined(Package[&#39;curl&#39;]) {
         package { &#39;curl&#39;:
@@ -842,7 +811,7 @@ define oradb::installem_agent(
         }
       }
 
-      exec { &quot;agentPull ${title}&quot;:
+      exec { &quot;agentPull ${title}&quot;: # lint:ignore:exec_idempotency
         command   =&gt; &quot;curl ${source} --insecure -o ${download_dir}/AgentPull.sh&quot;,
         timeout   =&gt; 0,
         logoutput =&gt; $log_output,
@@ -850,10 +819,10 @@ define oradb::installem_agent(
         user      =&gt; $user,
         group     =&gt; $group,
         require   =&gt; [Package[&#39;curl&#39;],
-                      Db_directory_structure[&quot;oracle em agent structure ${version}&quot;],],
+        Db_directory_structure[&quot;oracle em agent structure ${version}&quot;],],
       }
 
-      exec { &quot;chmod ${title}&quot;:
+      exec { &quot;chmod ${title}&quot;: # lint:ignore:exec_idempotency
         command   =&gt; &quot;chmod +x ${download_dir}/AgentPull.sh&quot;,
         timeout   =&gt; 0,
         logoutput =&gt; $log_output,
@@ -864,24 +833,24 @@ define oradb::installem_agent(
       }
 
       file { &quot;${download_dir}/em_agent.properties&quot;:
-        ensure  =&gt; present,
+        ensure  =&gt; file,
         content =&gt; epp(&#39;oradb/em_agent_pull.properties.epp&#39;, {
-                        &#39;agent_instance_home_dir&#39;     =&gt; $agent_instance_home_dir,
-                        &#39;oms_host&#39;                    =&gt; $oms_host,
-                        &#39;oms_port&#39;                    =&gt; $oms_port,
-                        &#39;agent_port&#39;                  =&gt; $agent_port,
-                        &#39;em_upload_port&#39;              =&gt; $em_upload_port,
-                        &#39;agent_registration_password&#39; =&gt; $agent_registration_password,
-                        &#39;agent_base_dir&#39;              =&gt; $agent_base_dir }),
+          &#39;agent_instance_home_dir&#39;     =&gt; $agent_instance_home_dir,
+          &#39;oms_host&#39;                    =&gt; $oms_host,
+          &#39;oms_port&#39;                    =&gt; $oms_port,
+          &#39;agent_port&#39;                  =&gt; $agent_port,
+          &#39;em_upload_port&#39;              =&gt; $em_upload_port,
+          &#39;agent_registration_password&#39; =&gt; $agent_registration_password,
+        &#39;agent_base_dir&#39;                =&gt; $agent_base_dir }),
         mode    =&gt; &#39;0755&#39;,
         owner   =&gt; $user,
         group   =&gt; $group,
         require =&gt; Db_directory_structure[&quot;oracle em agent structure ${version}&quot;],
       }
 
-      $command = &quot;${download_dir}/AgentPull.sh LOGIN_USER=${sysman_user} LOGIN_PASSWORD=${sysman_password} PLATFORM=\&quot;${install_platform}\&quot; VERSION=${install_version} AGENT_BASE_DIR=${agent_base_dir} AGENT_REGISTRATION_PASSWORD=${agent_registration_password} ORACLE_HOSTNAME=${oracle_hostname} RSPFILE_LOC=${download_dir}/em_agent.properties&quot;
+      $command = &quot;${download_dir}/AgentPull.sh ${param_ignore_prereq} LOGIN_USER=${sysman_user} LOGIN_PASSWORD=${sysman_password} PLATFORM=\&quot;${install_platform}\&quot; VERSION=${install_version} AGENT_BASE_DIR=${agent_base_dir} AGENT_REGISTRATION_PASSWORD=${agent_registration_password} ORACLE_HOSTNAME=${oracle_hostname} RSPFILE_LOC=${download_dir}/em_agent.properties&quot;
 
-      exec { &quot;agentPull execute ${title}&quot;:
+      exec { &quot;agentPull execute ${title}&quot;: # lint:ignore:exec_idempotency
         command   =&gt; $command,
         timeout   =&gt; 0,
         logoutput =&gt; $log_output,
@@ -889,19 +858,19 @@ define oradb::installem_agent(
         user      =&gt; $user,
         group     =&gt; $group,
         require   =&gt; [Exec[&quot;agentPull ${title}&quot;],
-                      Exec[&quot;chmod ${title}&quot;],
-                      File[&quot;${download_dir}/em_agent.properties&quot;],
-                      Db_directory_structure[&quot;oracle em agent structure ${version}&quot;],
-                      Oradb::Utils::Dborainst[&quot;em agent orainst ${version}&quot;],],
+          Exec[&quot;chmod ${title}&quot;],
+          File[&quot;${download_dir}/em_agent.properties&quot;],
+          Db_directory_structure[&quot;oracle em agent structure ${version}&quot;],
+        Oradb::Utils::Dborainst[&quot;em agent orainst ${version}&quot;],],
       }
 
-      if ($version in [&#39;13.2.0.0&#39;]) {
+      if ($version in [&#39;13.2.0.0&#39;, &#39;13.3.0.0&#39;, &#39;13.4.0.0&#39;]) {
         $after_command = &quot;${agent_base_dir}/agent_${install_version}/root.sh&quot;
       } else {
         $after_command = &quot;${agent_base_dir}/core/${install_version}/root.sh&quot;
       }
 
-      exec { &quot;run em agent root.sh script ${title}&quot;:
+      exec { &quot;run em agent root.sh script ${title}&quot;: # lint:ignore:exec_idempotency
         command   =&gt; $after_command,
         user      =&gt; &#39;root&#39;,
         group     =&gt; &#39;root&#39;,
@@ -910,16 +879,14 @@ define oradb::installem_agent(
         logoutput =&gt; $log_output,
         require   =&gt; Exec[&quot;agentPull execute ${title}&quot;],
       }
-
     } elsif ( $install_type  == &#39;agentDeploy&#39;) {
-
       if !defined(Package[&#39;unzip&#39;]) {
         package { &#39;unzip&#39;:
           ensure =&gt; present,
         }
       }
 
-      exec { &quot;extract ${source} ${title}&quot;:
+      exec { &quot;extract ${source} ${title}&quot;: # lint:ignore:exec_idempotency
         command   =&gt; &quot;unzip -o ${source} -d ${download_dir}/em_agent_${version}&quot;,
         timeout   =&gt; 0,
         logoutput =&gt; false,
@@ -927,16 +894,16 @@ define oradb::installem_agent(
         user      =&gt; $user,
         group     =&gt; $group,
         require   =&gt; [Db_directory_structure[&quot;oracle em agent structure ${version}&quot;],
-                      Oradb::Utils::Dborainst[&quot;em agent orainst ${version}&quot;],],
+        Oradb::Utils::Dborainst[&quot;em agent orainst ${version}&quot;],],
       }
 
       if ( $agent_instance_home_dir == undef ) {
-        $command = &quot;${download_dir}/em_agent_${version}/agentDeploy.sh AGENT_BASE_DIR=${agent_base_dir} AGENT_REGISTRATION_PASSWORD=${agent_registration_password} OMS_HOST=${oms_host} AGENT_PORT=${agent_port} EM_UPLOAD_PORT=${em_upload_port} ORACLE_HOSTNAME=${oracle_hostname}&quot;
+        $command = &quot;${download_dir}/em_agent_${version}/agentDeploy.sh ${param_ignore_prereq} AGENT_BASE_DIR=${agent_base_dir} AGENT_REGISTRATION_PASSWORD=${agent_registration_password} OMS_HOST=${oms_host} AGENT_PORT=${agent_port} EM_UPLOAD_PORT=${em_upload_port} ORACLE_HOSTNAME=${oracle_hostname}&quot;
       } else {
-        $command = &quot;${download_dir}/em_agent_${version}/agentDeploy.sh AGENT_BASE_DIR=${agent_base_dir} AGENT_INSTANCE_HOME=${agent_instance_home_dir} AGENT_REGISTRATION_PASSWORD=${agent_registration_password} OMS_HOST=${oms_host} AGENT_PORT=${agent_port} EM_UPLOAD_PORT=${em_upload_port} ORACLE_HOSTNAME=${oracle_hostname}&quot;
+        $command = &quot;${download_dir}/em_agent_${version}/agentDeploy.sh ${param_ignore_prereq} AGENT_BASE_DIR=${agent_base_dir} AGENT_INSTANCE_HOME=${agent_instance_home_dir} AGENT_REGISTRATION_PASSWORD=${agent_registration_password} OMS_HOST=${oms_host} AGENT_PORT=${agent_port} EM_UPLOAD_PORT=${em_upload_port} ORACLE_HOSTNAME=${oracle_hostname}&quot;
       }
 
-      exec { &quot;agentDeploy execute ${title}&quot;:
+      exec { &quot;agentDeploy execute ${title}&quot;: # lint:ignore:exec_idempotency
         command   =&gt; $command,
         timeout   =&gt; 0,
         logoutput =&gt; $log_output,
@@ -944,17 +911,17 @@ define oradb::installem_agent(
         user      =&gt; $user,
         group     =&gt; $group,
         require   =&gt; [Exec[&quot;extract ${source} ${title}&quot;],
-                      Db_directory_structure[&quot;oracle em agent structure ${version}&quot;],
-                      Oradb::Utils::Dborainst[&quot;em agent orainst ${version}&quot;],],
+          Db_directory_structure[&quot;oracle em agent structure ${version}&quot;],
+        Oradb::Utils::Dborainst[&quot;em agent orainst ${version}&quot;],],
       }
 
-      if ($version in [&#39;13.2.0.0&#39;]) {
+      if ($version in [&#39;13.2.0.0&#39;, &#39;13.3.0.0&#39;, &#39;13.4.0.0&#39;]) {
         $after_command = &quot;${agent_base_dir}/agent_${install_version}/root.sh&quot;
       } else {
         $after_command = &quot;${agent_base_dir}/core/${install_version}/root.sh&quot;
       }
 
-      exec { &quot;run em agent root.sh script ${title}&quot;:
+      exec { &quot;run em agent root.sh script ${title}&quot;: # lint:ignore:exec_idempotency
         command   =&gt; $after_command,
         user      =&gt; &#39;root&#39;,
         group     =&gt; &#39;root&#39;,
@@ -963,7 +930,6 @@ define oradb::installem_agent(
         logoutput =&gt; $log_output,
         require   =&gt; Exec[&quot;agentDeploy execute ${title}&quot;],
       }
-
     } else {
       fail(&#39;Unrecognized install_type, use agentDeploy or agentPull&#39; )
     }

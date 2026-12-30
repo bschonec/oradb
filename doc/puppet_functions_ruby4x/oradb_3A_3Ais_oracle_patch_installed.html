@@ -6,15 +6,15 @@
 <title>
   Puppet Function: oradb::is_oracle_patch_installed (Ruby 4.x API)
   
-    &mdash; Documentation by YARD 0.9.16
+    &mdash; Documentation by YARD 0.9.49
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" charset="utf-8" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" charset="utf-8" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
-<script type="text/javascript" charset="utf-8">
+<script type="text/javascript">
   pathId = "puppet_functions_ruby4x::oradb::is_oracle_patch_installed";
   relpath = '../';
 </script>
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../puppet_function_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -86,15 +88,180 @@
   
   <div class="docstring">
     <div class="discussion">
-      
-<p>check is Oracle patch is already installed</p>
-
+      <p>Checks whether an Oracle patch is already installed.</p>
     </div>
   </div>
   
+
+
+<div class="tags">
+  
+  <div class="examples">
+    <h4 class="tag_title">Examples:</h4>
+    
+      
+      <pre class="example code"><code><span class='id identifier rubyid_oradb'>oradb</span><span class='op'>::</span><span class='id identifier rubyid_is_oracle_patch_installed'>is_oracle_patch_installed</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>/opt/oracle/db/</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>1111</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span> <span class='op'>=&gt;</span> <span class='kw'>true</span></code></pre>
+    
+  </div>
+
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>oracle_home_path</span>
+      
+      
+        <span class='type'>(<tt>String</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'><p>Full path to the Oracle home directory.</p></div>
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>patch_id</span>
+      
+      
+        <span class='type'>(<tt>String</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'><p>Oracle patch ID number.</p></div>
+      
+    </li>
+  
+</ul>
+
+
+<p class="tag_title">Returns:</p>
+<ul class="return">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>Boolean</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'><p>Whether the patch is installed.</p></div>
+      
+    </li>
+  
+</ul>
+
+</div><div class="method_details_list">
+  <table class="source_code">
+    <tr>
+      <td>
+        <pre class="lines">
+
+
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50</pre>
+      </td>
+      <td>
+        <pre class="code"><span class="info file"># File 'lib/puppet/functions/oradb/is_oracle_patch_installed.rb', line 6</span>
+
+<span class='const'><span class='object_link'><a href="../Puppet.html" title="Puppet (module)">Puppet</a></span></span><span class='op'>::</span><span class='const'>Functions</span><span class='period'>.</span><span class='id identifier rubyid_create_function'>create_function</span><span class='lparen'>(</span><span class='symbol'>:&#39;oradb::is_oracle_patch_installed&#39;</span><span class='rparen'>)</span> <span class='kw'>do</span>
+  <span class='comment'># @param oracle_home_path Full path to the Oracle home directory.
+</span>  <span class='comment'># @param patch_id Oracle patch ID number.
+</span>  <span class='comment'># @return [Boolean] Whether the patch is installed.
+</span>  <span class='comment'># @example
+</span>  <span class='comment'>#   oradb::is_oracle_patch_installed(&#39;/opt/oracle/db/&#39;, &#39;1111&#39;) =&gt; true
+</span>
+  <span class='id identifier rubyid_dispatch'>dispatch</span> <span class='symbol'>:oracle_patch_installed</span> <span class='kw'>do</span>
+    <span class='id identifier rubyid_param'>param</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>String</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='symbol'>:oracle_home_path</span>
+    <span class='id identifier rubyid_param'>param</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>String</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='symbol'>:patch_id</span>
+    <span class='id identifier rubyid_return_type'>return_type</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>Boolean</span><span class='tstring_end'>&#39;</span></span>
+  <span class='kw'>end</span>
+
+  <span class='kw'>def</span> <span class='id identifier rubyid_oracle_patch_installed'>oracle_patch_installed</span><span class='lparen'>(</span><span class='id identifier rubyid_oracle_home_path'>oracle_home_path</span><span class='comma'>,</span> <span class='id identifier rubyid_patch_id'>patch_id</span><span class='rparen'>)</span>
+    <span class='id identifier rubyid_log'>log</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>Start of function</span><span class='tstring_end'>&#39;</span></span>
+
+    <span class='id identifier rubyid_patches'>patches</span> <span class='op'>=</span> <span class='id identifier rubyid_closure_scope'>closure_scope</span><span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>facts</span><span class='tstring_end'>&#39;</span></span><span class='rbracket'>]</span><span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>opatch_patches</span><span class='tstring_end'>&#39;</span></span><span class='rbracket'>]</span>
+
+    <span class='kw'>if</span> <span class='id identifier rubyid_patches'>patches</span> <span class='op'>==</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>NotFound</span><span class='tstring_end'>&#39;</span></span> <span class='op'>||</span> <span class='id identifier rubyid_patches'>patches</span><span class='period'>.</span><span class='id identifier rubyid_nil?'>nil?</span>
+      <span class='id identifier rubyid_log'>log</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>Return false: opatch_patches is empty</span><span class='tstring_end'>&#39;</span></span>
+      <span class='kw'>return</span> <span class='kw'>false</span>
+    <span class='kw'>end</span>
+
+    <span class='kw'>unless</span> <span class='id identifier rubyid_patches'>patches</span><span class='period'>.</span><span class='id identifier rubyid_key?'>key?</span><span class='lparen'>(</span><span class='id identifier rubyid_oracle_home_path'>oracle_home_path</span><span class='rparen'>)</span>
+      <span class='id identifier rubyid_log'>log</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_oracle_home_path'>oracle_home_path</span><span class='embexpr_end'>}</span><span class='tstring_content'> not found in patches facts, return false</span><span class='tstring_end'>&quot;</span></span>
+      <span class='kw'>return</span> <span class='kw'>false</span>
+    <span class='kw'>end</span>
+
+    <span class='id identifier rubyid_found'>found</span> <span class='op'>=</span> <span class='id identifier rubyid_patches'>patches</span><span class='lbracket'>[</span><span class='id identifier rubyid_oracle_home_path'>oracle_home_path</span><span class='rbracket'>]</span><span class='period'>.</span><span class='id identifier rubyid_find'>find</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_patch'>patch</span><span class='op'>|</span>
+      <span class='id identifier rubyid_patch'>patch</span><span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>patch_id</span><span class='tstring_end'>&#39;</span></span><span class='rbracket'>]</span> <span class='op'>==</span> <span class='id identifier rubyid_patch_id'>patch_id</span>
+    <span class='kw'>end</span>
+
+    <span class='id identifier rubyid_log'>log</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_oracle_home_path'>oracle_home_path</span><span class='embexpr_end'>}</span><span class='tstring_content'> check for </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_patch_id'>patch_id</span><span class='embexpr_end'>}</span><span class='tstring_content'> found </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_found'>found</span><span class='embexpr_end'>}</span><span class='tstring_end'>&quot;</span></span>
+
+    <span class='op'>!</span><span class='id identifier rubyid_found'>found</span><span class='period'>.</span><span class='id identifier rubyid_nil?'>nil?</span>
+  <span class='kw'>end</span>
+
+  <span class='kw'>def</span> <span class='id identifier rubyid_log'>log</span><span class='lparen'>(</span><span class='id identifier rubyid_msg'>msg</span><span class='rparen'>)</span>
+    <span class='const'><span class='object_link'><a href="../Puppet.html" title="Puppet (module)">Puppet</a></span></span><span class='op'>::</span><span class='const'>Util</span><span class='op'>::</span><span class='const'>Log</span><span class='period'>.</span><span class='id identifier rubyid_create'>create</span><span class='lparen'>(</span>
+      <span class='label'>level:</span> <span class='symbol'>:info</span><span class='comma'>,</span>
+      <span class='label'>message:</span> <span class='id identifier rubyid_msg'>msg</span><span class='comma'>,</span>
+      <span class='label'>source:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>oradb::is_oracle_patch_installed</span><span class='tstring_end'>&#39;</span></span>
+    <span class='rparen'>)</span>
+  <span class='kw'>end</span>
+<span class='kw'>end</span></pre>
+      </td>
+    </tr>
+  </table>
 </div>
 
-
+</div>
 </div>
 
       <div id="footer">

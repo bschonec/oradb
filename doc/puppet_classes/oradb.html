@@ -6,15 +6,15 @@
 <title>
   Puppet Class: oradb
   
-    &mdash; Documentation by YARD 0.9.16
+    &mdash; Documentation by YARD 0.9.49
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" charset="utf-8" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" charset="utf-8" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
-<script type="text/javascript" charset="utf-8">
+<script type="text/javascript">
   pathId = "puppet_classes::oradb";
   relpath = '../';
 </script>
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../puppet_class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -75,16 +77,239 @@
 <div class="docstring">
   <div class="discussion">
     
-<p>oradb</p>
-
-<p>oradb init class</p>
-
   </div>
 </div>
 
 
+
 <div class="tags">
+  <p class="tag_title">Parameters:</p>
+<ul class="param">
   
+    <li>
+      
+        <span class='name'>oracle_base</span>
+      
+      
+        <span class='type'>(<tt>Stdlib::Absolutepath</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>&#39;/app/oracle&#39;</tt>)</em>
+      
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>oracle_home</span>
+      
+      
+        <span class='type'>(<tt>Stdlib::Absolutepath</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>&#39;/app/oracle/product/11.2/db&#39;</tt>)</em>
+      
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>version</span>
+      
+      
+        <span class='type'>(<tt>Enum['11.2.0.1','11.2.0.3','11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.1', '18.0.0.0', '19.0.0.0']</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>&#39;19.0.0.0&#39;</tt>)</em>
+      
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>database_type</span>
+      
+      
+        <span class='type'>(<tt>Enum['SE', 'EE', 'SEONE', 'SE2', 'HP', 'XP', 'PE']</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>&#39;EE&#39;</tt>)</em>
+      
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>group_backup</span>
+      
+      
+        <span class='type'>(<tt>String</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>&#39;dba&#39;</tt>)</em>
+      
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>group_dg</span>
+      
+      
+        <span class='type'>(<tt>String</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>&#39;dba&#39;</tt>)</em>
+      
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>group_km</span>
+      
+      
+        <span class='type'>(<tt>String</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>&#39;dba&#39;</tt>)</em>
+      
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>group_rac</span>
+      
+      
+        <span class='type'>(<tt>String</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>&#39;dba&#39;</tt>)</em>
+      
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>temp_dir</span>
+      
+      
+        <span class='type'>(<tt>Stdlib::Absolutepath</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>&#39;/tmp&#39;</tt>)</em>
+      
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>download_dir</span>
+      
+      
+        <span class='type'>(<tt>Stdlib::Absolutepath</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>&#39;/var/tmp/install&#39;</tt>)</em>
+      
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>user_base_dir</span>
+      
+      
+        <span class='type'>(<tt>Stdlib::Absolutepath</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>&#39;/home&#39;</tt>)</em>
+      
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>group</span>
+      
+      
+        <span class='type'>(<tt>String</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>&#39;dba&#39;</tt>)</em>
+      
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>group_install</span>
+      
+      
+        <span class='type'>(<tt>String</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>&#39;oinstall&#39;</tt>)</em>
+      
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>group_oper</span>
+      
+      
+        <span class='type'>(<tt>String</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>&#39;oper&#39;</tt>)</em>
+      
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>user</span>
+      
+      
+        <span class='type'>(<tt>String</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>&#39;oracle&#39;</tt>)</em>
+      
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>module_mountpoint</span>
+      
+      
+        <span class='type'>(<tt>String</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>&#39;/fee/baz/oradb/&#39;</tt>)</em>
+      
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>foo</span>
+      
+      
+        <span class='type'>(<tt>String</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>&#39;/fee/baz/oradb/&#39;</tt>)</em>
+      
+      
+    </li>
+  
+</ul>
+
+
 
 </div><div class="method_details_list">
   <table class="source_code">
@@ -93,13 +318,49 @@
         <pre class="lines">
 
 
-6
-7</pre>
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45</pre>
       </td>
       <td>
-        <pre class="code"><span class="info file"># File 'manifests/init.pp', line 6</span>
+        <pre class="code"><span class="info file"># File 'manifests/init.pp', line 26</span>
 
-class oradb() {
+class oradb (
+  Stdlib::Absolutepath $oracle_base                                     = &#39;/app/oracle&#39;,
+  Stdlib::Absolutepath $oracle_home                                     = &#39;/app/oracle/product/11.2/db&#39;,
+  Enum[&#39;11.2.0.1&#39;,&#39;11.2.0.3&#39;,&#39;11.2.0.4&#39;,&#39;12.1.0.1&#39;,&#39;12.1.0.2&#39;,&#39;12.2.0.1&#39;, &#39;18.0.0.0&#39;, &#39;19.0.0.0&#39;] $version =  &#39;19.0.0.0&#39;,
+  Enum[&#39;SE&#39;, &#39;EE&#39;, &#39;SEONE&#39;, &#39;SE2&#39;, &#39;HP&#39;, &#39;XP&#39;, &#39;PE&#39;] $database_type                = &#39;EE&#39;,
+  String $group_backup                                                             = &#39;dba&#39;,
+  String $group_dg                                                                 = &#39;dba&#39;,
+  String $group_km                                                                 = &#39;dba&#39;,
+  String $group_rac                                                                = &#39;dba&#39;,
+  Stdlib::Absolutepath $temp_dir                                                   = &#39;/tmp&#39;,
+  Stdlib::Absolutepath $download_dir                                               = &#39;/var/tmp/install&#39;,
+  Stdlib::Absolutepath $user_base_dir                                              = &#39;/home&#39;,
+  String $group                                                                    = &#39;dba&#39;,
+  String $group_install                                                            = &#39;oinstall&#39;,
+  String $group_oper                                                               = &#39;oper&#39;,
+  String $user                                                                     = &#39;oracle&#39;,
+  String $module_mountpoint                                                        = &#39;/fee/baz/oradb/&#39;,
+  String $foo                                                                      = &#39;/fee/baz/oradb/&#39;,
+) {
 }</pre>
       </td>
     </tr>

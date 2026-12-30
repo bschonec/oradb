@@ -6,15 +6,15 @@
 <title>
   Defined Type: oradb::listener
   
-    &mdash; Documentation by YARD 0.9.16
+    &mdash; Documentation by YARD 0.9.49
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" charset="utf-8" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" charset="utf-8" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
-<script type="text/javascript" charset="utf-8">
+<script type="text/javascript">
   pathId = "puppet_defined_types::oradb::listener";
   relpath = '../';
 </script>
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../puppet_defined_type_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -72,24 +74,20 @@
 <h2>Overview</h2>
 <div class="docstring">
   <div class="discussion">
-    
-<p>listener</p>
-
+    <p>listener</p>
 <p>Oracle listener control</p>
-
   </div>
 </div>
+
 
 
 <div class="tags">
   
   <div class="examples">
-    <p class="tag_title">Examples:</p>
+    <h4 class="tag_title">Examples:</h4>
     
       
-        <p class="example_title"><div class='inline'>
-<p>listener configuration</p>
-</div></p>
+        <h5 class="example_title"><div class='inline'><p>listener configuration</p></div></h5>
       
       <pre class="example code"><code>
 oradb::listener{&#39;start listener&#39;:
@@ -110,16 +108,14 @@ oradb::listener{&#39;start listener&#39;:
         <span class='name'>oracle_base</span>
       
       
-        <span class='type'>(<tt>String</tt>)</span>
+        <span class='type'>(<tt>Optional[String]</tt>)</span>
       
       
         <em class="default">(defaults to: <tt>undef</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>full path to the Oracle Base directory</p>
-</div>
+        <div class='inline'><p>full path to the Oracle Base directory</p></div>
       
     </li>
   
@@ -128,16 +124,14 @@ oradb::listener{&#39;start listener&#39;:
         <span class='name'>oracle_home</span>
       
       
-        <span class='type'>(<tt>String</tt>)</span>
+        <span class='type'>(<tt>Optional[String]</tt>)</span>
       
       
         <em class="default">(defaults to: <tt>undef</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>full path to the Oracle Home directory inside Oracle Base</p>
-</div>
+        <div class='inline'><p>full path to the Oracle Home directory inside Oracle Base</p></div>
       
     </li>
   
@@ -153,9 +147,7 @@ oradb::listener{&#39;start listener&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>operating system user</p>
-</div>
+        <div class='inline'><p>operating system user</p></div>
       
     </li>
   
@@ -171,9 +163,7 @@ oradb::listener{&#39;start listener&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>the operating group name for using the oracle software</p>
-</div>
+        <div class='inline'><p>the operating group name for using the oracle software</p></div>
       
     </li>
   
@@ -189,9 +179,7 @@ oradb::listener{&#39;start listener&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>listener control action</p>
-</div>
+        <div class='inline'><p>listener control action</p></div>
       
     </li>
   
@@ -207,13 +195,12 @@ oradb::listener{&#39;start listener&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>the name of the listener</p>
-</div>
+        <div class='inline'><p>the name of the listener</p></div>
       
     </li>
   
 </ul>
+
 
 
 </div><div class="method_details_list">
@@ -238,22 +225,20 @@ oradb::listener{&#39;start listener&#39;:
 36
 37
 38
-39
-40</pre>
+39</pre>
       </td>
       <td>
         <pre class="code"><span class="info file"># File 'manifests/listener.pp', line 24</span>
 
-define oradb::listener( String $oracle_base                               = undef,
-                        String $oracle_home                               = undef,
-                        String $user                                      = lookup(&#39;oradb::user&#39;),
-                        String $group                                     = lookup(&#39;oradb::group&#39;),
-                        Enum[&#39;running&#39;, &#39;start&#39;, &#39;abort&#39;, &#39;stop&#39;] $action = &#39;start&#39;,
-                        String $listener_name                             = &#39;listener&#39;,
-)
-{
-
-  db_listener{ $title:
+define oradb::listener (
+  Optional[String] $oracle_base                               = undef,
+  Optional[String] $oracle_home                               = undef,
+  String $user                                      = lookup(&#39;oradb::user&#39;), # lint:ignore:lookup_in_parameter
+  String $group                                     = lookup(&#39;oradb::group&#39;), # lint:ignore:lookup_in_parameter
+  Enum[&#39;running&#39;, &#39;start&#39;, &#39;abort&#39;, &#39;stop&#39;] $action = &#39;start&#39;,
+  String $listener_name                             = &#39;listener&#39;,
+) {
+  db_listener { $title:
     ensure          =&gt; $action,
     oracle_base_dir =&gt; $oracle_base,
     oracle_home_dir =&gt; $oracle_home,

@@ -6,15 +6,15 @@
 <title>
   Defined Type: oradb::opatchupgrade
   
-    &mdash; Documentation by YARD 0.9.16
+    &mdash; Documentation by YARD 0.9.49
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" charset="utf-8" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" charset="utf-8" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
-<script type="text/javascript" charset="utf-8">
+<script type="text/javascript">
   pathId = "puppet_defined_types::oradb::opatchupgrade";
   relpath = '../';
 </script>
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../puppet_defined_type_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -72,24 +74,20 @@
 <h2>Overview</h2>
 <div class="docstring">
   <div class="discussion">
-    
-<p>opatchupgrade</p>
-
+    <p>opatchupgrade</p>
 <p>upgrades oracle opatch of an Oracle Home</p>
-
   </div>
 </div>
+
 
 
 <div class="tags">
   
   <div class="examples">
-    <p class="tag_title">Examples:</p>
+    <h4 class="tag_title">Examples:</h4>
     
       
-        <p class="example_title"><div class='inline'>
-<p>opatch upgrade</p>
-</div></p>
+        <h5 class="example_title"><div class='inline'><p>opatch upgrade</p></div></h5>
       
       <pre class="example code"><code>
 oradb::opatchupgrade{&#39;112000_opatch_upgrade&#39;:
@@ -113,16 +111,14 @@ oradb::opatchupgrade{&#39;112000_opatch_upgrade&#39;:
         <span class='name'>oracle_home</span>
       
       
-        <span class='type'>(<tt>String</tt>)</span>
+        <span class='type'>(<tt>Optional[String]</tt>)</span>
       
       
         <em class="default">(defaults to: <tt>undef</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>full path to the Oracle Home directory</p>
-</div>
+        <div class='inline'><p>full path to the Oracle Home directory</p></div>
       
     </li>
   
@@ -138,9 +134,7 @@ oradb::opatchupgrade{&#39;112000_opatch_upgrade&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>operating system user</p>
-</div>
+        <div class='inline'><p>operating system user</p></div>
       
     </li>
   
@@ -156,9 +150,7 @@ oradb::opatchupgrade{&#39;112000_opatch_upgrade&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>the operating group name for using the oracle software</p>
-</div>
+        <div class='inline'><p>the operating group name for using the oracle software</p></div>
       
     </li>
   
@@ -174,9 +166,7 @@ oradb::opatchupgrade{&#39;112000_opatch_upgrade&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>location for installation files used by this module</p>
-</div>
+        <div class='inline'><p>location for installation files used by this module</p></div>
       
     </li>
   
@@ -192,9 +182,7 @@ oradb::opatchupgrade{&#39;112000_opatch_upgrade&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>the location where the installation software is available</p>
-</div>
+        <div class='inline'><p>the location where the installation software is available</p></div>
       
     </li>
   
@@ -203,16 +191,14 @@ oradb::opatchupgrade{&#39;112000_opatch_upgrade&#39;:
         <span class='name'>patch_file</span>
       
       
-        <span class='type'>(<tt>String</tt>)</span>
+        <span class='type'>(<tt>Optional[String]</tt>)</span>
       
       
         <em class="default">(defaults to: <tt>undef</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>the opatch upgrade patch file</p>
-</div>
+        <div class='inline'><p>the opatch upgrade patch file</p></div>
       
     </li>
   
@@ -228,9 +214,7 @@ oradb::opatchupgrade{&#39;112000_opatch_upgrade&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>oracle support csi number</p>
-</div>
+        <div class='inline'><p>oracle support csi number</p></div>
       
     </li>
   
@@ -246,9 +230,7 @@ oradb::opatchupgrade{&#39;112000_opatch_upgrade&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>oracle support id</p>
-</div>
+        <div class='inline'><p>oracle support id</p></div>
       
     </li>
   
@@ -257,16 +239,14 @@ oradb::opatchupgrade{&#39;112000_opatch_upgrade&#39;:
         <span class='name'>opversion</span>
       
       
-        <span class='type'>(<tt>String</tt>)</span>
+        <span class='type'>(<tt>Optional[String]</tt>)</span>
       
       
         <em class="default">(defaults to: <tt>undef</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>opatch version of current patch</p>
-</div>
+        <div class='inline'><p>opatch version of current patch</p></div>
       
     </li>
   
@@ -286,6 +266,7 @@ oradb::opatchupgrade{&#39;112000_opatch_upgrade&#39;:
 </ul>
 
 
+
 </div><div class="method_details_list">
   <table class="source_code">
     <tr>
@@ -293,7 +274,6 @@ oradb::opatchupgrade{&#39;112000_opatch_upgrade&#39;:
         <pre class="lines">
 
 
-30
 31
 32
 33
@@ -414,25 +394,25 @@ oradb::opatchupgrade{&#39;112000_opatch_upgrade&#39;:
 148</pre>
       </td>
       <td>
-        <pre class="code"><span class="info file"># File 'manifests/opatchupgrade.pp', line 30</span>
+        <pre class="code"><span class="info file"># File 'manifests/opatchupgrade.pp', line 31</span>
 
-define oradb::opatchupgrade(
-  String $oracle_home               = undef,
-  String $patch_file                = undef,
+define oradb::opatchupgrade (
+  Optional[String] $oracle_home               = undef,
+  Optional[String] $patch_file                = undef,
   Optional[Integer] $csi_number     = undef,
   Optional[String] $support_id      = undef,
-  String $opversion                 = undef,
-  String $user                      = lookup(&#39;oradb::user&#39;),
-  String $group                     = lookup(&#39;oradb::group&#39;),
-  String $download_dir              = lookup(&#39;oradb::download_dir&#39;),
-  String $puppet_download_mnt_point = lookup(&#39;oradb::module_mountpoint&#39;),
+  Optional[String] $opversion                 = undef,
+  String $user                      = lookup(&#39;oradb::user&#39;), # lint:ignore:lookup_in_parameter
+  String $group                     = lookup(&#39;oradb::group&#39;), # lint:ignore:lookup_in_parameter
+  String $download_dir              = lookup(&#39;oradb::download_dir&#39;), # lint:ignore:lookup_in_parameter
+  String $puppet_download_mnt_point = lookup(&#39;oradb::module_mountpoint&#39;), # lint:ignore:lookup_in_parameter
   Boolean $remote_file              = true,
-){
+) {
   $exec_path = lookup(&#39;oradb::exec_path&#39;)
   $patch_dir = &quot;${oracle_home}/OPatch&quot;
 
   $supported_db_kernels = join( lookup(&#39;oradb::kernels&#39;), &#39;|&#39;)
-  if ( $facts[&#39;kernel&#39;] in $supported_db_kernels == false){
+  if ( $facts[&#39;kernel&#39;] in $supported_db_kernels == false) {
     fail(&quot;Unrecognized operating system, please use it on a ${supported_db_kernels} host&quot;)
   }
 
@@ -442,15 +422,15 @@ define oradb::opatchupgrade(
   if $installed_version == $opversion {
     $continue = false
   } else {
-    notify {&quot;oradb::opatchupgrade ${title} ${installed_version} installed - performing upgrade&quot;:}
+    notify { &quot;oradb::opatchupgrade ${title} ${installed_version} installed - performing upgrade&quot;: }
     $continue = true
   }
 
   if ( $continue ) {
     if $remote_file == true {
       if ! defined(File[&quot;${download_dir}/${patch_file}&quot;]) {
-        file {&quot;${download_dir}/${patch_file}&quot;:
-          ensure =&gt; present,
+        file { &quot;${download_dir}/${patch_file}&quot;:
+          ensure =&gt; file,
           path   =&gt; &quot;${download_dir}/${patch_file}&quot;,
           source =&gt; &quot;${puppet_download_mnt_point}/${patch_file}&quot;,
           mode   =&gt; &#39;0775&#39;,
@@ -469,7 +449,7 @@ define oradb::opatchupgrade(
         }
 
         if $remote_file == true {
-          exec { &quot;extract opatch ${title} ${patch_file}&quot;:
+          exec { &quot;extract opatch ${title} ${patch_file}&quot;: # lint:ignore:exec_idempotency
             command   =&gt; &quot;unzip -o ${download_dir}/${patch_file} -d ${oracle_home}&quot;,
             path      =&gt; $exec_path,
             user      =&gt; $user,
@@ -478,7 +458,7 @@ define oradb::opatchupgrade(
             require   =&gt; [File[&quot;${download_dir}/${patch_file}&quot;],File[$patch_dir]],
           }
         } else {
-          exec { &quot;extract opatch ${title} ${patch_file}&quot;:
+          exec { &quot;extract opatch ${title} ${patch_file}&quot;: # lint:ignore:exec_idempotency
             command   =&gt; &quot;unzip -o ${puppet_download_mnt_point}/${patch_file} -d ${oracle_home}&quot;,
             path      =&gt; $exec_path,
             user      =&gt; $user,
@@ -491,7 +471,7 @@ define oradb::opatchupgrade(
         # version lower than, do emocmrsp
         if ( versioncmp($opversion, &#39;12.2.0.1.5&#39;) == -1 ) {
           if ( $csi_number != undef and support_id != undef ) {
-            exec { &quot;exec emocmrsp ${title} ${opversion}&quot;:
+            exec { &quot;exec emocmrsp ${title} ${opversion}&quot;: # lint:ignore:exec_idempotency
               cwd       =&gt; $patch_dir,
               command   =&gt; &quot;${patch_dir}/ocm/bin/emocmrsp -repeater NONE ${csi_number} ${support_id}&quot;,
               path      =&gt; $exec_path,
@@ -501,7 +481,6 @@ define oradb::opatchupgrade(
               require   =&gt; Exec[&quot;extract opatch ${title} ${patch_file}&quot;],
             }
           } else {
-
             if ! defined(Package[&#39;expect&#39;]) {
               package { &#39;expect&#39;:
                 ensure =&gt; present,
@@ -509,22 +488,22 @@ define oradb::opatchupgrade(
             }
 
             file { &quot;${download_dir}/opatch_upgrade_${title}_${opversion}.ksh&quot;:
-              ensure  =&gt; present,
+              ensure  =&gt; file,
               content =&gt; epp(&#39;oradb/ocm.rsp.epp&#39;, { &#39;patchDir&#39; =&gt; $patch_dir }),
               mode    =&gt; &#39;0775&#39;,
               owner   =&gt; $user,
               group   =&gt; $group,
             }
 
-            exec { &quot;ksh ${download_dir}/opatch_upgrade_${title}_${opversion}.ksh&quot;:
+            exec { &quot;ksh ${download_dir}/opatch_upgrade_${title}_${opversion}.ksh&quot;: # lint:ignore:exec_idempotency
               cwd       =&gt; $patch_dir,
               path      =&gt; $exec_path,
               user      =&gt; $user,
               group     =&gt; $group,
               logoutput =&gt; true,
               require   =&gt; [File[&quot;${download_dir}/opatch_upgrade_${title}_${opversion}.ksh&quot;],
-                            Exec[&quot;extract opatch ${title} ${patch_file}&quot;],
-                            Package[&#39;expect&#39;],],
+                Exec[&quot;extract opatch ${title} ${patch_file}&quot;],
+              Package[&#39;expect&#39;],],
             }
           }
         }

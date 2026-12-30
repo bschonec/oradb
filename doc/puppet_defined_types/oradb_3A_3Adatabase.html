@@ -6,15 +6,15 @@
 <title>
   Defined Type: oradb::database
   
-    &mdash; Documentation by YARD 0.9.16
+    &mdash; Documentation by YARD 0.9.49
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" charset="utf-8" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" charset="utf-8" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
-<script type="text/javascript" charset="utf-8">
+<script type="text/javascript">
   pathId = "puppet_defined_types::oradb::database";
   relpath = '../';
 </script>
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../puppet_defined_type_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -72,24 +74,20 @@
 <h2>Overview</h2>
 <div class="docstring">
   <div class="discussion">
-    
-<p>database</p>
-
+    <p>database</p>
 <p>add or destroys a (container) database</p>
-
   </div>
 </div>
+
 
 
 <div class="tags">
   
   <div class="examples">
-    <p class="tag_title">Examples:</p>
+    <h4 class="tag_title">Examples:</h4>
     
       
-        <p class="example_title"><div class='inline'>
-<p>creates a database</p>
-</div></p>
+        <h5 class="example_title"><div class='inline'><p>creates a database</p></div></h5>
       
       <pre class="example code"><code>
 oradb::database{ &#39;testDb&#39;:
@@ -155,16 +153,14 @@ oradb::database{ &#39;oraDb&#39;:
         <span class='name'>oracle_base</span>
       
       
-        <span class='type'>(<tt>String</tt>)</span>
+        <span class='type'>(<tt>Any</tt>)</span>
       
       
-        <em class="default">(defaults to: <tt>undef</tt>)</em>
+        <em class="default">(defaults to: <tt>$oradb::oracle_base</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>full path to the Oracle Base directory</p>
-</div>
+        <div class='inline'><p>full path to the Oracle Base directory</p></div>
       
     </li>
   
@@ -173,16 +169,14 @@ oradb::database{ &#39;oraDb&#39;:
         <span class='name'>oracle_home</span>
       
       
-        <span class='type'>(<tt>String</tt>)</span>
+        <span class='type'>(<tt>Any</tt>)</span>
       
       
-        <em class="default">(defaults to: <tt>undef</tt>)</em>
+        <em class="default">(defaults to: <tt>$oradb::oracle_home</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>full path to the Oracle Home directory inside Oracle Base</p>
-</div>
+        <div class='inline'><p>full path to the Oracle Home directory inside Oracle Base</p></div>
       
     </li>
   
@@ -198,9 +192,7 @@ oradb::database{ &#39;oraDb&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>database listener port number</p>
-</div>
+        <div class='inline'><p>database listener port number</p></div>
       
     </li>
   
@@ -212,13 +204,11 @@ oradb::database{ &#39;oraDb&#39;:
         <span class='type'>(<tt>String</tt>)</span>
       
       
-        <em class="default">(defaults to: <tt>lookup(&#39;oradb::user&#39;)</tt>)</em>
+        <em class="default">(defaults to: <tt>$oradb::user</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>operating system user</p>
-</div>
+        <div class='inline'><p>operating system user</p></div>
       
     </li>
   
@@ -230,13 +220,11 @@ oradb::database{ &#39;oraDb&#39;:
         <span class='type'>(<tt>String</tt>)</span>
       
       
-        <em class="default">(defaults to: <tt>lookup(&#39;oradb::group&#39;)</tt>)</em>
+        <em class="default">(defaults to: <tt>$oradb::group</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>the operating group name for using the oracle software</p>
-</div>
+        <div class='inline'><p>the operating group name for using the oracle software</p></div>
       
     </li>
   
@@ -248,13 +236,11 @@ oradb::database{ &#39;oraDb&#39;:
         <span class='type'>(<tt>String</tt>)</span>
       
       
-        <em class="default">(defaults to: <tt>lookup(&#39;oradb::download_dir&#39;)</tt>)</em>
+        <em class="default">(defaults to: <tt>$oradb::download_dir</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>location for installation files used by this module</p>
-</div>
+        <div class='inline'><p>location for installation files used by this module</p></div>
       
     </li>
   
@@ -266,13 +252,11 @@ oradb::database{ &#39;oraDb&#39;:
         <span class='type'>(<tt>String</tt>)</span>
       
       
-        <em class="default">(defaults to: <tt>lookup(&#39;oradb::module_mountpoint&#39;)</tt>)</em>
+        <em class="default">(defaults to: <tt>$oradb::module_mountpoint</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>the location where the installation software is available</p>
-</div>
+        <div class='inline'><p>the location where the installation software is available</p></div>
       
     </li>
   
@@ -281,16 +265,14 @@ oradb::database{ &#39;oraDb&#39;:
         <span class='name'>version</span>
       
       
-        <span class='type'>(<tt>Enum['11.2', '12.1', '12.2']</tt>)</span>
+        <span class='type'>(<tt>Enum['11.2', '12.1', '12.2', '18.3', '19.3']</tt>)</span>
       
       
-        <em class="default">(defaults to: <tt>lookup(&#39;oradb::version&#39;)</tt>)</em>
+        <em class="default">(defaults to: <tt>&#39;11.2&#39;</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>Oracle installation version</p>
-</div>
+        <div class='inline'><p>Oracle installation version</p></div>
       
     </li>
   
@@ -302,13 +284,11 @@ oradb::database{ &#39;oraDb&#39;:
         <span class='type'>(<tt>Enum['create','delete']</tt>)</span>
       
       
-        <em class="default">(defaults to: <tt>lookup(&#39;oradb::database::action&#39;)</tt>)</em>
+        <em class="default">(defaults to: <tt>&#39;create&#39;</tt>)</em>
       
       
         &mdash;
-        <div class='inline'>
-<p>create or delete the database</p>
-</div>
+        <div class='inline'><p>create or delete the database</p></div>
       
     </li>
   
@@ -324,9 +304,7 @@ oradb::database{ &#39;oraDb&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>dbt template for your own full database configution</p>
-</div>
+        <div class='inline'><p>dbt template for your own full database configution</p></div>
       
     </li>
   
@@ -342,9 +320,7 @@ oradb::database{ &#39;oraDb&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>seeded template name</p>
-</div>
+        <div class='inline'><p>seeded template name</p></div>
       
     </li>
   
@@ -360,9 +336,7 @@ oradb::database{ &#39;oraDb&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>variables which you can use in your dbt template</p>
-</div>
+        <div class='inline'><p>variables which you can use in your dbt template</p></div>
       
     </li>
   
@@ -378,9 +352,7 @@ oradb::database{ &#39;oraDb&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>database name</p>
-</div>
+        <div class='inline'><p>database name</p></div>
       
     </li>
   
@@ -396,9 +368,7 @@ oradb::database{ &#39;oraDb&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>database domain name</p>
-</div>
+        <div class='inline'><p>database domain name</p></div>
       
     </li>
   
@@ -414,9 +384,7 @@ oradb::database{ &#39;oraDb&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>sys username password</p>
-</div>
+        <div class='inline'><p>sys username password</p></div>
       
     </li>
   
@@ -432,9 +400,7 @@ oradb::database{ &#39;oraDb&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>system username password</p>
-</div>
+        <div class='inline'><p>system username password</p></div>
       
     </li>
   
@@ -450,9 +416,7 @@ oradb::database{ &#39;oraDb&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>full path to for the Datafiles location</p>
-</div>
+        <div class='inline'><p>full path to for the Datafiles location</p></div>
       
     </li>
   
@@ -468,9 +432,7 @@ oradb::database{ &#39;oraDb&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>full path to for the recovery area destination location</p>
-</div>
+        <div class='inline'><p>full path to for the recovery area destination location</p></div>
       
     </li>
   
@@ -512,9 +474,7 @@ oradb::database{ &#39;oraDb&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>database parameters</p>
-</div>
+        <div class='inline'><p>database parameters</p></div>
       
     </li>
   
@@ -530,9 +490,7 @@ oradb::database{ &#39;oraDb&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>add sample schemas</p>
-</div>
+        <div class='inline'><p>add sample schemas</p></div>
       
     </li>
   
@@ -678,9 +636,7 @@ oradb::database{ &#39;oraDb&#39;:
       
       
         &mdash;
-        <div class='inline'>
-<p>configure as a 12c container database which allows plugleable databases</p>
-</div>
+        <div class='inline'><p>configure as a 12c container database which allows plugleable databases</p></div>
       
     </li>
   
@@ -702,7 +658,7 @@ oradb::database{ &#39;oraDb&#39;:
         <span class='name'>timeout</span>
       
       
-        <span class='type'>(<tt>Optional[Integer]</tt>)</span>
+        <span class='type'>(<tt>Integer</tt>)</span>
       
       
         <em class="default">(defaults to: <tt>0</tt>)</em>
@@ -713,6 +669,7 @@ oradb::database{ &#39;oraDb&#39;:
 </ul>
 
 
+
 </div><div class="method_details_list">
   <table class="source_code">
     <tr>
@@ -720,8 +677,6 @@ oradb::database{ &#39;oraDb&#39;:
         <pre class="lines">
 
 
-96
-97
 98
 99
 100
@@ -966,49 +921,47 @@ oradb::database{ &#39;oraDb&#39;:
 339</pre>
       </td>
       <td>
-        <pre class="code"><span class="info file"># File 'manifests/database.pp', line 96</span>
+        <pre class="code"><span class="info file"># File 'manifests/database.pp', line 98</span>
 
-define oradb::database(
-  String $oracle_base                                             = undef,
-  String $oracle_home                                             = undef,
-  Enum[&#39;11.2&#39;, &#39;12.1&#39;, &#39;12.2&#39;] $version                           = lookup(&#39;oradb::version&#39;),
-  String $user                                                    = lookup(&#39;oradb::user&#39;),
-  String $group                                                   = lookup(&#39;oradb::group&#39;),
-  String $download_dir                                            = lookup(&#39;oradb::download_dir&#39;),
-  Enum[&#39;create&#39;,&#39;delete&#39;] $action                                 = lookup(&#39;oradb::database::action&#39;),
+define oradb::database (
+  $oracle_base                                             = $oradb::oracle_base,
+  $oracle_home                                             = $oradb::oracle_home,
+  Enum[&#39;11.2&#39;, &#39;12.1&#39;, &#39;12.2&#39;, &#39;18.3&#39;, &#39;19.3&#39;] $version           = &#39;11.2&#39;,
+  String $user                                                    = $oradb::user,
+  String $group                                                   = $oradb::group,
+  String $download_dir                                            = $oradb::download_dir,
+  Enum[&#39;create&#39;,&#39;delete&#39;] $action                                 = &#39;create&#39;,
   Optional[String] $template                                      = undef,
   Optional[String] $template_seeded                               = undef,
   Optional[Hash] $template_variables                              = undef, # for dbt template
-  String $db_name                                                 = lookup(&#39;oradb::database_name&#39;),
+  String $db_name                                                 = lookup(&#39;oradb::database_name&#39;), # lint:ignore:lookup_in_parameter
   Optional[String] $db_domain                                     = undef,
-  Integer $db_port                                                = lookup(&#39;oradb::listener_port&#39;),
-  String $sys_password                                            = lookup(&#39;oradb::default::password&#39;),
-  String $system_password                                         = lookup(&#39;oradb::default::password&#39;),
+  Integer $db_port                                                = lookup(&#39;oradb::listener_port&#39;), # lint:ignore:lookup_in_parameter
+  String $sys_password                                            = lookup(&#39;oradb::default::password&#39;), # lint:ignore:lookup_in_parameter
+  String $system_password                                         = lookup(&#39;oradb::default::password&#39;), # lint:ignore:lookup_in_parameter
   Optional[String] $data_file_destination                         = undef,
   Optional[String] $recovery_area_destination                     = undef,
-  String $character_set                                           = lookup(&#39;oradb::database::character_set&#39;),
-  String $nationalcharacter_set                                   = lookup(&#39;oradb::database::nationalcharacter_set&#39;),
+  String $character_set                                           = lookup(&#39;oradb::database::character_set&#39;), # lint:ignore:lookup_in_parameter
+  String $nationalcharacter_set                                   = lookup(&#39;oradb::database::nationalcharacter_set&#39;), # lint:ignore:lookup_in_parameter
   Optional[Hash] $init_params                                     = undef,
-  String $sample_schema                                           = lookup(&#39;oradb::database::sample_schema&#39;),
-  Integer $memory_percentage                                      = lookup(&#39;oradb::database::memory_percentage&#39;),
-  Integer $memory_total                                           = lookup(&#39;oradb::database::memory_total&#39;),
-  Enum[&#39;MULTIPURPOSE&#39;, &#39;DATA_WAREHOUSING&#39;, &#39;OLTP&#39;] $database_type = lookup(&#39;oradb::database::database_type&#39;),
-  Enum[&#39;NONE&#39;, &#39;CENTRAL&#39;, &#39;LOCAL&#39;, &#39;ALL&#39;] $em_configuration       = lookup(&#39;oradb::database::em_configuration&#39;),
+  String $sample_schema                                           = lookup(&#39;oradb::database::sample_schema&#39;), # lint:ignore:lookup_in_parameter
+  Integer $memory_percentage                                      = lookup(&#39;oradb::database::memory_percentage&#39;), # lint:ignore:lookup_in_parameter
+  Integer $memory_total                                           = lookup(&#39;oradb::database::memory_total&#39;), # lint:ignore:lookup_in_parameter
+  Enum[&#39;MULTIPURPOSE&#39;, &#39;DATA_WAREHOUSING&#39;, &#39;OLTP&#39;] $database_type = lookup(&#39;oradb::database::database_type&#39;), # lint:ignore:lookup_in_parameter
+  Enum[&#39;NONE&#39;, &#39;CENTRAL&#39;, &#39;LOCAL&#39;, &#39;ALL&#39;] $em_configuration       = lookup(&#39;oradb::database::em_configuration&#39;), # lint:ignore:lookup_in_parameter
   Optional[Enum[&#39;FS&#39;, &#39;CFS&#39;, &#39;ASM&#39;]] $storage_type                = undef,
-  String $asm_snmp_password                                       = lookup(&#39;oradb::default::password&#39;),
-  String $db_snmp_password                                        = lookup(&#39;oradb::default::password&#39;),
-  String $asm_diskgroup                                           = lookup(&#39;oradb::database::asm_diskgroup&#39;),
+  String $asm_snmp_password                                       = lookup(&#39;oradb::default::password&#39;), # lint:ignore:lookup_in_parameter
+  String $db_snmp_password                                        = lookup(&#39;oradb::default::password&#39;), # lint:ignore:lookup_in_parameter
+  String $asm_diskgroup                                           = lookup(&#39;oradb::database::asm_diskgroup&#39;), # lint:ignore:lookup_in_parameter
   Optional[String] $recovery_diskgroup                            = undef,
   Optional[String] $cluster_nodes                                 = undef, # comma separated list with at first the local and at second the remode host e.g. &quot;racnode1,racnode2&quot;
   Boolean $container_database                                     = false, # 12.1 feature for pluggable database
-  String $puppet_download_mnt_point                               = lookup(&#39;oradb::module_mountpoint&#39;),
+  String $puppet_download_mnt_point                               = $oradb::module_mountpoint,
   Boolean $automatic_memory_management                            = true, # for 12.2 , choose false when more than 4gb memory
-  Optional[Integer] $timeout                                      = 0,
-)
-{
-
+  Integer $timeout                                      = 0,
+) {
   $supported_db_kernels = join( lookup(&#39;oradb::kernels&#39;), &#39;|&#39;)
-  if ( $::kernel in $supported_db_kernels == false){
+  if ( $facts[&#39;kernel&#39;] in $supported_db_kernels == false) {
     fail(&quot;Unrecognized operating system, please use it on a ${supported_db_kernels} host&quot;)
   }
 
@@ -1032,7 +985,7 @@ define oradb::database(
     fail(&#39;Unrecognized storageType&#39;)
   }
 
-  if ( $version == &#39;11.2&#39; and $container_database == true ){
+  if ( $version == &#39;11.2&#39; and $container_database == true ) {
     fail(&#39;container or pluggable database is not supported on version 11.2&#39;)
   }
 
@@ -1044,17 +997,12 @@ define oradb::database(
   $user_base = lookup(&#39;oradb::user_base_dir&#39;)
   $user_home = &quot;${user_base}/${user}&quot;
 
-  if (is_hash($init_params) or is_string($init_params)) {
-    if is_hash($init_params) {
-      $init_params_array = sort(join_keys_to_values($init_params, &#39;=&#39;))
-      $sanitized_init_params = join($init_params_array,&#39;,&#39;)
-    } else {
-      $sanitized_init_params = $init_params
-    }
+  if $init_params {
+    $init_params_array = sort(join_keys_to_values($init_params, &#39;=&#39;))
   } else {
-    fail &#39;init_params only supports a String or a Hash as value type&#39;
+    $init_params_array = []
   }
-
+  $sanitized_init_params = join($init_params_array,&#39;,&#39;)
   $sanitized_title = regsubst($title, &#39;[^a-zA-Z0-9.-]&#39;, &#39;_&#39;, &#39;G&#39;)
 
   if $db_domain {
@@ -1065,32 +1013,32 @@ define oradb::database(
 
   if ! defined(File[&quot;${download_dir}/database_${sanitized_title}.rsp&quot;]) {
     file { &quot;${download_dir}/database_${sanitized_title}.rsp&quot;:
-      ensure  =&gt; present,
+      ensure  =&gt; file,
       content =&gt; epp(&quot;oradb/dbca_${version}.rsp.epp&quot;,
-                    { &#39;operationType&#39;               =&gt; $operation_type,
-                      &#39;globaldb_name&#39;               =&gt; $globaldb_name,
-                      &#39;db_name&#39;                     =&gt; $db_name,
-                      &#39;cluster_nodes&#39;               =&gt; $cluster_nodes,
-                      &#39;sys_password&#39;                =&gt; $sys_password,
-                      &#39;system_password&#39;             =&gt; $system_password,
-                      &#39;em_configuration&#39;            =&gt; $em_configuration,
-                      &#39;db_snmp_password&#39;            =&gt; $db_snmp_password,
-                      &#39;data_file_destination&#39;       =&gt; $data_file_destination,
-                      &#39;recovery_area_destination&#39;   =&gt; $recovery_area_destination,
-                      &#39;storage_type&#39;                =&gt; $storage_type,
-                      &#39;asm_diskgroup&#39;               =&gt; $asm_diskgroup,
-                      &#39;asm_snmp_password&#39;           =&gt; $asm_snmp_password,
-                      &#39;recovery_diskgroup&#39;          =&gt; $recovery_diskgroup,
-                      &#39;character_set&#39;               =&gt; $character_set,
-                      &#39;nationalcharacter_set&#39;       =&gt; $nationalcharacter_set,
-                      &#39;sanitizedInitParams&#39;         =&gt; $sanitized_init_params,
-                      &#39;sample_schema&#39;               =&gt; $sample_schema,
-                      &#39;memory_percentage&#39;           =&gt; $memory_percentage,
-                      &#39;database_type&#39;               =&gt; $database_type,
-                      &#39;memory_total&#39;                =&gt; $memory_total,
-                      &#39;db_port&#39;                     =&gt; $db_port,
-                      &#39;container_database&#39;          =&gt; $container_database,
-                      &#39;automatic_memory_management&#39; =&gt; $automatic_memory_management }),
+        { &#39;operationType&#39;             =&gt; $operation_type,
+          &#39;globaldb_name&#39;             =&gt; $globaldb_name,
+          &#39;db_name&#39;                   =&gt; $db_name,
+          &#39;cluster_nodes&#39;             =&gt; $cluster_nodes,
+          &#39;sys_password&#39;              =&gt; $sys_password,
+          &#39;system_password&#39;           =&gt; $system_password,
+          &#39;em_configuration&#39;          =&gt; $em_configuration,
+          &#39;db_snmp_password&#39;          =&gt; $db_snmp_password,
+          &#39;data_file_destination&#39;     =&gt; $data_file_destination,
+          &#39;recovery_area_destination&#39; =&gt; $recovery_area_destination,
+          &#39;storage_type&#39;              =&gt; $storage_type,
+          &#39;asm_diskgroup&#39;             =&gt; $asm_diskgroup,
+          &#39;asm_snmp_password&#39;         =&gt; $asm_snmp_password,
+          &#39;recovery_diskgroup&#39;        =&gt; $recovery_diskgroup,
+          &#39;character_set&#39;             =&gt; $character_set,
+          &#39;nationalcharacter_set&#39;     =&gt; $nationalcharacter_set,
+          &#39;sanitizedInitParams&#39;       =&gt; $sanitized_init_params,
+          &#39;sample_schema&#39;             =&gt; $sample_schema,
+          &#39;memory_percentage&#39;         =&gt; $memory_percentage,
+          &#39;database_type&#39;             =&gt; $database_type,
+          &#39;memory_total&#39;              =&gt; $memory_total,
+          &#39;db_port&#39;                   =&gt; $db_port,
+          &#39;container_database&#39;        =&gt; $container_database,
+      &#39;automatic_memory_management&#39;   =&gt; $automatic_memory_management }),
       mode    =&gt; &#39;0770&#39;,
       owner   =&gt; $user,
       group   =&gt; $group,
@@ -1103,7 +1051,7 @@ define oradb::database(
   } elsif ( $template ) {
     $templatename = &quot;${download_dir}/${template}_${sanitized_title}.dbt&quot;
     file { $templatename:
-      ensure  =&gt; present,
+      ensure  =&gt; file,
       content =&gt; template(&quot;${puppet_download_mnt_point}/${template}.dbt.erb&quot;),
       mode    =&gt; &#39;0775&#39;,
       owner   =&gt; $user,
@@ -1123,10 +1071,9 @@ define oradb::database(
 
   if $action == &#39;create&#39; {
     if ( $templatename ) {
-
       if ( $template_variables != undef ) {
         file { &quot;${download_dir}/vars_${sanitized_title}.txt&quot;:
-          ensure  =&gt; present,
+          ensure  =&gt; file,
           content =&gt; epp(&#39;oradb/dbca_vars.epp&#39;, { &#39;vars&#39; =&gt; $template_variables }),
           mode    =&gt; &#39;0775&#39;,
           owner   =&gt; $user,
@@ -1171,10 +1118,15 @@ define oradb::database(
         $command_storage = &#39;&#39;
       }
 
-      $command = &quot;${command_pre} ${command_storage} ${command_data_file} ${command_var} ${command_init} ${command_nodes} ${elevation_suffix}&quot;
+      if ( $automatic_memory_management == false ) {
+        $command_amm = &#39;-automaticMemoryManagement false&#39;
+      } else {
+        $command_amm = &#39;&#39;
+      }
 
+      $command = &quot;${command_pre} ${command_amm} ${command_storage} ${command_data_file} ${command_var} ${command_init} ${command_nodes} ${elevation_suffix}&quot;
     } else {
-      if ( $version == &#39;12.2&#39; ) {
+      if ( $version in [&#39;12.2&#39;,&#39;18.3&#39;,&#39;19.3&#39;]) {
         $command = &quot;${elevation_prefix}${oracle_home}/bin/dbca -silent -createDatabase -responseFile ${download_dir}/database_${sanitized_title}.rsp${elevation_suffix}&quot;
       } else {
         $command = &quot;${elevation_prefix}${oracle_home}/bin/dbca -silent -responseFile ${download_dir}/database_${sanitized_title}.rsp${elevation_suffix}&quot;
@@ -1191,9 +1143,10 @@ define oradb::database(
       cwd         =&gt; $oracle_base,
       environment =&gt; [&quot;USER=${user}&quot;,],
       logoutput   =&gt; true,
+      returns     =&gt; [6,0],
     }
   } elsif $action == &#39;delete&#39; {
-    if ( $version == &#39;12.2&#39; ) {
+    if ( $version in [&#39;12.2&#39;,&#39;18.3&#39;,&#39;19.3&#39;]) {
       $command = &quot;${oracle_home}/bin/dbca -silent -deleteDatabase -sourceDB ${db_name} -sysDBAUserName sys -sysDBAPassword ${sys_password}&quot;
     } else {
       $command = &quot;${oracle_home}/bin/dbca -silent -responseFile ${download_dir}/database_${sanitized_title}.rsp&quot;
