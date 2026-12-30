@@ -1,4 +1,7 @@
 # @summary manage oradb base
+# @param ssl_listen_address
+#   The address that the web server should bind to for HTTPS requests. Defaults to
+#   `0.0.0.0` to listen on all addresses.
 class oradb (
   Stdlib::Absolutepath $oracle_base                                     = '/app/oracle',
   Stdlib::Absolutepath $oracle_home                                     = '/app/oracle/product/11.2/db',
