@@ -5,4 +5,4 @@ fixtures:
     'concat':
        repo: 'https://github.com/puppetlabs/puppetlabs-concat'
   symlinks:
-    'oradb': '#{source_dir}'
+    'oradb': "#{source_dir}"
