@@ -1,20 +1,5 @@
 # @summary manage oradb base
-# oradb does something
 
-# @param version TODO
-# @param database_type TODO
-# @param group_backup TODO
-# @param group_dg TODO
-# @param group_km TODO
-# @param group_rac TODO
-# @param temp_dir TODO
-# @param download_dir TODO
-# @param user_base_dir TODO
-# @param group TODO
-# @param group_install TODO
-# @param group_oper TODO
-# @param user TODO
-# @param module_mountpoint TODO
 class oradb (
   Stdlib::Absolutepath $oracle_base                                     = '/app/oracle',
   Stdlib::Absolutepath $oracle_home                                     = '/app/oracle/product/11.2/db',

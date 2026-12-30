@@ -19,9 +19,6 @@ The oradb class.
 The following parameters are available in the `oradb` class:
 
 * [`version`](#-oradb--version)
-* [`database_type`](#-oradb--database_type)
-* [`group_backup`](#-oradb--group_backup)
-* [`group_dg`](#-oradb--group_dg)
 * [`group_km`](#-oradb--group_km)
 * [`group_rac`](#-oradb--group_rac)
 * [`temp_dir`](#-oradb--temp_dir)
@@ -34,6 +31,9 @@ The following parameters are available in the `oradb` class:
 * [`module_mountpoint`](#-oradb--module_mountpoint)
 * [`oracle_base`](#-oradb--oracle_base)
 * [`oracle_home`](#-oradb--oracle_home)
+* [`database_type`](#-oradb--database_type)
+* [`group_backup`](#-oradb--group_backup)
+* [`group_dg`](#-oradb--group_dg)
 
 ##### <a name="-oradb--version"></a>`version`
 
@@ -42,30 +42,6 @@ Data type: `Enum['11.2.0.1','11.2.0.3','11.2.0.4','12.1.0.1','12.1.0.2','12.2.0.
 TODO
 
 Default value: `'19.0.0.0'`
-
-##### <a name="-oradb--database_type"></a>`database_type`
-
-Data type: `Enum['SE', 'EE', 'SEONE', 'SE2', 'HP', 'XP', 'PE']`
-
-TODO
-
-Default value: `'EE'`
-
-##### <a name="-oradb--group_backup"></a>`group_backup`
-
-Data type: `String`
-
-TODO
-
-Default value: `'dba'`
-
-##### <a name="-oradb--group_dg"></a>`group_dg`
-
-Data type: `String`
-
-TODO
-
-Default value: `'dba'`
 
 ##### <a name="-oradb--group_km"></a>`group_km`
 
@@ -162,4 +138,28 @@ Data type: `Stdlib::Absolutepath`
 
 
 Default value: `'/app/oracle/product/11.2/db'`
+
+##### <a name="-oradb--database_type"></a>`database_type`
+
+Data type: `Enum['SE', 'EE', 'SEONE', 'SE2', 'HP', 'XP', 'PE']`
+
+
+
+Default value: `'EE'`
+
+##### <a name="-oradb--group_backup"></a>`group_backup`
+
+Data type: `String`
+
+
+
+Default value: `'dba'`
+
+##### <a name="-oradb--group_dg"></a>`group_dg`
+
+Data type: `String`
+
+
+
+Default value: `'dba'`
 
