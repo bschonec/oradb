@@ -7,7 +7,7 @@ describe 'oradb::database', type: :define do
     "class { 'oradb': }"
   end
 
-  on_supported_os.each do |_os, os_facts|
+  on_supported_os.each_value do |os_facts|
     let(:facts) { os_facts }
     let(:title) { 'dbinstall' }
 
@@ -136,7 +136,7 @@ describe 'oradb::database', type: :define do
           download_dir: '/install',
           action: 'create',
           container_database: true,
-          db_domain: 'a'
+          db_domain: 'a',
         }
       end
       let(:title) { 'testDb_Create' }
@@ -159,7 +159,7 @@ describe 'oradb::database', type: :define do
           group: 'dba',
           download_dir: '/install',
           action: 'create',
-          db_domain: 'a'
+          db_domain: 'a',
         }
       end
 

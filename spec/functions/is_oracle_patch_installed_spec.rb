@@ -11,14 +11,14 @@ describe 'oradb::is_oracle_patch_installed', type: :puppet_function do
           '/u01/app/oracle/product/12.1.0/dbhome_1' => [
             {
               'patch_id' => '21485069',
-              'patch_desc' => ''
+              'patch_desc' => '',
             },
             {
               'patch_id' => '21948354',
-              'patch_desc' => 'Database Patch Set Update : 12.1.0.2.160119 (21948354)'
-            }
-          ]
-        }
+              'patch_desc' => 'Database Patch Set Update : 12.1.0.2.160119 (21948354)',
+            },
+          ],
+        },
       }
     end
 
@@ -41,13 +41,13 @@ describe 'oradb::is_oracle_patch_installed', type: :puppet_function do
   context 'with invalid parameters' do
     describe 'with wrong number of parameters' do
       it do
-        is_expected.to run.with_params.
-          and_raise_error(ArgumentError, %r{expects 2 arguments})
+        is_expected.to run.with_params
+                          .and_raise_error(ArgumentError, %r{expects 2 arguments})
       end
 
       it do
-        is_expected.to run.with_params('/u01/app/oracle/product/12.1.0/dbhome_1').
-          and_raise_error(ArgumentError, %r{expects 2 arguments})
+        is_expected.to run.with_params('/u01/app/oracle/product/12.1.0/dbhome_1')
+                          .and_raise_error(ArgumentError, %r{expects 2 arguments})
       end
     end
 
@@ -60,8 +60,8 @@ describe 'oradb::is_oracle_patch_installed', type: :puppet_function do
 
     describe 'with invalid patch_id' do
       it do
-        is_expected.to run.with_params('/u01/app/oracle/product/12.1.0/dbhome_1', 6666).
-          and_raise_error(ArgumentError, %r{expects a String value})
+        is_expected.to run.with_params('/u01/app/oracle/product/12.1.0/dbhome_1', 6666)
+                          .and_raise_error(ArgumentError, %r{expects a String value})
       end
       # it do
       #   is_expected.to run.with_params('/u01/app/oracle/product/12.1.0/dbhome_1', 'invalid_string')

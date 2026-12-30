@@ -13,7 +13,7 @@ describe 'oradb::installdb', type: :define do
     }
   end
 
-  on_supported_os.each do |_os, os_facts|
+  on_supported_os.each_value do |os_facts|
     let(:facts) { os_facts }
     let(:title) { 'dbinstall' }
 
@@ -44,7 +44,7 @@ describe 'oradb::installdb', type: :define do
       it 'rejects an invalid database_type' do
         expect { catalogue }.to raise_error(
           Puppet::PreformattedError,
-          %r{database_type.*expects a match for Enum}
+          %r{database_type.*expects a match for Enum},
         )
       end
     end

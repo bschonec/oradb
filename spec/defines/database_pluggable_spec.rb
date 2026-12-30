@@ -9,7 +9,7 @@ describe 'oradb::database_pluggable', type: :define do
         }"
   end
 
-  on_supported_os.each do |_os, os_facts|
+  on_supported_os.each_value do |os_facts|
     let(:facts) { os_facts }
     let(:title) { 'pdb1' }
 
@@ -38,14 +38,14 @@ describe 'oradb::database_pluggable', type: :define do
       let(:params) do
         default_params.merge(
           oracle_home_dir: '/oracle/product/11.2/db',
-          version: '11.2'
+          version: '11.2',
         )
       end
 
       it 'fails with an invalid database version' do
         expect { catalogue }.to raise_error(
           Puppet::Error,
-          %r{expects a match for Enum}
+          %r{expects a match for Enum},
         )
       end
     end
@@ -58,7 +58,7 @@ describe 'oradb::database_pluggable', type: :define do
       it 'fails with an invalid ensure value' do
         expect { catalogue }.to raise_error(
           Puppet::Error,
-          %r{expects a match for Enum}
+          %r{expects a match for Enum},
         )
       end
     end

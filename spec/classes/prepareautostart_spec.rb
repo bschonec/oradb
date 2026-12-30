@@ -24,7 +24,7 @@ describe 'oradb::prepareautostart', type: :class do
     {
       oracle_home: '/opt/oracle',
       user: 'oracle',
-      service_name: 'oracle'
+      service_name: 'oracle',
     }
   end
 
@@ -35,38 +35,38 @@ describe 'oradb::prepareautostart', type: :class do
     let(:facts) do
       {
         kernel: 'SunOS',
-        os: { name: 'Solaris' }
+        os: { name: 'Solaris' },
       }
     end
 
     it do
-      is_expected.to contain_file('/etc/oracle').
-        with(
-          'ensure' => 'file',
-          'mode' => '0755',
-          'owner' => 'root'
-        )
-    end
-
-    it do
-      is_expected.to contain_file('/tmp/oradb_smf.xml').
-        with(
+      is_expected.to contain_file('/etc/oracle')
+        .with(
           'ensure' => 'file',
           'mode' => '0755',
           'owner' => 'root',
-          'content' => %r{/etc/oracle}
         )
     end
 
     it do
-      is_expected.to contain_exec('enable service oracle').
-        with(
+      is_expected.to contain_file('/tmp/oradb_smf.xml')
+        .with(
+          'ensure' => 'file',
+          'mode' => '0755',
+          'owner' => 'root',
+          'content' => %r{/etc/oracle},
+        )
+    end
+
+    it do
+      is_expected.to contain_exec('enable service oracle')
+        .with(
           'command'   => 'svccfg -v import /tmp/oradb_smf.xml',
           'user'      => 'root',
           'logoutput' => true,
           'path'      => '/usr/local/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/sbin',
           'unless'    => 'svccfg list | grep oracledatabase',
-          'require'   => ['File[/tmp/oradb_smf.xml]', 'File[/etc/oracle]']
+          'require'   => ['File[/tmp/oradb_smf.xml]', 'File[/etc/oracle]'],
         )
     end
   end
@@ -77,12 +77,12 @@ describe 'oradb::prepareautostart', type: :class do
     end
 
     it do
-      is_expected.to contain_file('/etc/init.d/oracle').
-        with(
+      is_expected.to contain_file('/etc/init.d/oracle')
+        .with(
           'content' => %r{LOCK_FILE=/var/lock/subsys/oracle},
           'ensure'  => 'file',
           'mode'    => '0755',
-          'owner'   => 'root'
+          'owner'   => 'root',
         )
     end
 
@@ -94,19 +94,19 @@ describe 'oradb::prepareautostart', type: :class do
           {
 
             kernel: 'Linux',
-            os: { name: os }
+            os: { name: os },
           }
         end
 
         it do
-          is_expected.to contain_exec('enable service oracle').
-            with(
+          is_expected.to contain_exec('enable service oracle')
+            .with(
               'command'   => 'chkconfig --add oracle',
               'require'   => 'File[/etc/init.d/oracle]',
               'user'      => 'root',
               'unless'    => "chkconfig --list | /bin/grep 'oracle'",
               'path'      => '/usr/local/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/sbin',
-              'logoutput' => true
+              'logoutput' => true,
             )
         end
       end
@@ -116,19 +116,19 @@ describe 'oradb::prepareautostart', type: :class do
         let(:facts) do
           {
             kernel: 'Linux',
-            os: { name: os }
+            os: { name: os },
           }
         end
 
         it do
-          is_expected.to contain_exec('enable service oracle').
-            with(
+          is_expected.to contain_exec('enable service oracle')
+            .with(
               'command'   => 'update-rc.d oracle defaults',
               'require'   => 'File[/etc/init.d/oracle]',
               'user'      => 'root',
               'unless'    => "ls /etc/rc3.d/*oracle | /bin/grep 'oracle'",
               'path'      => '/usr/local/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/sbin',
-              'logoutput' => true
+              'logoutput' => true,
             )
         end
       end

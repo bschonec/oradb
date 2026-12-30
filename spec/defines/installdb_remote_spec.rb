@@ -7,7 +7,7 @@ describe 'oradb::installdb', type: :define do
     "class { 'oradb': }"
   end
 
-  on_supported_os.each do |_os, os_facts|
+  on_supported_os.each_value do |os_facts|
     let(:facts) { os_facts }
     let(:title) { 'dbinstall' }
 
@@ -53,7 +53,7 @@ describe 'oradb::installdb', type: :define do
       context 'with no oradb_inst_loc_data fact' do
         it do
           catalogue.resources.each do |resource|
-            pp resource.to_hash if resource.type == 'Db_directory_structure'
+             if resource.type == 'Db_directory_structure'
           end
 
           is_expected.to contain_db_directory_structure('oracle structure 12.1.0.1_12.1.0.1_Linux-x86-64').with(
@@ -64,7 +64,7 @@ describe 'oradb::installdb', type: :define do
               'os_user' => 'oracle',
               'os_group' => 'oinstall',
               'download_dir' => '/install',
-            }
+            },
           )
         end
       end
@@ -72,7 +72,7 @@ describe 'oradb::installdb', type: :define do
       context 'with oradb_inst_loc_data=/u01/app/oraInventory' do
         let(:facts) do
           super().merge(
-            oradb_inst_loc_data: '/u01/app/oraInventory'
+            oradb_inst_loc_data: '/u01/app/oraInventory',
           )
         end
 

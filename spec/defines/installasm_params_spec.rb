@@ -58,7 +58,7 @@ describe 'oradb::installasm', type: :define do
     let(:title) { '11.2.0.4_Linux-x86-64' }
     let(:facts) do
       { os: { name: 'CentOS', family: 'RedHat' },
-        kernel: 'Linux' }
+        kernel: 'Linux', }
     end
 
     it do
@@ -93,7 +93,7 @@ describe 'oradb::installasm', type: :define do
     let(:title) { '11.2.0.4_Linux-x86-64' }
     let(:facts) do
       { os: { name: 'CentOS', family: 'RedHat' },
-        kernel: 'Linux' }
+        kernel: 'Linux', }
     end
 
     it do

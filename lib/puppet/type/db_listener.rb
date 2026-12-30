@@ -31,7 +31,7 @@ module Puppet
       end
 
       def sync
-        event = super()
+        event = super
         if (property = @resource.property(:enable))
           val = property.retrieve
           property.sync unless property.safe_insync?(val)

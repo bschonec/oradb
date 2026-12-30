@@ -7,7 +7,7 @@ describe 'oradb::tnsnames', type: :define do
     "class { 'oradb': }"
   end
 
-  on_supported_os.each do |_os, os_facts|
+  on_supported_os.each_value do |os_facts|
     let(:facts) { os_facts }
     let(:title) { 'tnsnames' }
 
@@ -31,14 +31,14 @@ describe 'oradb::tnsnames', type: :define do
     context 'wrong entry type value' do
       let(:params) do
         super().merge(
-          entry_type: 'invalid'
+          entry_type: 'invalid',
         )
       end
 
       it 'rejects an invalid entry_type value' do
         expect { catalogue }.to raise_error(
           Puppet::PreformattedError,
-          %r{expects a match for Enum}
+          %r{expects a match for Enum},
         )
       end
     end

@@ -38,7 +38,7 @@ Puppet::Functions.create_function(:'oradb::oracle_exists') do
     Puppet::Util::Log.create(
       level: :info,
       message: msg,
-      source: 'oradb::oracle_exists'
+      source: 'oradb::oracle_exists',
     )
   end
 end

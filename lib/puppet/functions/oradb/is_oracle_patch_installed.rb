@@ -44,7 +44,7 @@ Puppet::Functions.create_function(:'oradb::is_oracle_patch_installed') do
     Puppet::Util::Log.create(
       level: :info,
       message: msg,
-      source: 'oradb::is_oracle_patch_installed'
+      source: 'oradb::is_oracle_patch_installed',
     )
   end
 end

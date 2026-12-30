@@ -6,7 +6,7 @@ Puppet::Type.type(:db_control).provide(:srvctl, parent: :base) do
   def instance_control(action)
     name = resource[:instance_name]
     Puppet.debug "instance action: #{action} on instance type #{resource[:db_type]}"
-    force = action == :stop ? '-f' : ''
+    force = (action == :stop) ? '-f' : ''
     @output = case resource[:db_type]
               when :database
                 srvctl "#{action} database -db #{name}"
@@ -48,7 +48,7 @@ Puppet::Type.type(:db_control).provide(:srvctl, parent: :base) do
       "export ORACLE_HOME=#{oracle_home}",
       "export PATH=#{oracle_home}/bin:$PATH",
       "export LD_LIBRARY_PATH=#{oracle_home}/lib",
-      "$ORACLE_HOME/bin/srvctl #{command}"
+      "$ORACLE_HOME/bin/srvctl #{command}",
     ].join(';')
     Puppet.debug "instance_status #{command}"
     `#{command}`

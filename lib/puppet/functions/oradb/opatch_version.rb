@@ -15,12 +15,12 @@ Puppet::Functions.create_function(:'oradb::opatch_version') do
   end
 
   def opatch_version(oracle_home_path)
-    normalized_path = oracle_home_path.strip.downcase.
-                      gsub('/', '_').
-                      gsub('\\', '_').
-                      gsub('c:', '_c').
-                      gsub('d:', '_d').
-                      gsub('e:', '_e')
+    normalized_path = oracle_home_path.strip.downcase
+                                      .gsub('/', '_')
+                                      .gsub('\\', '_')
+                                      .gsub('c:', '_c')
+                                      .gsub('d:', '_d')
+                                      .gsub('e:', '_e')
 
     log "Stripped Oracle home path #{normalized_path}"
 
@@ -42,7 +42,7 @@ Puppet::Functions.create_function(:'oradb::opatch_version') do
     Puppet::Util::Log.create(
       level: :info,
       message: msg,
-      source: 'oradb::opatch_version'
+      source: 'oradb::opatch_version',
     )
   end
 end
