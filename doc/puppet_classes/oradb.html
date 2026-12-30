@@ -97,6 +97,9 @@
         <em class="default">(defaults to: <tt>&#39;/app/oracle&#39;</tt>)</em>
       
       
+        &mdash;
+        <div class='inline'><p>TODO</p></div>
+      
     </li>
   
     <li>
@@ -109,6 +112,9 @@
       
         <em class="default">(defaults to: <tt>&#39;/app/oracle/product/11.2/db&#39;</tt>)</em>
       
+      
+        &mdash;
+        <div class='inline'><p>TODO</p></div>
       
     </li>
   
@@ -123,6 +129,9 @@
         <em class="default">(defaults to: <tt>&#39;19.0.0.0&#39;</tt>)</em>
       
       
+        &mdash;
+        <div class='inline'><p>TODO</p></div>
+      
     </li>
   
     <li>
@@ -135,6 +144,9 @@
       
         <em class="default">(defaults to: <tt>&#39;EE&#39;</tt>)</em>
       
+      
+        &mdash;
+        <div class='inline'><p>TODO</p></div>
       
     </li>
   
@@ -149,6 +161,9 @@
         <em class="default">(defaults to: <tt>&#39;dba&#39;</tt>)</em>
       
       
+        &mdash;
+        <div class='inline'><p>TODO</p></div>
+      
     </li>
   
     <li>
@@ -161,6 +176,9 @@
       
         <em class="default">(defaults to: <tt>&#39;dba&#39;</tt>)</em>
       
+      
+        &mdash;
+        <div class='inline'><p>TODO</p></div>
       
     </li>
   
@@ -175,6 +193,9 @@
         <em class="default">(defaults to: <tt>&#39;dba&#39;</tt>)</em>
       
       
+        &mdash;
+        <div class='inline'><p>TODO</p></div>
+      
     </li>
   
     <li>
@@ -187,6 +208,9 @@
       
         <em class="default">(defaults to: <tt>&#39;dba&#39;</tt>)</em>
       
+      
+        &mdash;
+        <div class='inline'><p>TODO</p></div>
       
     </li>
   
@@ -201,6 +225,9 @@
         <em class="default">(defaults to: <tt>&#39;/tmp&#39;</tt>)</em>
       
       
+        &mdash;
+        <div class='inline'><p>TODO</p></div>
+      
     </li>
   
     <li>
@@ -213,6 +240,9 @@
       
         <em class="default">(defaults to: <tt>&#39;/var/tmp/install&#39;</tt>)</em>
       
+      
+        &mdash;
+        <div class='inline'><p>TODO</p></div>
       
     </li>
   
@@ -227,6 +257,9 @@
         <em class="default">(defaults to: <tt>&#39;/home&#39;</tt>)</em>
       
       
+        &mdash;
+        <div class='inline'><p>TODO</p></div>
+      
     </li>
   
     <li>
@@ -239,6 +272,9 @@
       
         <em class="default">(defaults to: <tt>&#39;dba&#39;</tt>)</em>
       
+      
+        &mdash;
+        <div class='inline'><p>TODO</p></div>
       
     </li>
   
@@ -253,6 +289,9 @@
         <em class="default">(defaults to: <tt>&#39;oinstall&#39;</tt>)</em>
       
       
+        &mdash;
+        <div class='inline'><p>TODO</p></div>
+      
     </li>
   
     <li>
@@ -265,6 +304,9 @@
       
         <em class="default">(defaults to: <tt>&#39;oper&#39;</tt>)</em>
       
+      
+        &mdash;
+        <div class='inline'><p>TODO</p></div>
       
     </li>
   
@@ -279,6 +321,9 @@
         <em class="default">(defaults to: <tt>&#39;oracle&#39;</tt>)</em>
       
       
+        &mdash;
+        <div class='inline'><p>TODO</p></div>
+      
     </li>
   
     <li>
@@ -292,18 +337,8 @@
         <em class="default">(defaults to: <tt>&#39;/fee/baz/oradb/&#39;</tt>)</em>
       
       
-    </li>
-  
-    <li>
-      
-        <span class='name'>foo</span>
-      
-      
-        <span class='type'>(<tt>String</tt>)</span>
-      
-      
-        <em class="default">(defaults to: <tt>&#39;/fee/baz/oradb/&#39;</tt>)</em>
-      
+        &mdash;
+        <div class='inline'><p>TODO</p></div>
       
     </li>
   
@@ -318,6 +353,7 @@
         <pre class="lines">
 
 
+25
 26
 27
 28
@@ -335,12 +371,10 @@
 40
 41
 42
-43
-44
-45</pre>
+43</pre>
       </td>
       <td>
-        <pre class="code"><span class="info file"># File 'manifests/init.pp', line 26</span>
+        <pre class="code"><span class="info file"># File 'manifests/init.pp', line 25</span>
 
 class oradb (
   Stdlib::Absolutepath $oracle_base                                     = &#39;/app/oracle&#39;,
@@ -359,7 +393,6 @@ class oradb (
   String $group_oper                                                               = &#39;oper&#39;,
   String $user                                                                     = &#39;oracle&#39;,
   String $module_mountpoint                                                        = &#39;/fee/baz/oradb/&#39;,
-  String $foo                                                                      = &#39;/fee/baz/oradb/&#39;,
 ) {
 }</pre>
       </td>
